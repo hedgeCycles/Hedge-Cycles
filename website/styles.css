@@ -257,9 +257,11 @@ tr:last-child td { border-bottom: 1px solid var(--line); }
 .foot .cols a { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 3px 0; }
 .foot .cols a:hover { color: var(--black); text-decoration: underline; }
 .foot .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 56px; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
-.foot .giant { margin-top: 32px; height: clamp(54px, 10vw, 104px); overflow: hidden; color: var(--g1); transition: color .35s; }
-.foot .giant:hover { color: var(--accent-bright); }
+.foot .giant { position: relative; margin-top: 32px; height: clamp(54px, 10vw, 104px); overflow: hidden; color: var(--g1); }
 .foot .giant svg { display: block; width: 100%; height: auto; }
+/* hover: a slanted moss wipe sweeps across the letters, matching their italic lean */
+.foot .giant svg.fill { position: absolute; left: 0; top: 0; color: var(--accent-bright); clip-path: polygon(0 0, 0 0, -14% 100%, -14% 100%); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1); }
+.foot .giant:hover svg.fill { clip-path: polygon(0 0, 114% 0, 100% 100%, -14% 100%); }
 
 /* Reveal */
 html.js .rv { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
