@@ -101,6 +101,8 @@ html.js .lbl:not(.in)::after { transform: scaleX(0); }
 .rig .ctrls { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
 .rig .ctrls .btn.icon { box-shadow: none; background: transparent; color: var(--black); }
 .rig .ctrls .btn.icon:hover, .rig .ctrls .btn.icon:focus-visible { background: transparent; color: var(--accent); }
+.rig .ctrls .btn.wide { width: auto; padding: 0 10px; gap: 6px; font-size: 11px; letter-spacing: .04em; }
+.btn.icon svg.ln { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: square; }
 
 /* Product figure */
 .stage { position: relative; margin-top: clamp(40px, 5vw, 64px); }
