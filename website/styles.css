@@ -97,6 +97,11 @@ html.js .lbl:not(.in)::after { transform: scaleX(0); }
   transition: background-color .2s, color .2s; }
 .btn:hover { background-color: var(--black); color: var(--white); }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.split { padding: 0; min-height: 40px; gap: 0; background: var(--black); color: var(--white); letter-spacing: .06em; }
+.btn.split span { padding: 0 16px; }
+.btn.split em { font-style: normal; align-self: stretch; width: 40px; display: grid; place-items: center; background: var(--accent-bright); color: var(--black); font-size: 15px; letter-spacing: 0; transition: background-color .2s, color .2s; }
+.btn.split:hover { background: var(--black); color: var(--white); }
+.btn.split:hover em { background: var(--accent); color: var(--white); }
 
 /* Product figure */
 .stage { position: relative; margin-top: clamp(40px, 5vw, 64px); }
