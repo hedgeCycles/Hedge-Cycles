@@ -155,12 +155,12 @@ const LINKAGE = {"poses":[[-418.0,20.0,-225.0,350.0,-438.8,32.0,-46.0,380.0],[-4
       set(0.3 + 0.68 * Math.pow(v, 1.2));
       raf = requestAnimationFrame(cycle);
     };
-    const startAuto = () => { if (reduce || raf) return; t0 = null; raf = requestAnimationFrame(cycle); auto.setAttribute('aria-pressed', 'true'); auto.textContent = 'Pause'; };
-    const stopAuto = () => { if (raf) cancelAnimationFrame(raf); raf = null; auto.setAttribute('aria-pressed', 'false'); auto.textContent = 'Play'; };
+    const startAuto = () => { if (reduce || raf) return; t0 = null; raf = requestAnimationFrame(cycle); auto.setAttribute('aria-pressed', 'true'); auto.setAttribute('aria-label', 'Pause animation'); };
+    const stopAuto = () => { if (raf) cancelAnimationFrame(raf); raf = null; auto.setAttribute('aria-pressed', 'false'); auto.setAttribute('aria-label', 'Play animation'); };
     range.addEventListener('input', () => { userPaused = true; stopAuto(); set(range.value / 1000); });
     auto.addEventListener('click', () => { if (raf) { userPaused = true; stopAuto(); } else { userPaused = false; startAuto(); } });
     set(0.3);
-    if (reduce) { auto.textContent = 'Play'; auto.setAttribute('aria-pressed', 'false'); }
+    if (reduce) { auto.setAttribute('aria-label', 'Play animation'); auto.setAttribute('aria-pressed', 'false'); }
     if (hasIO) {
       const rigObserver = new IntersectionObserver((en) => {
         if (en[0].isIntersecting && !userPaused) startAuto(); else if (!en[0].isIntersecting) stopAuto();

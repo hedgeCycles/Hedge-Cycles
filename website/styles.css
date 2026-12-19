@@ -92,6 +92,9 @@ html.js .lbl:not(.in)::after { transform: scaleX(0); }
 .btn.primary { background: var(--black); color: var(--white); }
 .btn.primary:hover { background: var(--accent-bright); color: var(--black); }
 .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.icon { width: 44px; min-height: 44px; padding: 0; }
+.btn.icon svg { width: 16px; height: 16px; fill: currentColor; }
+#rig-auto[aria-pressed=true] .i-play, #rig-auto[aria-pressed=false] .i-pause { display: none; }
 
 /* Product figure */
 .stage { position: relative; margin-top: clamp(40px, 5vw, 64px); }
