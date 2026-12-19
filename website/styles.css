@@ -42,8 +42,9 @@ button { font: inherit; color: inherit; }
 .logo .mk { width: 34px; }
 .logo .wd { width: 84px; }
 .nav { display: flex; gap: clamp(14px, 1.5vw, 22px); margin-left: auto; list-style: none; padding: 0; }
-.nav a { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 10px 0; }
-.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav a { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 0; transition: color .2s, text-decoration-color .2s; }
+.nav a:hover, .nav a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+.panel a:hover { color: var(--accent); }
 .menu-btn { display: none; margin-left: auto; background: none; border: 0; cursor: pointer; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; min-height: 44px; padding: 0; }
 .panel { position: fixed; inset: 0; z-index: 45; background: var(--white); padding: 110px var(--pad) 40px; display: none; }
 .panel.open { display: block; }
