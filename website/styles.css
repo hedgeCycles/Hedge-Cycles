@@ -42,8 +42,10 @@ button { font: inherit; color: inherit; }
 .logo .mk { width: 34px; }
 .logo .wd { width: 84px; }
 .nav { display: flex; gap: clamp(14px, 1.5vw, 22px); margin-left: auto; list-style: none; padding: 0; }
-.nav a { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; padding: 10px 0; transition: color .2s, text-decoration-color .2s; }
-.nav a:hover, .nav a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
+.nav a { position: relative; display: inline-block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 10px 0; transition: color .25s; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: right center; transition: transform .35s cubic-bezier(.6, 0, .2, 1); }
+.nav a:hover, .nav a:focus-visible { color: var(--accent); }
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
 .panel a:hover { color: var(--accent); }
 .menu-btn { display: none; margin-left: auto; background: none; border: 0; cursor: pointer; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; min-height: 44px; padding: 0; }
 .panel { position: fixed; inset: 0; z-index: 45; background: var(--white); padding: 110px var(--pad) 40px; display: none; }
