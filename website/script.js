@@ -157,8 +157,22 @@ const LINKAGE = {"poses":[[-418.0,20.0,-225.0,350.0,-438.8,32.0,-46.0,380.0],[-4
     };
     const startAuto = () => { if (reduce || raf) return; t0 = null; raf = requestAnimationFrame(cycle); auto.setAttribute('aria-pressed', 'true'); auto.setAttribute('aria-label', 'Pause animation'); };
     const stopAuto = () => { if (raf) cancelAnimationFrame(raf); raf = null; auto.setAttribute('aria-pressed', 'false'); auto.setAttribute('aria-label', 'Play animation'); };
-    range.addEventListener('input', () => { userPaused = true; stopAuto(); set(range.value / 1000); });
-    auto.addEventListener('click', () => { if (raf) { userPaused = true; stopAuto(); } else { userPaused = false; startAuto(); } });
+    range.addEventListener('input', () => { userPaused = true; stopAuto(); if (tween) { cancelAnimationFrame(tween); tween = null; } set(range.value / 1000); });
+    auto.addEventListener('click', () => { if (tween) { cancelAnimationFrame(tween); tween = null; } if (raf) { userPaused = true; stopAuto(); } else { userPaused = false; startAuto(); } });
+    let tween = null;
+    const goTo = (target) => {
+      userPaused = true; stopAuto(); if (tween) cancelAnimationFrame(tween);
+      const from = range.value / 1000, start = performance.now(), dur = reduce ? 0 : 450;
+      const step = (now) => {
+        const k = dur ? Math.min(1, (now - start) / dur) : 1;
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        set(from + (target - from) * e);
+        tween = k < 1 ? requestAnimationFrame(step) : null;
+      };
+      tween = requestAnimationFrame(step);
+    };
+    document.getElementById('rig-min').addEventListener('click', () => goTo(0));
+    document.getElementById('rig-max').addEventListener('click', () => goTo(1));
     set(0.3);
     if (reduce) { auto.setAttribute('aria-label', 'Play animation'); auto.setAttribute('aria-pressed', 'false'); }
     if (hasIO) {
