@@ -42,13 +42,7 @@ const LINKAGE = {"poses":[[-418.0,20.0,-225.0,350.0,-438.8,32.0,-46.0,380.0],[-4
   const mtbFig = document.getElementById('mtb-fig');
   if (heroSvg && mtbFig) mtbFig.appendChild(heroSvg.cloneNode(true));
 
-  /* ---------- Status bar, header position ---------- */
-  const closeBar = document.querySelector('.bar .x');
-  try { if (sessionStorage.getItem('hc-nobar')) body.classList.add('nobar'); } catch (e) { /* storage blocked */ }
-  if (closeBar) closeBar.addEventListener('click', () => {
-    body.classList.add('nobar');
-    try { sessionStorage.setItem('hc-nobar', '1'); } catch (e) { /* storage blocked */ }
-  });
+  /* ---------- Header position ---------- */
   let ticking = false;
   const onScroll = () => { body.classList.toggle('down', window.scrollY > 40); ticking = false; };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
