@@ -34,7 +34,7 @@ const LINKAGE = {"poses":[[-418.0,20.0,-225.0,350.0,-438.8,32.0,-46.0,380.0],[-4
   }
   if (mk) {
     const path = mk.querySelector('path').getAttribute('d');
-    const ico = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-61.7 -231.2 730.9 730.9"><rect x="-61.7" y="-231.2" width="730.9" height="730.9" fill="#A3C65C"/><path d="${path}" fill="#111111" fill-rule="evenodd"/></svg>`;
+    const ico = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-61.7 -231.2 730.9 730.9"><rect x="-61.7" y="-231.2" width="730.9" height="730.9" fill="#CFB991"/><path d="${path}" fill="#111111" fill-rule="evenodd"/></svg>`;
     const link = document.createElement('link');
     link.rel = 'icon'; link.type = 'image/svg+xml';
     link.href = 'data:image/svg+xml,' + encodeURIComponent(ico);

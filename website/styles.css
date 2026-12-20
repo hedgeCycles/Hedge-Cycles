@@ -2,7 +2,7 @@
    VOICE: a small engineering team talking to partners. Plain, specific, no hype.
    IDEA: an aerospace product page. Quiet grey bands, the bike shown huge like a render, numbered section labels on hairlines.
    PICTURE: our own line drawings from the kinematics model, cropped large in the hero and shown whole with hotspots below.
-   COLOUR and TYPE: greys #D9D9D9 / #ECECEC / #F8F8F8 / white, ink #454343, two moss greens: deep #4F6B3A for display words, bright #A3C65C for markers and parts next to black. One Helvetica-style family.
+   COLOUR and TYPE: greys #D9D9D9 / #ECECEC / #F8F8F8 / white, ink #454343, Purdue golds: Aged #8E6F3E for display words, Boilermaker Gold #CFB991 for markers and parts next to black. One Helvetica-style family.
    LAYOUT: full-bleed hero, then a centred 880px column inside full-width bands; header floats over everything on a translucent frosted bar. */
 
 :root {
@@ -14,8 +14,8 @@
   --black: #000000;
   --mut: #7A7878;
   --line: #BDBBBB;
-  --accent: #4F6B3A;
-  --accent-bright: #A3C65C;
+  --accent: #8E6F3E;
+  --accent-bright: #CFB991;
   --on-accent-bright: #000000;
   --stroke: #1C1C1C;
   --ground: #BDBBBB;
@@ -34,22 +34,22 @@
 
 /* Dark theme: same tokens, night values. Set on <html data-theme="dark"> by the toggle. */
 :root[data-theme="dark"] {
-  --g1: #1B1E1A;
-  --g2: #212520;
-  --g3: #161815;
-  --white: #2A2E28;
-  --ink: #C4C7C0;
-  --black: #F1F2EE;
-  --mut: #8E918A;
-  --line: #3F443C;
-  --accent: #A3C65C;
-  --stroke: #E4E6E0;
-  --ground: #3F443C;
-  --fork: #9A9D96;
-  --hero-bg: #121411;
-  --strong: #E4E6E0;
-  --head-bg: rgba(22, 24, 21, .7);
-  --head-bg-solid: rgba(22, 24, 21, .94);
+  --g1: #1C1C1C;
+  --g2: #222222;
+  --g3: #161616;
+  --white: #2B2B2B;
+  --ink: #C9C7C3;
+  --black: #F2F1EE;
+  --mut: #93918D;
+  --line: #424242;
+  --accent: #CFB991;
+  --stroke: #E8E6E2;
+  --ground: #424242;
+  --fork: #9D9B97;
+  --hero-bg: #121212;
+  --strong: #E8E6E2;
+  --head-bg: rgba(22, 22, 22, .7);
+  --head-bg-solid: rgba(22, 22, 22, .94);
   --hair: rgba(255, 255, 255, .06);
   --ring: rgba(255, 255, 255, .35);
   color-scheme: dark;
