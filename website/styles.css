@@ -235,7 +235,8 @@ html.js .draw .d, html.js .draw .tube { stroke-dasharray: 1; stroke-dashoffset: 
 .phases h3 { font-size: 18px; font-weight: 500; color: var(--black); }
 .tag { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink); padding-top: 4px; white-space: nowrap; }
 .tag::before { content: ""; width: 8px; height: 8px; background: var(--line); border-radius: 50%; flex: none; }
-.tag.now::before { background: var(--accent-bright); box-shadow: 0 0 0 1px var(--ring); }
+.tag.now::before { background: var(--accent-bright); box-shadow: 0 0 0 1px var(--ring); animation: pulse-sm 2s ease-out infinite; }
+@keyframes pulse-sm { 0% { box-shadow: 0 0 0 1px var(--ring), 0 0 0 0 rgba(207, 185, 145, .7); } 70%, 100% { box-shadow: 0 0 0 1px var(--ring), 0 0 0 7px rgba(207, 185, 145, 0); } }
 .phases p { font-size: 15px; line-height: 1.4; font-weight: 300; }
 .phases p a { font-weight: 400; text-underline-offset: 3px; }
 @media (max-width: 700px) { .phases li { grid-template-columns: 1fr auto; } .phases p { grid-column: 1 / -1; } }
@@ -333,7 +334,8 @@ html.js .rv.in { opacity: 1; transform: none; }
 .tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 0; width: 2px; background: var(--line); }
 .tl li { position: relative; padding: 0 0 28px 34px; display: grid; gap: 6px; }
 .tl li::before { content: ""; position: absolute; left: 1px; top: 4px; width: 14px; height: 14px; box-sizing: border-box; background: var(--g3); border: 2px solid var(--line); border-radius: 50%; }
-.tl li.now::before { background: var(--accent-bright); border-color: var(--stroke); }
+.tl li.now::before { background: var(--accent-bright); border-color: var(--stroke); animation: pulse-lg 2s ease-out infinite; }
+@keyframes pulse-lg { 0% { box-shadow: 0 0 0 0 rgba(207, 185, 145, .75); } 70%, 100% { box-shadow: 0 0 0 10px rgba(207, 185, 145, 0); } }
 .tl .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .tl h4 { margin: 0; font-size: 18px; font-weight: 500; color: var(--black); }
 .tl .tag { padding-top: 0; }
