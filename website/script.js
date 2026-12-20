@@ -52,6 +52,23 @@ const LINKAGE = {"poses":[[-418.0,20.0,-225.0,350.0,-438.8,32.0,-46.0,380.0],[-4
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  /* ---------- Dark mode toggle ---------- */
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) {
+    const sync = () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    sync();
+    themeBtn.addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') !== 'dark';
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      try { localStorage.setItem('hc-theme', dark ? 'dark' : 'light'); } catch (e) { /* storage blocked */ }
+      sync();
+    });
+  }
+
   /* ---------- Mobile menu ---------- */
   const menuBtn = document.querySelector('.menu-btn');
   const panel = document.getElementById('panel');
