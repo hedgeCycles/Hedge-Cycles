@@ -275,7 +275,7 @@ tr:last-child td { border-bottom: 1px solid var(--line); }
 .card .facts { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .card .facts dt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); padding-top: 2px; }
 .card .facts dd { margin: 0; font-size: 15px; color: var(--strong); }
-.card .why { font-size: 15px; line-height: 1.45; font-weight: 300; color: var(--ink); }
+.card .why { font-size: 15px; line-height: 1.45; font-weight: 300; font-style: italic; color: var(--ink); }
 .card .tbd { color: var(--mut); font-style: italic; }
 @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } .card { flex-direction: row; flex-wrap: wrap; align-items: center; } .card h3 { flex: 1; } .card .facts, .card .why { flex-basis: 100%; } }
 
