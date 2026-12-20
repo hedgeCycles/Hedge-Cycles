@@ -255,6 +255,9 @@ tr:last-child td { border-bottom: 1px solid var(--line); }
 .sponsors .sp b { font-weight: 500; color: var(--black); }
 .sponsors .sp span { font-size: 14px; }
 .sponsor-logo { display: block; width: min(216px, 100%); height: auto; }
+.sponsor-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(32px, 6vw, 72px); padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sponsor-row a { display: block; flex: none; max-width: 100%; }
+.sponsor-row .sponsor-logo { width: 216px; max-width: 100%; }
 @media (max-width: 600px) {
   table, thead, tbody, tr, td { display: block; } thead { display: none; }
   tr { padding: 14px 0; border-top: 1px solid var(--line); } tr:last-child { border-bottom: 1px solid var(--line); }
