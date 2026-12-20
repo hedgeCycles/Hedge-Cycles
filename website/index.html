@@ -10,15 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('hc-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 </head>
 <body>
-
-<div class="bar" role="region" aria-label="Project status">
-  <span class="k">Status</span>
-  <a href="#progress">Steering and suspension models are built and checked. In-plane dynamics is next →</a>
-  <button class="x" type="button" aria-label="Hide status bar">×</button>
-</div>
 
 <header class="head">
   <div class="in">
@@ -32,6 +26,7 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
+    <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
   </div>
 </header>
 <nav class="panel" id="panel" aria-label="Menu">
@@ -66,10 +61,11 @@
     <div class="lbl"><span class="n">02</span><span class="t">MTB</span></div>
     <div class="intro rv">
       <p class="lead">A trail and all-mountain bike with a Horst-link four-bar rear end, where a rocker drives a vertically mounted shock and the rear axle follows a near-vertical, arced path.</p>
-      <a class="btn" href="https://github.com/sock745/Bike-Physics-Model">Model code</a>
+      <a class="btn primary" href="https://github.com/sock745/Bike-Physics-Model">Model code ↗</a>
     </div>
     <div class="stage rv">
       <div class="ghost" aria-hidden="true">MTB</div>
+      <div class="stat"><span class="k">Target mass</span><span class="v">37<small> lb</small></span><span class="u">about 16.8 kg, complete bike</span></div>
       <div class="fig ink draw" id="mtb-fig"></div>
       <div class="hs l" style="left:39.2%;top:39.5%"><button type="button" aria-expanded="false" aria-label="Rear suspension" data-n="1">+</button><span class="tip">Horst-link four-bar, vertical shock</span></div>
       <div class="hs" style="left:20.1%;top:63.3%"><button type="button" aria-expanded="false" aria-label="Drivetrain" data-n="2">+</button><span class="tip">1×12 drivetrain with custom sprockets and a custom electronic rear derailleur</span></div>
@@ -83,7 +79,9 @@
       <li><b>4</b>Frame designed from the ground up with anthropometrics, statics, lateral dynamics (Whipple model), suspension kinematics, and FEA</li>
     </ol>
     <dl class="spec rv">
-      <dt>Suspension</dt><dd>Horst-link four-bar, vertical shock</dd>
+      <dt>Actuation</dt><dd>Horst-link four-bar, vertical shock</dd>
+      <dt>Front suspension (fork)</dt><dd>Fox 36 Factory, GRIP X2</dd>
+      <dt>Rear suspension (shock)</dt><dd>Fox Float Factory</dd>
       <dt>Drivetrain</dt><dd>1×12, in-house sprockets and electronic rear derailleur</dd>
       <dt>Geometry</dt><dd>Set by our steering and stability model</dd>
       <dt>Status</dt><dd>In design</dd>
@@ -108,7 +106,7 @@
         <p>Drag the slider to move the rear wheel through its travel. Every position comes from the kinematics model. The dotted line is the axle path.</p>
         <div class="read"><span>Travel used</span><output id="travel-out" for="travel">30%</output></div>
         <input type="range" id="travel" min="0" max="1000" value="300" aria-label="Rear suspension travel">
-        <button class="btn" id="rig-auto" type="button" aria-pressed="true">Pause</button>
+        <div class="ctrls"><button class="btn icon wide" id="rig-min" type="button" aria-label="Show 0% travel, suspension fully extended"><svg class="ln" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h10M3 14.5h10"/><polyline points="8,1.5 8,2.6 4.5,4.6 11.5,6.6 4.5,8.6 11.5,10.6 8,12.4 8,14.5"/></svg><span>0%</span></button><button class="btn icon" id="rig-auto" type="button" aria-pressed="true" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2 L14 8 L4 14 Z"/></svg></button><button class="btn icon wide" id="rig-max" type="button" aria-label="Show 100% travel, suspension fully compressed"><svg class="ln" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M3 11.5h10"/><polyline points="8,4.5 8,5.3 4.5,6.6 11.5,8 4.5,9.4 8,10.7 8,11.5"/></svg><span>100%</span></button></div>
         <p class="note">Not realistically represented pivot locations.</p>
       </div>
     </div>
@@ -143,16 +141,17 @@
         <h3 class="sub">Mountain bike</h3>
         <ol class="tl">
           <li class="rv now"><div class="row"><h4>Dynamics Models</h4><span class="tag now">In progress</span></div><p>Steering and stability, and suspension kinematics, are built and checked against published benchmarks or hand derivations. In-plane dynamics and structural loads are next. <a href="https://github.com/sock745/Bike-Physics-Model">Code on GitHub</a></p></li>
-          <li class="rv"><div class="row"><h4>Rider loads</h4><span class="tag">Next</span></div><p>Model static rider loads and refine frame geometry from anthropometric data (ANSUR II).</p></li>
-          <li class="rv"><div class="row"><h4>Frame geometry</h4><span class="tag">Next</span></div><p>Rideable frame dimensions sized from the same anthropometric data and translated into CAD.</p></li>
         </ol>
       </div>
       <div class="track">
         <h3 class="sub">Road bike</h3>
         <ol class="tl">
           <li class="rv now"><div class="row"><h4>Statics Models</h4><span class="tag now">In progress</span></div><p>Statics models are built and checked against published benchmarks or hand derivations. Anthropemetrics and structural loads are next. <a href="https://github.com/sock745/Bike-Physics-Model">Code on GitHub</a></p></li>
+<<<<<<< HEAD
           <li class="rv"><div class="row"><h4>Rider Loads</h4><span class="tag">Next</span></div><p>Refine frame geometry from anthropometric data (ANSUR II).</p></li>
           <li class="rv"><div class="row"><h4>CAD</h4><span class="tag">Planned</span></div><p>Design frame parts and tubing around model hardpoints and optimize for 5-axis and 3-axis machining operations.</p></li>
+=======
+>>>>>>> 42abe8c85a7262c56f3da0a7a843dbf87ca9ec36
         </ol>
       </div>
     </div>
@@ -160,6 +159,8 @@
     <div class="merge" aria-hidden="true"></div>
     <h3 class="sub both">Both bikes</h3>
     <ol class="tl joint">
+      <li class="rv"><div class="row"><h4>Rider loads</h4><span class="tag">Next</span></div><p>Model static rider loads and refine frame geometry from anthropometric data (ANSUR II).</p></li>
+      <li class="rv"><div class="row"><h4>Frame geometry</h4><span class="tag">Next</span></div><p>Rideable frame dimensions sized from the same anthropometric data and translated into CAD.</p></li>
       <li class="rv"><div class="row"><h4>Drivetrain design</h4><span class="tag">Planned</span></div><p>Design the sprocket geartrain and select bearings, wheels and tires. Gear ratios will be slightly different between models.</p></li>
           <li class="rv"><div class="row"><h4>Derailleur design</h4><span class="tag">Planned</span></div><p>Design custom derailleur PCB, select electrical components, and design mechanical components.</p></li>
           <li class="rv"><div class="row"><h4>Brake design</h4><span class="tag">Planned</span></div><p>Integrate the team's disc brake design into the road and MTB.</p></li>
@@ -178,7 +179,7 @@
     <div class="lbl"><span class="n">05</span><span class="t">Sponsor</span></div>
     <div class="intro rv">
       <p class="lead">Materials, machine time, components and software are what we need most. Funding helps too. Anyone who joins while we're still modeling can have a say in which parts end up on the bikes.</p>
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn primary" href="#contact">Get in touch →</a>
     </div>
     <dl class="spec rv">
       <dt>Materials</dt><dd>Tubing and composite stock for frames and the mountain bike's linkage</dd>
@@ -187,11 +188,10 @@
     </dl>
 
     <h3 class="sub">Sponsors</h3>
-    <table class="rv">
-      <tbody>
-        <tr><td><a href="https://www.onshape.com/" aria-label="Visit Onshape"><img class="sponsor-logo" src="https://www.onshape.com/cdn-images/a78f7568040f105efeb382b77cf06a696223233f-216x49.svg" alt="Onshape"></a></td>
-      </tbody>
-    </table>
+    <div class="sponsor-row rv">
+      <a href="https://www.onshape.com/" aria-label="Visit Onshape"><img class="sponsor-logo" src="onshape-logo.png" width="216" height="48" alt="Onshape"></a>
+      <a href="https://www.purdue.edu/" aria-label="Visit Purdue University"><img class="sponsor-logo light-only" src="purdue-logo.png" width="216" height="39" alt="Purdue University"><img class="sponsor-logo dark-only" src="purdue-logo-dark.png" width="216" height="39" alt="Purdue University"></a>
+    </div>
     
     <div id="sponsor-wrap" hidden>
       <h3 class="sub">Current sponsors</h3>
@@ -216,10 +216,10 @@
     <div class="lbl"><span class="n">08</span><span class="t">Contacts</span></div>
     <div class="split">
       <div class="rv">
-        <div class="mail-row"><span class="who">Danwanth Jeyakumar</span><code class="mail">danwanthj@gmail.com</code><span class="acts"><button class="btn copy-address" type="button">Copy address</button><a class="btn" href="https://www.linkedin.com/in/danwanthj/" target="_blank" rel="noopener" aria-label="Danwanth Jeyakumar on LinkedIn">LinkedIn ↗</a></span></div>
-        <div class="mail-row"><span class="who">Alex Wang</span><code class="mail">alexw6842@gmail.com</code><span class="acts"><button class="btn copy-address" type="button">Copy address</button><a class="btn" href="https://www.linkedin.com/in/alex-wang-996704272/" target="_blank" rel="noopener" aria-label="Alex Wang on LinkedIn">LinkedIn ↗</a></span></div>
-        <div class="mail-row"><span class="who">Pradyun Iyer</span><code class="mail">pradyuniyer@gmail.com</code><span class="acts"><button class="btn copy-address" type="button">Copy address</button><a class="btn" href="https://www.linkedin.com/in/pradyuniyer/" target="_blank" rel="noopener" aria-label="Pradyun Iyer on LinkedIn">LinkedIn ↗</a></span></div>
-        <div class="btns"><a class="btn" href="mailto:danwanthj@gmail.com?subject=Sponsoring%20Hedge%20Cycles">Email us</a></div>
+        <div class="mail-row"><span class="who">Danwanth Jeyakumar</span><code class="mail">danwanthj@gmail.com</code><span class="acts"><button class="btn copy-address" type="button">Copy address</button><a class="btn primary" href="https://www.linkedin.com/in/danwanthj/" target="_blank" rel="noopener" aria-label="Danwanth Jeyakumar on LinkedIn">LinkedIn ↗</a></span></div>
+        <div class="mail-row"><span class="who">Alex Wang</span><code class="mail">alexw6842@gmail.com</code><span class="acts"><button class="btn copy-address" type="button">Copy address</button><a class="btn primary" href="https://www.linkedin.com/in/alex-wang-996704272/" target="_blank" rel="noopener" aria-label="Alex Wang on LinkedIn">LinkedIn ↗</a></span></div>
+        <div class="mail-row"><span class="who">Pradyun Iyer</span><code class="mail">pradyuniyer@gmail.com</code><span class="acts"><button class="btn copy-address" type="button">Copy address</button><a class="btn primary" href="https://www.linkedin.com/in/pradyuniyer/" target="_blank" rel="noopener" aria-label="Pradyun Iyer on LinkedIn">LinkedIn ↗</a></span></div>
+        <div class="btns"><a class="btn primary" href="mailto:danwanthj@gmail.com?subject=Sponsoring%20Hedge%20Cycles">Email us →</a></div>
         <p id="copied" aria-live="polite"></p>
       </div>
     </div>

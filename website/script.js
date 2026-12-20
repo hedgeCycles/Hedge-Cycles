@@ -27,10 +27,14 @@ const LINKAGE = {"poses":[[-418.0,20.0,-225.0,350.0,-438.8,32.0,-46.0,380.0],[-4
   const footLogo = document.getElementById('foot-logo');
   if (mk && wd && footLogo) { footLogo.append(mk.cloneNode(true), wd.cloneNode(true)); }
   const giant = document.getElementById('giant');
-  if (wd && giant) giant.append(wd.cloneNode(true));
+  if (wd && giant) {
+    const base = wd.cloneNode(true), fill = wd.cloneNode(true);
+    fill.classList.add('fill');
+    giant.append(base, fill);
+  }
   if (mk) {
     const path = mk.querySelector('path').getAttribute('d');
-    const ico = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-61.7 -231.2 730.9 730.9"><rect x="-61.7" y="-231.2" width="730.9" height="730.9" fill="#F5D000"/><path d="${path}" fill="#111111" fill-rule="evenodd"/></svg>`;
+    const ico = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-61.7 -231.2 730.9 730.9"><rect x="-61.7" y="-231.2" width="730.9" height="730.9" fill="#CFB991"/><path d="${path}" fill="#111111" fill-rule="evenodd"/></svg>`;
     const link = document.createElement('link');
     link.rel = 'icon'; link.type = 'image/svg+xml';
     link.href = 'data:image/svg+xml,' + encodeURIComponent(ico);
@@ -42,17 +46,28 @@ const LINKAGE = {"poses":[[-418.0,20.0,-225.0,350.0,-438.8,32.0,-46.0,380.0],[-4
   const mtbFig = document.getElementById('mtb-fig');
   if (heroSvg && mtbFig) mtbFig.appendChild(heroSvg.cloneNode(true));
 
-  /* ---------- Status bar, header position ---------- */
-  const closeBar = document.querySelector('.bar .x');
-  try { if (sessionStorage.getItem('hc-nobar')) body.classList.add('nobar'); } catch (e) { /* storage blocked */ }
-  if (closeBar) closeBar.addEventListener('click', () => {
-    body.classList.add('nobar');
-    try { sessionStorage.setItem('hc-nobar', '1'); } catch (e) { /* storage blocked */ }
-  });
+  /* ---------- Header position ---------- */
   let ticking = false;
   const onScroll = () => { body.classList.toggle('down', window.scrollY > 40); ticking = false; };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+
+  /* ---------- Dark mode toggle ---------- */
+  const themeBtn = document.getElementById('theme-btn');
+  if (themeBtn) {
+    const sync = () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    sync();
+    themeBtn.addEventListener('click', () => {
+      const dark = root.getAttribute('data-theme') !== 'dark';
+      if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+      try { localStorage.setItem('hc-theme', dark ? 'dark' : 'light'); } catch (e) { /* storage blocked */ }
+      sync();
+    });
+  }
 
   /* ---------- Mobile menu ---------- */
   const menuBtn = document.querySelector('.menu-btn');
@@ -161,12 +176,26 @@ const LINKAGE = {"poses":[[-418.0,20.0,-225.0,350.0,-438.8,32.0,-46.0,380.0],[-4
       set(0.3 + 0.68 * Math.pow(v, 1.2));
       raf = requestAnimationFrame(cycle);
     };
-    const startAuto = () => { if (reduce || raf) return; t0 = null; raf = requestAnimationFrame(cycle); auto.setAttribute('aria-pressed', 'true'); auto.textContent = 'Pause'; };
-    const stopAuto = () => { if (raf) cancelAnimationFrame(raf); raf = null; auto.setAttribute('aria-pressed', 'false'); auto.textContent = 'Play'; };
-    range.addEventListener('input', () => { userPaused = true; stopAuto(); set(range.value / 1000); });
-    auto.addEventListener('click', () => { if (raf) { userPaused = true; stopAuto(); } else { userPaused = false; startAuto(); } });
+    const startAuto = () => { if (reduce || raf) return; t0 = null; raf = requestAnimationFrame(cycle); auto.setAttribute('aria-pressed', 'true'); auto.setAttribute('aria-label', 'Pause animation'); };
+    const stopAuto = () => { if (raf) cancelAnimationFrame(raf); raf = null; auto.setAttribute('aria-pressed', 'false'); auto.setAttribute('aria-label', 'Play animation'); };
+    range.addEventListener('input', () => { userPaused = true; stopAuto(); if (tween) { cancelAnimationFrame(tween); tween = null; } set(range.value / 1000); });
+    auto.addEventListener('click', () => { if (tween) { cancelAnimationFrame(tween); tween = null; } if (raf) { userPaused = true; stopAuto(); } else { userPaused = false; startAuto(); } });
+    let tween = null;
+    const goTo = (target) => {
+      userPaused = true; stopAuto(); if (tween) cancelAnimationFrame(tween);
+      const from = range.value / 1000, start = performance.now(), dur = reduce ? 0 : 450;
+      const step = (now) => {
+        const k = dur ? Math.min(1, (now - start) / dur) : 1;
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        set(from + (target - from) * e);
+        tween = k < 1 ? requestAnimationFrame(step) : null;
+      };
+      tween = requestAnimationFrame(step);
+    };
+    document.getElementById('rig-min').addEventListener('click', () => goTo(0));
+    document.getElementById('rig-max').addEventListener('click', () => goTo(1));
     set(0.3);
-    if (reduce) { auto.textContent = 'Play'; auto.setAttribute('aria-pressed', 'false'); }
+    if (reduce) { auto.setAttribute('aria-label', 'Play animation'); auto.setAttribute('aria-pressed', 'false'); }
     if (hasIO) {
       const rigObserver = new IntersectionObserver((en) => {
         if (en[0].isIntersecting && !userPaused) startAuto(); else if (!en[0].isIntersecting) stopAuto();
