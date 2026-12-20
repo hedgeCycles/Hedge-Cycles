@@ -339,6 +339,8 @@ html.js .rv.in { opacity: 1; transform: none; }
 .tl .tag { padding-top: 0; }
 .tl p { font-size: 15px; line-height: 1.4; font-weight: 300; }
 .tl p a { font-weight: 400; text-underline-offset: 3px; }
+.tl p a, .phases p a, .spec dd a { transition: color .2s, text-decoration-color .2s; }
+.tl p a:hover, .tl p a:focus-visible, .phases p a:hover, .spec dd a:hover, .spec dd a:focus-visible { color: var(--accent); text-decoration-color: var(--accent); }
 .merge { position: relative; height: 64px; }
 .merge::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--line); }
 .merge::after { content: ""; position: absolute; left: 8px; top: 0; height: 64px; width: calc(50% + 21px); box-sizing: border-box; border: 2px solid var(--line); border-top: 0; border-left: 0; border-bottom-right-radius: 32px; }
