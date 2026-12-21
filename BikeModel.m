@@ -1,3 +1,4 @@
+%% 
 % All lengths in mm, all angles in degrees.
 % (0,0) is the bottom bracket (where the cranks spin). x = forward, y = up.
 clear; clc; close all;
@@ -14,6 +15,7 @@ bbDrop    = 70;    % how far the BB sits below the axles
 forkOff   = 45;    % fork offset (rake)
 wheelR    = 340;   % wheel + tire radius
 crankLen  = 172.5; % crank length
+%% 
 
 %% RIDER NUMBERS (ANSUR II, average man. Swap in any percentile.)
 thigh    = 408;    % trochanterion height - femoral epicondyle height
