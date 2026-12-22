@@ -143,7 +143,8 @@ h2{font:700 clamp(21px,1.75vw,28px)/1.3 var(--sans);margin:0 0 14px}
 html:has(dialog.spec[open]){overflow:hidden}
 dialog.spec{width:min(1120px,calc(100% - 2*var(--gut)));max-width:none;max-height:calc(var(--vh,100vh) - 48px);margin:auto;padding:0;background:var(--band);color:var(--ink);border:1px solid var(--ln);overflow:auto;overscroll-behavior:contain}
 dialog.spec::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-dialog.spec[open]{animation:spin .35s ease-out}@keyframes spin{from{opacity:0;transform:translateY(14px)}}
+dialog.spec[open]{animation:spin .8s cubic-bezier(.2,.7,.2,1)}@keyframes spin{from{opacity:0;transform:translateY(28px)}}
+dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity:0}}
 .sx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln)}
 .sx>*{background:var(--band)}
 .sxh{grid-column:span 4;display:flex;align-items:center;gap:24px;padding:20px 24px;position:sticky;top:0;z-index:2;background:var(--band);flex-wrap:wrap}
