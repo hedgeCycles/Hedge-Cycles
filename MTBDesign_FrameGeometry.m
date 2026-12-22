@@ -12,7 +12,7 @@
 
 %% Houskeeping
 % Clean up workspace
-clc; clear; close all;
+% clc; clear; close all;
 
 
 %% Known Variables

@@ -17,7 +17,7 @@
 
 %% Houskeeping
 % Clean up workspace
-clc; clear; close all;
+% clc; clear; close all;
 
 
 %% Inputs

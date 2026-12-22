@@ -15,13 +15,14 @@ frameGeom = 'MTBDesign_FrameGeometry.m';
 gitsync =  'MTBDesign_GitSync.m';
 latdyn = 'MTBDesign_LateralDynamics.m';
 whipple = 'whipple_pull_force_abcd.m';
+runfiles = 'MTBDesign_RunFiles.m';
 
 % Push to Github
-cd("/Users/danwanthj/Documents/Projects/MTB");
+cd("/Users/danwanthj/Documents/GitHub/Hedge-Cycles");
 repo = gitrepo;
 pull(repo);
 add(repo, gitsync); % update second item
-msg = 'Added code completion message and new file variables.';
-commit(repo, Files=gitsync, Message=msg); % update Files entry
+msg = 'removed housekeeping';
+commit(repo, Files=statics, Message=msg); % update Files entry
 push(repo);
 disp("Successfully pushed to Github!");
