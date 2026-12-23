@@ -20,6 +20,7 @@ cd("/Users/danwanthj/Documents/GitHub/Hedge-Cycles");
 repo = gitrepo;
 
 changed = repo.ModifiedFiles;
+disp(changed)
 if ~isempty(changed)
     disp(changed)
     add(repo, changed)
