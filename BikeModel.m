@@ -10,8 +10,8 @@ headAng   = 73;    % head tube angle
 seatAng   = 73.5;  % seat tube angle
 headLen   = 150;   % head tube length
 seatLen   = 540;   % seat tube length
-chainstay = 410;   % BB to rear axle
-bbDrop    = 70;    % how far the BB sits below the axles
+chainstay = 440;   % BB to rear axle
+bbDrop    = 75;    % how far the BB sits below the axles
 forkOff   = 45;    % fork offset (rake)
 wheelR    = 340;   % wheel + tire radius
 crankLen  = 172.5; % crank length
@@ -31,8 +31,8 @@ crankAng   = 90;   % 0 = pedal at top, 90 = pedal forward, 180 = bottom
 torsoAng   = 45;   % torso lean, 0 = flat, 90 = bolt upright
 stemPlusBar = 180; % how far the hands sit in front of the head tube top
 handsUp     = 40;  % how far the hands sit above the head tube top
-riderMass   = 110.7; % kg. ANSUR II 95th percentile man (50th percentile is about 85)
-pedalFrac   = 0.25;  % share of body weight going through the pedal (seated cruise ASSUMPTION, change per load case)
+riderMass   = 80; % kg
+pedalFrac   = 10/9.81;  %fraction approximating loads on pedals, Costes et al. 2015, fig 2a "increasing power output and movement optimization in cycling"
 
 %% FIND ALL THE POINTS
 BB      = [0 0];
@@ -93,10 +93,55 @@ CG = (m' * segCG) / sum(m);                     % mass-weighted average = whole-
 % 3 unknowns (saddle, bars, pedal), 2 equations -> pedal force is an input (pedalFrac)
 W  = riderMass*9.81;                            % body weight, N
 Fp = pedalFrac*W;                               % pedal (on the drawn pedal)
-xs = saddle(1);                                 % take moments about the saddle contact
-Fh = (W*(CG(1) - xs) - Fp*(pedal(1) - xs)) / (hands(1) - xs);   % bars
-Fs = W - Fp - Fh;                               % saddle
-if Fh < 0 || Fs < 0, disp('WARNING: negative contact force. Rider would tip; check pose or pedalFrac.'); end
+xs = saddle(1);  % take moments about the saddle contact
+ys = saddle(2);
+slope = -0.30:0.01:0.30;
+theta = atan(slope);
+Fh = (W*cos(theta)*(CG(1)-xs) - W*sin(theta)*(CG(2)-ys) - Fp*(pedal(1)-xs)) / (hands(1)-xs);
+Fs = W*cos(theta) - Fp - Fh;
+if Fs < 0, disp('WARNING: negative saddle force. Rider would lift off the saddle (standing case).'); end
+if Fh < 0, disp('NOTE: negative bar force = rider pulling up on the bars (seen in Costes et al. 2015 at high power).'); end
+plot(slope*100, Fs, slope*100, Fh); legend('saddle','bars'); xlabel('slope %'); ylabel('N')
+
+%CG optimization script, runs through diff geometry sweeps
+bikeMass = 11.3; %kg, 25lb mass target
+bikeCG = [0,150]; %placeholder cg for time being, iterate as cad is done
+chainstaySweep = 420:5:450; %420mm is smallest
+BBdropSweep = 60:5:80; %bbdrop sweep
+avgSlope = 0.06; %approximated avg 6% climb
+climbSlope =0.2; %approximated 20% worst climb case
+targetWeightDist =0.4; %want weight to lean backwards slightly, fronts take more load
+pedalHalfThickness = 10; %mm
+pedalGroundClearance = 80; %mm
+results = [];
+for chainstayTry = chainstaySweep
+    for BBdropTry = BBdropSweep
+        rearAxleTry = [-sqrt(chainstayTry^2-BBdropTry^2) BBdropTry]; %pythagorean
+        forkDist = (BBdropTry - htBot(2)-forkOff*fwd(2))/down(2); %dist steer axis to axle hieght
+        frontAxleTry = htBot + forkDist*down + forkOff*fwd; 
+        groundTry = BBdropTry - wheelR; 
+        %bike+human cg calcs
+        totalCG = (riderMass*CG + bikeMass*bikeCG)/(riderMass+bikeMass);
+        rearToCG = totalCG(1) - rearAxleTry(1);
+        cgToFront = frontAxleTry(1) - totalCG(1);
+        cgHeight  = totalCG(2) - groundTry;
+        wheelbaseTry = rearToCG + cgToFront;
+        
+        pedalClearance = (wheelR -BBdropTry) - crankLen -pedalHalfThickness;
+
+        frontWeightDist = @(slope) (rearToCG*cos(atan(slope))-cgHeight*sin(atan(slope)))/ wheelbaseTry;
+        
+        results(end+1,:) = [chainstayTry BBdropTry wheelbaseTry cgHeight pedalClearance frontWeightDist(0) frontWeightDist(avgSlope) frontWeightDist(climbSlope) rearToCG/cgHeight cgToFront/cgHeight];
+    end
+end
+resultsTable = array2table(results, 'VariableNames', {'chainstay','BBdrop','wheelbase','cgHeight','pedalClearance','weightDistFlat','weightDistAvg','weightDistClimb','liftSlope','pitchSlope'});
+passes = resultsTable.liftSlope >= 1.5*climbSlope & resultsTable.weightDistClimb >= 0.20 & resultsTable.pitchSlope >= 0.50 & resultsTable.pedalClearance >= pedalGroundClearance;
+goodDesigns = resultsTable(passes,:);
+goodDesigns.weightDistError = abs(goodDesigns.weightDistAvg - targetWeightDist); %how far off target split
+bestDesigns = sortrows(goodDesigns, {'weightDistError','cgHeight'}); %closest to target split, then lowest cg
+disp(bestDesigns(1:min(5,height(bestDesigns)), :))
+%disp(resultsTable(:, {'chainstay','BBdrop','weightDistAvg','weightDistClimb'})) %full sweep passes
+if isempty(bestDesigns), disp('NO DESIGNS PASS, check disp(resultsTable) to see which check fails'); end
 
 %% DRAW (just lines)
 figure('Color','w'); hold on; axis equal; grid on;
@@ -168,8 +213,12 @@ fprintf('Wheelbase: %.0f mm\n', frontAx(1) - rearAx(1));
 fprintf('\nRider CG: (%.0f, %.0f) mm from BB, %.0f mm above ground\n', CG, CG(2) - (bbDrop - wheelR));
 fprintf('  %.0f mm above the saddle (Swearingen 1962 check: ~130 folded to ~250 upright)\n', CG(2) - saddle(2));
 fprintf('\nContact loads, %.1f kg rider (W = %.0f N), pedal share %.0f%%:\n', riderMass, W, 100*pedalFrac);
-fprintf('  Saddle %6.0f N  (%2.0f%%)\n', Fs, 100*Fs/W);
-fprintf('  Bars   %6.0f N  (%2.0f%%)\n', Fh, 100*Fh/W);
+[FsMax, iS] = max(Fs);   [FhMax, iH] = max(Fh);
+[FsMin, jS] = min(Fs);   [FhMin, jH] = min(Fh);
+fprintf('  Saddle max %6.0f N (%3.0f%% W) at %+3.0f%% slope\n', FsMax, 100*FsMax/W, 100*slope(iS));
+fprintf('  Bars   max %6.0f N (%3.0f%% W) at %+3.0f%% slope\n', FhMax, 100*FhMax/W, 100*slope(iH));
+fprintf('  Saddle min %6.0f N (%3.0f%% W) at %+3.0f%% slope\n', FsMin, 100*FsMin/W, 100*slope(jS));
+fprintf('  Bars   min %6.0f N (%3.0f%% W) at %+3.0f%% slope\n', FhMin, 100*FhMin/W, 100*slope(jH));
 fprintf('  Pedal  %6.0f N  (%2.0f%%)\n', Fp, 100*Fp/W);
 fprintf('\nFrame points for your truss / Onshape (x, y):\n');
 fprintf('  BB            %7.1f %7.1f\n', BB);
