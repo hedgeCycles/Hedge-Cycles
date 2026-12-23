@@ -23,6 +23,7 @@ img{display:block;max-width:100%}
 .g6{grid-template-columns:repeat(6,minmax(0,1fr))}.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}
 body{display:flex;flex-direction:column;min-height:var(--vh,100vh)}.page:not([hidden]){flex:1;display:flex;flex-direction:column}.fill .band{flex:1;display:flex;flex-direction:column}.fill .band>.g,.fill .band>.sp2{flex:1}#sponsor-list .row{display:flex;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ic{display:inline-block;width:.8em;height:.8em;margin-left:.35em;vertical-align:-.05em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <script>
 /* Scale the 1440px design up on wide screens so proportions stay the same */
@@ -192,7 +193,7 @@ dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity
 </style>
 <dialog class="spec" id="spec-mtb" aria-labelledby="spec-mtb-t">
   <div class="sx">
-    <header class="sxh"><div><span class="ey">Specs</span><h2 id="spec-mtb-t">MTB</h2></div><a class="u" href="https://github.com/sock745/Bike-Physics-Model">Model code ↗</a><div class="ms">37<small>lb</small><span>Target mass · about 16.8 kg, complete bike</span></div><form method="dialog"><button class="sxx" aria-label="Close specs">&times;</button></form></header>
+    <header class="sxh"><div><span class="ey">Specs</span><h2 id="spec-mtb-t">MTB</h2></div><a class="u" href="https://github.com/sock745/Bike-Physics-Model">Model code<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a><div class="ms">37<small>lb</small><span>Target mass · about 16.8 kg, complete bike</span></div><form method="dialog"><button class="sxx" aria-label="Close specs">&times;</button></form></header>
     <p class="sxl">A trail-focused mountain bike with a Horst-link four-bar rear suspension, Fox 36 fork, custom e-derailleur, hydraulic brakes and a full aluminum frame, built to show the ultimate inspiration of performance and engineering.</p>
     <div class="rg" id="rig">
       <div class="vw"><svg viewBox="-860 -560 1120 940" role="img" aria-label="Rear suspension linkage moving through its travel"></svg></div>
@@ -223,7 +224,7 @@ dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity
 </dialog>
 <dialog class="spec" id="spec-road" aria-labelledby="spec-road-t">
   <div class="sx">
-    <header class="sxh"><div><span class="ey">Specs</span><h2 id="spec-road-t">Road bike</h2></div><a class="u" href="https://github.com/sock745/Bike-Physics-Model">Model code ↗</a><div class="ms">25<small>lb</small><span>Target mass · about 11.3 kg, complete bike</span></div><form method="dialog"><button class="sxx" aria-label="Close specs">&times;</button></form></header>
+    <header class="sxh"><div><span class="ey">Specs</span><h2 id="spec-road-t">Road bike</h2></div><a class="u" href="https://github.com/sock745/Bike-Physics-Model">Model code<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a><div class="ms">25<small>lb</small><span>Target mass · about 11.3 kg, complete bike</span></div><form method="dialog"><button class="sxx" aria-label="Close specs">&times;</button></form></header>
     <p class="sxl">A square-tube aluminum road frame. Rider fit from anthropometric data (ANSUR II) sets the geometry, a static truss and frame model sets the loads, and finite element analysis sizes the tubes.</p>
     <div class="fig"><img src="bikemodel.png" alt="MATLAB plot of the road frame with a stick-figure rider and node coordinates" loading="lazy"></div>
     <div class="sxs">Build</div>
@@ -285,7 +286,7 @@ dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity
   <div class="g top">
     <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
     <div class="c s2"><h1>Sponsor Us</h1></div>
-    <p class="c s3 lede"><span>Materials, manufacturing services, and software are what we need most. Funding for parts also helps. Join us today and get your logo and name on our website, bikes, and any social media campaigns we do. &nbsp;<a class="u" href="mailto:danwanthj@gmail.com,alexw6842@gmail.com,pradyuniyer@gmail.com?subject=Sponsoring%20Hedge%20Cycles">Get in touch →</a></span></p>
+    <p class="c s3 lede"><span>Materials, manufacturing services, and software are what we need most. Funding for parts also helps. Join us today and get your logo and name on our website, bikes, and any social media campaigns we do. &nbsp;<a class="u" href="mailto:danwanthj@gmail.com,alexw6842@gmail.com,pradyuniyer@gmail.com?subject=Sponsoring%20Hedge%20Cycles">Get in touch<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a></span></p>
     <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
   </div>
 </header>
@@ -311,8 +312,8 @@ dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity
 <section class="band" id="team-list">
   <div class="g top">
     
-    <div class="c pp"><img src="team-danwanth.jpg" alt="Danwanth Jeyakumar"></div><div class="c who"><b>Danwanth Jeyakumar</b><span>Year: Senior, ME</span><span>Designing: Mountain bike</span></div><div class="c s2 bio">Since I was a kid, I’ve always enjoyed riding, so I yearned to design a custom mountain bike. Following my years of learning about everything Mechanical Engineering and building high-performance cars in Formula SAE, I knew I had the skills to design a MTB from the ground-up.</div><div class="c ct"><a href="mailto:danwanthj@gmail.com">danwanthj@gmail.com</a><a href="https://www.linkedin.com/in/danwanthj/">LinkedIn ↗</a></div><div class="c pp"><img src="team-alex.jpg" alt="Alex Wang"></div><div class="c who"><b>Alex Wang</b><span>Year: Sophomore, ME</span><span>Designing: Road bike</span></div><div class="c s2 bio">I like making what I use. I've engineered my own mechanical keyboard, and now that my second hand bike has rusted out from the previous user leaving it in the snow, I decided to engineer my own.</div><div class="c ct"><a href="mailto:alexw6842@gmail.com">alexw6842@gmail.com</a><a href="https://www.linkedin.com/in/alex-wang-996704272/">LinkedIn ↗</a></div><div class="c pp"><img src="team-pradyun.jpg" alt="Pradyun Iyer"></div><div class="c who"><b>Pradyun Iyer</b><span>Year: Junior, ME</span><span>Designing: Road bike</span></div><div class="c s2 bio"></div><div class="c ct"><a href="mailto:pradyuniyer@gmail.com">pradyuniyer@gmail.com</a><a href="https://www.linkedin.com/in/pradyuniyer/">LinkedIn ↗</a></div>
-    <div class="c row k">Contact</div><div class="c s4 row"><a class="u" href="mailto:danwanthj@gmail.com,alexw6842@gmail.com,pradyuniyer@gmail.com">Email the team →</a></div>
+    <div class="c pp"><img src="team-danwanth.jpg" alt="Danwanth Jeyakumar"></div><div class="c who"><b>Danwanth Jeyakumar</b><span>Year: Senior, ME</span><span>Designing: Mountain bike</span></div><div class="c s2 bio">Since I was a kid, I’ve always enjoyed riding, so I yearned to design a custom mountain bike. Following my years of learning about everything Mechanical Engineering and building high-performance cars in Formula SAE, I knew I had the skills to design a MTB from the ground-up.</div><div class="c ct"><a href="mailto:danwanthj@gmail.com">danwanthj@gmail.com</a><a href="https://www.linkedin.com/in/danwanthj/">LinkedIn<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></div><div class="c pp"><img src="team-alex.jpg" alt="Alex Wang"></div><div class="c who"><b>Alex Wang</b><span>Year: Sophomore, ME</span><span>Designing: Road bike</span></div><div class="c s2 bio">I like making what I use. I've engineered my own mechanical keyboard, and now that my second hand bike has rusted out from the previous user leaving it in the snow, I decided to engineer my own.</div><div class="c ct"><a href="mailto:alexw6842@gmail.com">alexw6842@gmail.com</a><a href="https://www.linkedin.com/in/alex-wang-996704272/">LinkedIn<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></div><div class="c pp"><img src="team-pradyun.jpg" alt="Pradyun Iyer"></div><div class="c who"><b>Pradyun Iyer</b><span>Year: Junior, ME</span><span>Designing: Road bike</span></div><div class="c s2 bio"></div><div class="c ct"><a href="mailto:pradyuniyer@gmail.com">pradyuniyer@gmail.com</a><a href="https://www.linkedin.com/in/pradyuniyer/">LinkedIn<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.5 3H9v4.5"/></svg></a></div>
+    <div class="c row k">Contact</div><div class="c s4 row"><a class="u" href="mailto:danwanthj@gmail.com,alexw6842@gmail.com,pradyuniyer@gmail.com">Email the team<svg class="ic" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a></div>
   </div>
 </section>
 </main>
