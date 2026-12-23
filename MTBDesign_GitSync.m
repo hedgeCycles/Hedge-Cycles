@@ -8,20 +8,25 @@
 % Clean up workspace
 clc; clear; close all;
 
-%% MTB Git Sync
-% Files
-statics = 'MTBDesign_Statics.m';
-frameGeom = 'MTBDesign_FrameGeometry.m';
-gitsync =  'MTBDesign_GitSync.m';
-latdyn = 'MTBDesign_LateralDynamics.m';
-whipple = 'whipple_pull_force_abcd.m';
 
-% Push to Github
-cd("/Users/danwanthj/Documents/Projects/MTB");
+%% Settings
+msg  = 'extra display function added';
+user = "danwanthj";
+tok  = getSecret("GITHUB_TOKEN");
+
+
+%% Sync
+cd("/Users/danwanthj/Documents/GitHub/Hedge-Cycles");
 repo = gitrepo;
-pull(repo);
-add(repo, gitsync); % update second item
-msg = 'Added code completion message and new file variables.';
-commit(repo, Files=gitsync, Message=msg); % update Files entry
-push(repo);
+
+changed = repo.ModifiedFiles;
+disp(changed)
+if ~isempty(changed)
+    disp(changed)
+    add(repo, changed)
+    commit(repo, Message = msg)
+end
+
+pull(repo, Username = user, Token = tok);
+push(repo, Username = user, Token = tok);
 disp("Successfully pushed to Github!");

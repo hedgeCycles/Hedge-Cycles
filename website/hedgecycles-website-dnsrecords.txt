@@ -1,0 +1,20 @@
+;; DNS records for hedgecycles.com -> GitHub Pages (hedgeCycles/Hedge-Cycles)
+;; Import in Cloudflare: DNS > Records > Import and Export > Import.
+;; Leave "Proxy imported DNS records" UNCHECKED (records must be DNS only).
+$ORIGIN hedgecycles.com.
+$TTL 3600
+
+;; Apex (hedgecycles.com) -> GitHub Pages IPv4
+@	3600	IN	A	185.199.108.153 ; cf_tags=cf-proxied:false
+@	3600	IN	A	185.199.109.153 ; cf_tags=cf-proxied:false
+@	3600	IN	A	185.199.110.153 ; cf_tags=cf-proxied:false
+@	3600	IN	A	185.199.111.153 ; cf_tags=cf-proxied:false
+
+;; Apex (hedgecycles.com) -> GitHub Pages IPv6
+@	3600	IN	AAAA	2606:50c0:8000::153 ; cf_tags=cf-proxied:false
+@	3600	IN	AAAA	2606:50c0:8001::153 ; cf_tags=cf-proxied:false
+@	3600	IN	AAAA	2606:50c0:8002::153 ; cf_tags=cf-proxied:false
+@	3600	IN	AAAA	2606:50c0:8003::153 ; cf_tags=cf-proxied:false
+
+;; www.hedgecycles.com -> GitHub Pages (redirects to apex)
+www	3600	IN	CNAME	hedgecycles.github.io. ; cf_tags=cf-proxied:false
