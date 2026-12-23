@@ -27,6 +27,6 @@ if ~isempty(changed)
     commit(repo, Message = msg)
 end
 
-pull(repo, Username = user, Token = tok); % 2. bring in teammates' commits
-push(repo, Username = user, Token = tok); % 3. send yours
+pull(repo, Username = user, Token = tok);
+push(repo, Username = user, Token = tok);
 disp("Successfully pushed to Github!");
