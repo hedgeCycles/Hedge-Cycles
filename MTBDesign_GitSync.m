@@ -10,7 +10,7 @@ clc; clear; close all;
 
 
 %% Settings
-msg  = 'can graph now!';
+msg  = 'extra display function added';
 user = "danwanthj";
 tok  = getSecret("GITHUB_TOKEN");
 
