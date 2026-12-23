@@ -10,7 +10,7 @@ clc; clear; close all;
 
 
 %% Settings
-msg  = 'extra display function added';
+msg  = 'CG file got masses';
 user = "danwanthj";
 tok  = getSecret("GITHUB_TOKEN");
 
