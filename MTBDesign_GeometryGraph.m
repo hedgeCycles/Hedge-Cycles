@@ -1,14 +1,34 @@
 %% Plotting Bike
 figure();
 
+% Colors (points and lines use separate sets -- a dot and a line never get confused in the legend)
+% Points
+clr.BB = [228 26 28] / 255;            % red
+clr.SeatTubeTop = [255 127 0] / 255;   % orange
+clr.Saddle = [77 175 74] / 255;        % green
+clr.HeadTubeTop = [55 126 184] / 255;  % blue
+clr.HeadTubeBot = [0 200 220] / 255;   % cyan
+clr.StemClamp = [152 78 163] / 255;    % purple
+clr.Handlebar = [166 86 40] / 255;     % brown
+clr.RiderCG = [255 0 200] / 255;       % hot pink
+clr.BikeCG = [128 128 128] / 255;      % gray
+clr.CG = [0 0 0];                      % black
+% Lines
+clr.SeatTube = [55 126 184] / 255;     % blue
+clr.HeadTube = [228 26 28] / 255;      % red
+clr.DownTube = [77 175 74] / 255;      % green
+clr.TopTube = [255 127 0] / 255;       % orange
+clr.Stem = [152 78 163] / 255;         % purple
+clr.Steerer = [166 86 40] / 255;       % brown
+
 % Bottom Bracket
-scatter(0,0,50,'red','filled','o','DisplayName','Bottom Bracket');
+scatter(0,0,100,clr.BB,'filled','o','DisplayName','Bottom Bracket');
 hold on;
 grid on;
 
 % Axle
-scatter(Fx0,Fy0,50,'black','filled','o','HandleVisibility','off');
-scatter(Rx0,Ry0,50,'black','filled','o','HandleVisibility','off');
+scatter(Fx0,Fy0,75,'black','*','LineWidth',1.5,'HandleVisibility','off');
+scatter(Rx0,Ry0,75,'black','*','LineWidth',1.5,'HandleVisibility','off');
 
 % Wheels + Tires
 r = 740 / 2; % mm
@@ -21,33 +41,33 @@ plot(FWheel_x,FWheel_y,'black','LineWidth',1.5,'HandleVisibility','off');
 plot(RWheel_x,RWheel_y,'black','LineWidth',1.5,'HandleVisibility','off');
 
 % Seat Tube
-scatter(seatTubex,seatTubey,50,'filled','o','DisplayName','Seat Tube Top');
+scatter(seatTubex,seatTubey,50,clr.SeatTubeTop,'filled','o','DisplayName','Seat Tube Top');
 BBToSeatTubex = [0,seatTubex];
 BBToSeatTubey = [0,seatTubey];
-plot(BBToSeatTubex,BBToSeatTubey,'LineWidth',1.5,'DisplayName','Seat Tube');
+plot(BBToSeatTubex,BBToSeatTubey,'Color',clr.SeatTube,'LineWidth',1.5,'DisplayName','Seat Tube');
 
 % Saddle
-scatter(saddlex,saddley,50,'filled','o','DisplayName','Saddle');
+scatter(saddlex,saddley,50,clr.Saddle,'filled','o','DisplayName','Saddle');
 seatTubeToSaddlex = [seatTubex,saddlex];
 seatTubeToSaddley = [seatTubey,saddley];
 plot(seatTubeToSaddlex,seatTubeToSaddley,'black','LineWidth',1.5,'HandleVisibility','off');
 
 % Head Tube
-scatter(headTubeTopx,headTubeTopy,50,'filled','o','DisplayName','Head Tube Top');
-scatter(headTubeBotx,headTubeBoty,50,'filled','o','DisplayName','Head Tube Bottom');
+scatter(headTubeTopx,headTubeTopy,50,clr.HeadTubeTop,'filled','o','DisplayName','Head Tube Top');
+scatter(headTubeBotx,headTubeBoty,50,clr.HeadTubeBot,'filled','o','DisplayName','Head Tube Bottom');
 headTubex = [headTubeTopx,headTubeBotx];
 headTubey = [headTubeTopy,headTubeBoty];
-plot(headTubex,headTubey,'LineWidth',1.5,'DisplayName','Head Tube');
+plot(headTubex,headTubey,'Color',clr.HeadTube,'LineWidth',1.5,'DisplayName','Head Tube');
 
 % Down Tube
 downTubex = [0,headTubeBotx];
 downTubey = [0,headTubeBoty];
-plot(downTubex,downTubey,'LineWidth',1.5,'DisplayName','Down Tube');
+plot(downTubex,downTubey,'Color',clr.DownTube,'LineWidth',1.5,'DisplayName','Down Tube');
 
 % Top Tube
 topTubex = [headTubeTopx,topTubeAttachmentx];
 topTubey = [headTubeTopy,topTubeAttachmenty];
-plot(topTubex,topTubey,'LineWidth',1.5,'DisplayName','Top Tube');
+plot(topTubex,topTubey,'Color',clr.TopTube,'LineWidth',1.5,'DisplayName','Top Tube');
 
 % Fork
 forkx = [headTubeBotx, crownx, forkEndx, Fx0]; % last step = fork offset to the axle
@@ -55,21 +75,21 @@ forky = [headTubeBoty, crowny, forkEndy, Fy0];
 plot(forkx, forky, 'black', 'LineWidth', 1.5, 'HandleVisibility', 'off');
 
 % Handlebar
-scatter(stemClampx,stemClampy,50,'filled','o','DisplayName','Stem Clamp');
-scatter(handlex,handley,50,'filled','o','DisplayName','Handlebar Center Point');
+scatter(stemClampx,stemClampy,50,clr.StemClamp,'filled','o','DisplayName','Stem Clamp');
+scatter(handlex,handley,50,clr.Handlebar,'filled','o','DisplayName','Handlebar Center Point');
 handlebarx = [stemClampx,handlex];
 handlebary = [stemClampy,handley];
-plot(handlebarx,handlebary,'LineWidth',1.5,'DisplayName','Stem');
+plot(handlebarx,handlebary,'Color',clr.Stem,'LineWidth',1.5,'DisplayName','Stem');
 steererx = [headTubeTopx,stemClampx];
 steerery = [headTubeTopy,stemClampy];
-plot(steererx,steerery,'LineWidth',1.5,'DisplayName','Steerer');
+plot(steererx,steerery,'Color',clr.Steerer,'LineWidth',1.5,'DisplayName','Steerer');
 
 
 %% Plotting Rider
 % CGs
-scatter(rider.CG(1),rider.CG(2),50,'filled','o','DisplayName','Rider CG');
-scatter(bike.CG(1),bike.CG(2),50,'filled','o','DisplayName','Bike CG');
-scatter(CG(1),CG(2),50,'filled','o','DisplayName','Overall CG');
+scatter(rider.CG(1),rider.CG(2),75,clr.RiderCG,'x','LineWidth',1.5,'DisplayName','Rider CG');
+scatter(bike.CG(1),bike.CG(2),75,clr.BikeCG,'x','LineWidth',1.5,'DisplayName','Bike CG');
+scatter(CG(1),CG(2),200,clr.CG,'filled','p','DisplayName','Overall CG');
 
 legend('Location', 'northeastoutside');
 axis equal;
