@@ -56,42 +56,137 @@ end
 saddleHeight = 0.883 * rider.measure.Inseam;
 crankLength = 0.2 * rider.measure.Inseam;
 
-% Joints
-joint = ["Knee","Ankle","Shoulder","Elbow","Wrist","HeadCenter"];
-position = [172,540;62,144;46,1262;193,967;384,786;175,1415];
-
-for i = 1:length(joint)
-    rider.jointPos.(joint(i)) = position(i,:);
-end
-
-% Knuckles
-armVector = [gripx,gripy] - rider.jointPos.Elbow;
-armVectorMag = norm(armVector);
-armUnitVector = armVector / armVectorMag;
-rider.jointPos.Knuckles = 0.8 * rider.measure.HandLength * armUnitVector + rider.jointPos.Wrist;
+% Pose Assumptions
+crankAng   = 0;    % [deg] crank angle from horizontal (0 = level)
+footAng    = 20;   % [deg] foot angle, heel up from horizontal
+elbowAng   = 160;  % [deg] interior elbow angle (180 = straight arm)
+headAng    = 50;   % [deg] shoulder-to-head-center angle from horizontal
+headDist   = 200;  % [mm]  shoulder to head center
+hipOffset  = 55;   % [mm]  saddle top to hip joint
+ballOffset = 20;   % [mm]  pedal spindle to ball of foot
 
 % Hip
-rider.jointPos.Hip = [saddlex,rider.measure.HipHeight];
+rider.jointPos.Hip = [saddlex,saddley + hipOffset];
 
-% Ball of Foot
-crankAng = 20; % deg
-rider.jointPos.BallOfFoot = crankLength * [cosd(crankAng),sind(crankAng)] + [0,20];
+% Legs
+prefix = ["","Back"];
+sgn    = [1,-1];
+for i = 1:length(prefix)
+    pedal = sgn(i) * crankLength * [cosd(crankAng),sind(crankAng)];
+    ball  = pedal + [0,ballOffset];
+    ankle = ball + rider.segment.ab * [-cosd(footAng),sind(footAng)] ...
+        + rider.segment.ha * [ sind(footAng),cosd(footAng)];
+
+    [k1,k2] = circleIntersect(rider.jointPos.Hip,rider.segment.Lth, ...
+        ankle,rider.segment.Lsh);
+    if k1(1) > k2(1)            % knee points forward -> larger x
+        knee = k1;
+    else
+        knee = k2;
+    end
+
+    rider.jointPos.(prefix(i) + "BallOfFoot") = ball;
+    rider.jointPos.(prefix(i) + "Ankle") = ankle;
+    rider.jointPos.(prefix(i) + "Knee") = knee;
+end
+
+% Shoulder
+grip = [gripx,gripy];
+Lua  = rider.segment.Lua;
+Lfg  = rider.segment.Lfg;
+shoulderToGrip = sqrt(Lua^2 + Lfg^2 - 2*Lua*Lfg*cosd(elbowAng));
+
+[s1,s2] = circleIntersect(rider.jointPos.Hip,rider.segment.Lt,grip,shoulderToGrip);
+if s1(2) > s2(2)                % shoulder above -> larger y
+    rider.jointPos.Shoulder = s1;
+else
+    rider.jointPos.Shoulder = s2;
+end
+
+% Elbow
+[e1,e2] = circleIntersect(rider.jointPos.Shoulder,Lua,grip,Lfg);
+if e1(2) < e2(2)                % elbow bends down -> smaller y
+    rider.jointPos.Elbow = e1;
+else
+    rider.jointPos.Elbow = e2;
+end
+
+% % Joints
+% joint = ["Knee","Ankle","Shoulder","Elbow","Wrist","HeadCenter"];
+% position = [172,540;62,144;46,1262;193,967;384,786;175,1415];
+% 
+% for i = 1:length(joint)
+%     rider.jointPos.(joint(i)) = position(i,:);
+% end
+
+% Knuckles
+armVector = grip - rider.jointPos.Elbow;
+armUnitVector = armVector / norm(armVector);
+rider.jointPos.Wrist = rider.jointPos.Elbow + rider.measure.Forearm * armUnitVector;
+rider.jointPos.Knuckles = 0.8 * rider.measure.HandLength * armUnitVector + rider.jointPos.Wrist;
+
+% Head Center
+rider.jointPos.HeadCenter = rider.jointPos.Shoulder + headDist * [cosd(headAng),sind(headAng)];
 
 
-%% Finding CG
+%% Finding Rider CG
 % CG Location Fraction
-cgSegment = ["Trunk","UpperArm","Forearm","Hand","Thigh","Shank","Foot","HeadNeck"];
-cgLocFrac = [0.5,0.436,0.430,0.506,0.433,0.433,0.5,NaN];
-jointA = ["Hip","Shoulder","Elbow","Wrist","Hip","Knee"];
-jointB = ["Shoulder","Elbow","Wrist","Knuckles","Knee","Ankle","BallOfFoot"];
-
+cgSegment = ["Trunk","UpperArm","Forearm","Hand","Thigh","Shank","Foot", ...
+    "BackThigh","BackShank","BackFoot","HeadNeck"];
+cgLocFrac = [0.5,0.436,0.430,0.506,0.433,0.433,0.5,0.433,0.433,0.5,NaN];
+jointA = ["Hip","Shoulder","Elbow","Wrist","Hip","Knee","Ankle", ...
+    "Hip","BackKnee","BackAnkle"];
+jointB = ["Shoulder","Elbow","Wrist","Knuckles","Knee","Ankle","BallOfFoot", ...
+    "BackKnee","BackAnkle","BackBallOfFoot"];
 for i = 1:length(cgSegment)
     rider.cg.loc.(cgSegment(i)) = cgLocFrac(i);
 end
-
 for i = 1:length(jointA)
     rider.cg.jointA.(jointA(i)) = rider.jointPos.(jointA(i));
     rider.cg.jointB.(jointB(i)) = rider.jointPos.(jointB(i));
 end
 
 % CG Per Segment
+for i = 1:length(cgSegment)
+    if cgSegment(i) == "HeadNeck"
+        rider.cg.segmentCG.(cgSegment(i)) = rider.jointPos.HeadCenter;
+    else
+        rA = rider.cg.jointA.(jointA(i));
+        rB = rider.cg.jointB.(jointB(i));
+        fi = rider.cg.loc.(cgSegment(i));
+        rider.cg.segmentCG.(cgSegment(i)) = rA + fi * (rB - rA);
+    end
+end
+
+% Rider CG
+totalMomentofMass = 0;
+for scg = cgSegment
+    if contains(scg,"Back")
+        scgNew = erase(scg,"Back");
+        momentofMass = rider.mass.(scgNew) * rider.cg.segmentCG.(scg);
+    elseif any(scg == ["UpperArm","Forearm","Hand"])
+        segMass = 2 * rider.mass.(scg);
+        momentofMass = segMass * rider.cg.segmentCG.(scg);
+    else
+        momentofMass = rider.mass.(scg) * rider.cg.segmentCG.(scg);
+    end
+    totalMomentofMass = totalMomentofMass + momentofMass;
+end
+rider.CG = totalMomentofMass / rider.totalMass;
+
+
+%% Finding Bike CG
+
+
+%% Local Functions
+function [P1,P2] = circleIntersect(C1,r1,C2,r2)
+% Two crossing points of circle (center C1, radius r1) and circle (C2, r2)
+v = C2 - C1;
+d = norm(v);
+a  = (r1^2 - r2^2 + d^2) / (2*d);
+h  = sqrt(r1^2 - a^2);
+P0 = C1 + a * v / d;
+n  = [-v(2), v(1)] / d;
+P1 = P0 + h * n;
+P2 = P0 - h * n;
+end
