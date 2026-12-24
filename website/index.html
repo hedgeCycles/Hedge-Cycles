@@ -24,13 +24,13 @@ img{display:block;max-width:100%}
 body{display:flex;flex-direction:column;min-height:var(--vh,100vh)}.page:not([hidden]){flex:1;display:flex;flex-direction:column}.fill .band{flex:1;display:flex;flex-direction:column}.fill .band>.g,.fill .band>.sp2{flex:1}#sponsor-list .row{display:flex;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ic{display:inline-block;width:.8em;height:.8em;margin-left:.35em;vertical-align:-.05em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.hlogo{justify-content:center;gap:clamp(10px,1.6vw,22px);flex-wrap:wrap;cursor:default}
-.hlogo svg{display:block;width:auto;transition:color .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease}
-.hlogo .hmk{height:clamp(44px,6vw,84px);color:var(--gold)}
+.lede.hlogo{justify-content:center;gap:clamp(10px,1.6vw,22px);flex-wrap:wrap;cursor:default;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hlogo svg{display:block;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.85))}
+.hlogo .hmk{height:clamp(44px,6vw,84px);color:var(--gold);transform-origin:50% 90%}
 .hlogo .hwd{height:clamp(28px,3.8vw,54px);color:#fff}
-.hlogo:hover .hmk{color:#fff;transform:translateX(-6px) rotate(-4deg)}
-.hlogo:hover .hwd{color:var(--gold);transform:translateX(6px)}
-.hlogo:hover svg{filter:drop-shadow(0 0 14px rgba(207,185,145,.35))}
+.hlogo:hover .hmk{animation:scurry .9s cubic-bezier(.3,.6,.3,1) both}
+@keyframes scurry{0%{transform:none}12%{transform:translate(-10px,0) scaleX(.94) rotate(3deg)}30%{transform:translate(14px,-7px) rotate(-5deg)}45%{transform:translate(20px,0) rotate(0)}58%{transform:translate(24px,-4px) rotate(-3deg)}72%{transform:translate(26px,0)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.hlogo:hover .hmk{animation:none}}
 </style>
 <script>
 /* Scale the 1440px design up on wide screens so proportions stay the same */
