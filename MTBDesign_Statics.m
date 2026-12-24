@@ -18,7 +18,7 @@ data = struct();
 
 %% Inputs
 % Bring in Geometry Data
-run('MTBDesign_FrameGeometry.m'); 
+%run('MTBDesign_FrameGeometry.m'); 
 
 % Gravity
 g = 9.81; % [m/s^2]
@@ -29,8 +29,8 @@ mBike = 17; % projected bike mass [kg]
 m = mRider + mBike;
 
 % CoM Location
-xG = 30; % from BB; placeholder; need anthropometric model [mm]
-yG = 750; % from BB; placeholder; need anthropometric model [mm]
+xG = CG(1); % from BB
+yG = CG(2); % from BB
 xp = xG - RPos(1); % distance from rear contact
 h = yG + hBB; % height above ground
 
