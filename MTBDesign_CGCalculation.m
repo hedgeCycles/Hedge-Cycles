@@ -23,10 +23,10 @@ end
 
 %% Bike Mass
 % Vectors
-partNames = ["frontWheelTire","rearWheelTire","fork","shockLinkage", ...
-    "drivetrain","frame","brakes","saddle","dropperPost","cockpit",...
-    "other"];
-partMass  = [2.078,2.274,2.04,0.31,2.1,4.31,0.9,0.3,0.6,0.55,0.325];
+partNames = ["FrontWheelTire","RearWheelTire","Fork","ShockLinkage", ...
+    "CrankChain","Cassette","Frame","Brakes","Saddle","DropperPost","Cockpit",...
+    "Other"];
+partMass = [2.078,2.274,2.04,0.31,1.15,0.95,4.31,0.9,0.3,0.6,0.55,0.325];
 
 % Mass [kg]
 bike.totalMass = sum(partMass);
@@ -159,23 +159,113 @@ for i = 1:length(cgSegment)
 end
 
 % Rider CG
-totalMomentofMass = 0;
+riderMomentofMass = 0;
 for scg = cgSegment
     if contains(scg,"Back")
         scgNew = erase(scg,"Back");
-        momentofMass = rider.mass.(scgNew) * rider.cg.segmentCG.(scg);
+        segmentMomentofMass = rider.mass.(scgNew) * rider.cg.segmentCG.(scg);
     elseif any(scg == ["UpperArm","Forearm","Hand"])
         segMass = 2 * rider.mass.(scg);
-        momentofMass = segMass * rider.cg.segmentCG.(scg);
+        segmentMomentofMass = segMass * rider.cg.segmentCG.(scg);
     else
-        momentofMass = rider.mass.(scg) * rider.cg.segmentCG.(scg);
+        segmentMomentofMass = rider.mass.(scg) * rider.cg.segmentCG.(scg);
     end
-    totalMomentofMass = totalMomentofMass + momentofMass;
+    riderMomentofMass = riderMomentofMass + segmentMomentofMass;
 end
-rider.CG = totalMomentofMass / rider.totalMass;
+rider.CG = riderMomentofMass / rider.totalMass;
 
 
 %% Finding Bike CG
+% Tires and Wheels
+bike.cgLoc.FrontWheelTire = FPos;
+bike.cgLoc.RearWheelTire = RPos;
+
+% Fork
+cgLocForkx = (crownx + forkEndx) / 2;
+cgLocForky = (crowny + forkEndy) / 2;
+bike.cgLoc.Fork = [cgLocForkx,cgLocForky];
+
+% Shock Linkage - PLACEHOLDER (ROCKER POINTS NOT SET YET)
+bike.cgLoc.ShockLinkage = [12,306];
+
+% Drivetrain
+bike.cgLoc.CrankChain = [0,0]; % at BB
+bike.cgLoc.Cassette = RPos;
+
+% Brakes
+bike.cgLoc.FrontBrakes = FPos;
+bike.cgLoc.RearBrakes = RPos;
+
+% Saddle
+bike.cgLoc.Saddle = [saddlex,saddley];
+
+% Dropper Post
+cgLocDPx = (seatTubeToSaddlex(2) - seatTubeToSaddlex(1)) / 2;
+cgLocDPy = (seatTubeToSaddley(2) - seatTubeToSaddley(1)) / 2;
+bike.cgLoc.DropperPost = [cgLocDPx,cgLocDPy];
+
+% Cockpit
+bike.cgLoc.Cockpit = [handlex,handley];
+
+% Other
+bike.cgLoc.Other = [0,0];
+
+% Frame
+% Tube end points [mm] (rows, BB origin)
+BB    = [0,0];
+HTtop = Htop(:)';
+HTbot = Hbot(:)';
+STend = STtop(:)';
+TTend = [topTubeAttachmentx,topTubeAttachmenty];
+RAxle = RPos(:)';
+SSRocker = [-131,364];   % placeholder: seatstay-rocker pivot, update from kinematics
+
+% Tube table: name, end A, end B, count (stays come in pairs)
+tube   = ["DownTube","TopTube","SeatTube","HeadTube","Chainstay","Seatstay"];
+tubeA  = [BB; TTend; BB; HTtop; BB; RAxle];
+tubeB  = [HTbot; HTtop; STend; HTbot; RAxle; SSRocker];
+nTube  = [1,1,1,1,2,2];
+
+% Length-weighted mass per tube
+tubeLength = vecnorm(tubeB - tubeA, 2, 2)';           % [mm]
+tubeMass   = bike.mass.Frame * (nTube .* tubeLength) / sum(nTube .* tubeLength);   % [kg]
+
+% CG per tube (midpoint) and frame CG
+frameMoment = [0,0];
+for i = 1:length(tube)
+    bike.frame.(tube(i)).length = tubeLength(i);
+    bike.frame.(tube(i)).mass   = tubeMass(i);
+    bike.frame.(tube(i)).cg     = (tubeA(i,:) + tubeB(i,:)) / 2;
+    frameMoment = frameMoment + tubeMass(i) * bike.frame.(tube(i)).cg;
+end
+bike.cgLoc.Frame = frameMoment / bike.mass.Frame;
+
+% Bike CG
+bikeMomentofMass = 0;
+bikeParts = string(fieldnames(bike.cgLoc));
+for i = 1:length(bikeParts)
+    part = bikeParts(i);
+    r = bike.cgLoc.(part)(:)';  
+    if contains(part,"Brakes")
+        partMomentofMass = r * bike.mass.Brakes;
+    else
+        partMomentofMass = r * bike.mass.(part);
+    end
+    bikeMomentofMass = bikeMomentofMass + partMomentofMass;
+end
+bike.CG = bikeMomentofMass / bike.totalMass;
+
+
+%% Finding Overall CG
+% CG Calculation
+CG = (riderMomentofMass + bikeMomentofMass) / (bike.totalMass + rider.totalMass);
+
+% Displaying CG
+clc;
+fprintf("============== MTB DESIGN - CENTER OF GRAVITY ==============\n");
+fprintf("RIDER:   (%.4f, %.4f) mm\n",rider.CG(1),rider.CG(2));
+fprintf("BIKE:    (%.4f, %.4f) mm\n",bike.CG(1),bike.CG(2));
+fprintf("OVERALL: (%.4f, %.4f) mm\n",CG(1),CG(2));
 
 
 %% Local Functions
