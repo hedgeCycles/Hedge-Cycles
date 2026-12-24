@@ -9,17 +9,25 @@
 6. Run the code to commit your changes
 
 ## Troubleshooting
-A common error occurs: 
-$\color{red}{\text{Unable to push to the remote "origin" at https://github.com/hedgeCycles/Hedge-Cycles.git.}}$
 
-$\color{red}{\text{Error in matlab.git.GitRepository/push}}$
+### "The remote is ahead of your local branch"
 
-$\color{red}{\text{Error in MTBDesign_GitSync (line 41)}}$$
-$\color{red}{\text{push(repo, Username = user, Token = tok);}}$
-$\color{red}{\text{^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^}}$
-$\color{red}{\text{Caused by:}}$
-    $\color{red}{\text{The remote is ahead of your local branch. Pull from the remote and then retry.}}$
+Running `MTBDesign_GitSync` can fail with:
 
-To fix this issue run in Terminal or Windows Powershell:
-$\color{blue}{\text{cd}}$ $\color{green}{\textsf{path/to/Hedge-Cycles}}$
-$\color{blue}{\text{git}}$ $\color{green}{\textsf{pull --no-rebase --no-edit origin main}}$
+```diff
+- Unable to push to the remote "origin" at https://github.com/hedgeCycles/Hedge-Cycles.git.
+- Error in matlab.git.GitRepository/push
+- Error in MTBDesign_GitSync (line 41)
+-     push(repo, Username = user, Token = tok);
+- Caused by:
+-     The remote is ahead of your local branch. Pull from the remote and then retry.
+```
+
+This happens when someone else pushed to `main` after your last pull. To fix it, run this in Terminal (macOS) or PowerShell (Windows):
+
+```bash
+cd path/to/Hedge-Cycles
+git pull --no-rebase --no-edit origin main
+```
+
+Then run `MTBDesign_GitSync` again.
