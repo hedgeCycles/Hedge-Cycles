@@ -7,3 +7,19 @@
 4. Update msg with your message
 5. Update "Files=" item to unique name in commit() function
 6. Run the code to commit your changes
+
+## Troubleshooting
+A common error occurs: 
+$\color{red}{\textsf{Unable to push to the remote "origin" at https://github.com/hedgeCycles/Hedge-Cycles.git.
+
+Error in matlab.git.GitRepository/push
+
+Error in MTBDesign_GitSync (line 41)
+push(repo, Username = user, Token = tok);
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Caused by:
+    The remote is ahead of your local branch. Pull from the remote and then retry.}}$
+
+To fix this issue run in Terminal or Windows Powershell:
+$\color{blue}{\textsf{cd}}$ $\color{green}{\textsf{path/to/Hedge-Cycles}}$
+$\color{blue}{\textsf{git}}$ $\color{green}{\textsf{pull --no-rebase --no-edit origin main}}$
