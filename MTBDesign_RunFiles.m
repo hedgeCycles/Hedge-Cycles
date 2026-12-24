@@ -3,10 +3,13 @@ clc; clear; close all;
 
 
 %% Run Options
-opts.statics    = true; % MTBDesign_Statics.m
-opts.latDyn     = true; % MTBDesign_LateralDynamics.m
+opts.statics = true; % MTBDesign_Statics.m
+opts.latDyn = true; % MTBDesign_LateralDynamics.m
 opts.kinematics = true; % MTBDesign_SuspensionKinematics.m (skipped if file not found)
-opts.saveMat    = false; % save results to MTBDesign_Results.mat
+opts.cg = true; % MTBDesign_CGCalculation.m
+opts.geomCalc = true; % MTBDesign_GeometryCalculation.m
+opts.geomGraph = true; % MTBDesign_GeometryGraph.m
+opts.saveMat = false; % save results to MTBDesign_Results.mat
 
 results = struct();
 runTimes = struct();
@@ -48,6 +51,42 @@ if opts.latDyn
     runTimes.latDyn = toc(t0);
 
     results.latdyn = data;
+    clear data
+end
+
+
+%% Geometry Calculation
+if opts.geomCalc
+    t0 = tic;
+    run('MTBDesign_GeometryCalculation.m');
+    checkWorkspace(exist('opts', 'var'), 'MTBDesign_GeometryCalculation.m');
+    runTimes.geomCalc = toc(t0);
+
+    results.geomCalc = data;
+    clear data
+end
+
+
+%% CG Calculation
+if opts.cg
+    t0 = tic;
+    run('MTBDesign_CGCalculation.m');
+    checkWorkspace(exist('opts', 'var'), 'MTBDesign_CGCalculation.m');
+    runTimes.cg = toc(t0);
+
+    results.cg = data;
+    clear data
+end
+
+
+%% Geometry Graph
+if opts.geomGraph
+    t0 = tic;
+    run('MTBDesign_GeometryGraph.m');
+    checkWorkspace(exist('opts', 'var'), 'MTBDesign_GeometryGraph.m');
+    runTimes.geomGraph = toc(t0);
+
+    results.geomGraph = data;
     clear data
 end
 
