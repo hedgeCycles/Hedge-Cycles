@@ -1,6 +1,6 @@
 %% Housekeeping
-clc; clear; close all;
-run("MTBDesign_GeometryCalculation.m");
+% clc; clear; close all;
+% run("MTBDesign_GeometryCalculation.m");
 
 
 %% Rider Mass
