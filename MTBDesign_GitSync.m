@@ -7,7 +7,7 @@
 clc; clear; close all;
 
 % Settings
-msg  = 'CG file got masses';
+msg  = 'file choosing added';
 user = "danwanthj";
 tok  = getSecret("GITHUB_TOKEN");
 
