@@ -7,7 +7,7 @@
 clc; clear; close all;
 
 % Settings
-msg  = 'file choosing added';
+msg  = 'final push for minor updates';
 user = "danwanthj";
 tok  = getSecret("GITHUB_TOKEN");
 
