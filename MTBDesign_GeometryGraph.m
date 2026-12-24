@@ -91,5 +91,36 @@ scatter(rider.CG(1),rider.CG(2),75,clr.RiderCG,'x','LineWidth',1.5,'DisplayName'
 scatter(bike.CG(1),bike.CG(2),75,clr.BikeCG,'x','LineWidth',1.5,'DisplayName','Bike CG');
 scatter(CG(1),CG(2),200,clr.CG,'filled','p','DisplayName','Overall CG');
 
+% Joint A
+jointANames = string(fieldnames(rider.cg.jointA));
+for i = 1:length(jointANames)
+    jointName = jointANames(i);
+    joint = rider.cg.jointA.(jointName);
+    scatter(joint(1),joint(2),10,'k','filled','o','HandleVisibility','off');
+end
+
+% Joint B
+jointBNames = string(fieldnames(rider.cg.jointB));
+for i = 1:length(jointBNames)
+    jointName = jointBNames(i);
+    joint = rider.cg.jointB.(jointName);
+    scatter(joint(1),joint(2),10,'k','filled','o','HandleVisibility','off');
+end
+
+% Segments
+segmentNames = string(fieldnames(rider.cg.loc));
+for i = 1:length(segmentNames)
+    segmentName = segmentNames(i);
+    if segmentName == "HeadNeck"
+        continue;
+    else
+        rA = rider.cg.jointA.(jointA(i));
+        rB = rider.cg.jointB.(jointB(i));
+        segmentStart = [rA(1),rB(1)];
+        segmentEnd = [rA(2),rB(2)];
+        plot(segmentStart,segmentEnd,'k','LineWidth',1,'HandleVisibility','off');
+    end
+end
+
 legend('Location', 'northeastoutside');
 axis equal;
