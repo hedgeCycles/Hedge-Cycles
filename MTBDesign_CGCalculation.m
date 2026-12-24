@@ -270,7 +270,6 @@ fprintf("OVERALL: (%.4f, %.4f) mm\n",CG(1),CG(2));
 
 %% Local Functions
 function [P1,P2] = circleIntersect(C1,r1,C2,r2)
-% Two crossing points of circle (center C1, radius r1) and circle (C2, r2)
 v = C2 - C1;
 d = norm(v);
 a  = (r1^2 - r2^2 + d^2) / (2*d);
