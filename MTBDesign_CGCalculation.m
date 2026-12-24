@@ -111,14 +111,6 @@ else
     rider.jointPos.Elbow = e2;
 end
 
-% % Joints
-% joint = ["Knee","Ankle","Shoulder","Elbow","Wrist","HeadCenter"];
-% position = [172,540;62,144;46,1262;193,967;384,786;175,1415];
-% 
-% for i = 1:length(joint)
-%     rider.jointPos.(joint(i)) = position(i,:);
-% end
-
 % Knuckles
 armVector = grip - rider.jointPos.Elbow;
 armUnitVector = armVector / norm(armVector);
