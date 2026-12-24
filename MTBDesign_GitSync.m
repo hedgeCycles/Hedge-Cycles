@@ -3,11 +3,11 @@
 % Sync files to github, whenever needed. Pick which files to commit.
 % -------------------------------------------------------------------------
 
-% Houskeeping
+% Housekeeping
 clc; clear; close all;
 
 % Settings
-msg  = 'final push for minor updates';
+msg  = 'spelling error fixed';
 user = "danwanthj";
 tok  = getSecret("GITHUB_TOKEN");
 
