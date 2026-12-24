@@ -130,6 +130,10 @@ steererx = [headTubeTopx,stemClampx];
 steerery = [headTubeTopy,stemClampy];
 plot(steererx,steerery,'LineWidth',1.5,'DisplayName','Steerer');
 
+% Grip
+gripx = handlex - (barWidth / 2 - 100) * sind(barSweep);
+gripy = handley + barRise;
+
 legend('Location', 'northeastoutside');
 axis equal;
 
