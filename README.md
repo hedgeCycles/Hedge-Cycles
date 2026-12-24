@@ -10,16 +10,16 @@
 
 ## Troubleshooting
 A common error occurs: 
-$\color{red}{\textsf{Unable to push to the remote "origin" at https://github.com/hedgeCycles/Hedge-Cycles.git.
+$\color{red}{\text{Unable to push to the remote "origin" at https://github.com/hedgeCycles/Hedge-Cycles.git.}}$
 
-Error in matlab.git.GitRepository/push
+$\color{red}{\text{Error in matlab.git.GitRepository/push}}$
 
-Error in MTBDesign_GitSync (line 41)
-push(repo, Username = user, Token = tok);
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Caused by:
-    The remote is ahead of your local branch. Pull from the remote and then retry.}}$
+$\color{red}{\text{Error in MTBDesign_GitSync (line 41)}}$$
+$\color{red}{\text{push(repo, Username = user, Token = tok);}}$
+$\color{red}{\text{^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^}}$
+$\color{red}{\text{Caused by:}}$
+    $\color{red}{\text{The remote is ahead of your local branch. Pull from the remote and then retry.}}$
 
 To fix this issue run in Terminal or Windows Powershell:
-$\color{blue}{\textsf{cd}}$ $\color{green}{\textsf{path/to/Hedge-Cycles}}$
-$\color{blue}{\textsf{git}}$ $\color{green}{\textsf{pull --no-rebase --no-edit origin main}}$
+$\color{blue}{\text{cd}}$ $\color{green}{\textsf{path/to/Hedge-Cycles}}$
+$\color{blue}{\text{git}}$ $\color{green}{\textsf{pull --no-rebase --no-edit origin main}}$
