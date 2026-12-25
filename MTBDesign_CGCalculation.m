@@ -264,8 +264,8 @@ bike.CG = bikeMomentofMass / bike.totalMass;
 CG = (riderMomentofMass + bikeMomentofMass) / (bike.totalMass + rider.totalMass);
 
 % Displaying CG
-clc;
-fprintf("============== MTB DESIGN - CENTER OF GRAVITY ==============\n");
+%clc;
+fprintf("\n============== MTB DESIGN - CENTER OF GRAVITY ==============\n");
 fprintf("RIDER:   (%.4f, %.4f) mm\n",rider.CG(1),rider.CG(2));
 fprintf("BIKE:    (%.4f, %.4f) mm\n",bike.CG(1),bike.CG(2));
 fprintf("OVERALL: (%.4f, %.4f) mm\n",CG(1),CG(2));
