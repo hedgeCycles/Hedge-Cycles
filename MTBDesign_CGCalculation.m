@@ -66,7 +66,18 @@ hipOffset  = 55;   % [mm]  saddle top to hip joint
 ballOffset = 20;   % [mm]  pedal spindle to ball of foot
 
 % Hip
-rider.jointPos.Hip = [saddlex,saddley + hipOffset];
+if ~exist("riderPose","var")
+    riderPose = "seated"; 
+end
+legScale = (rider.segment.Lth + rider.segment.Lsh) / 899; % paper rider leg = 899 mm (Redfield 2005)
+switch riderPose
+    case "seated"
+        rider.jointPos.Hip = [saddlex,saddley + hipOffset];
+    case "standing"   % Redfield (2005) Fig. 12, hip relative to BB [mm]
+        rider.jointPos.Hip = legScale * [-183,877];
+    case "hipsBack"   % Redfield (2005) Fig. 22, hips shifted back 20 cm
+        rider.jointPos.Hip = legScale * [-385,845];
+end
 
 % Legs
 prefix = ["","Back"];
