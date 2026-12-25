@@ -3,140 +3,140 @@ Point                      x [mm]     y [mm]
 --------------------------------------------
 BB center                     0.0        0.0
 Rear axle                  -438.8       32.0
-Front axle                  801.9       34.0
-Head tube top               470.0      641.7
-Head tube bottom            516.5      542.0
-Fork crown bottom           520.7      532.9
+Front axle                  775.1       34.0
+Head tube top               450.0      627.2
+Head tube bottom            491.8      537.4
+Fork crown bottom           496.1      528.4
 Rear contact patch         -438.8     -334.0
-Front contact patch         801.9     -334.0
-Steer axis @ ground         925.0     -334.0
+Front contact patch         775.1     -334.0
+Steer axis @ ground         898.2     -334.0
 
 Parameter                  Static        Sag
 --------------------------------------------
-Head angle [deg]            65.00      64.32
-BB height [mm]              334.0      295.7
-Wheelbase [mm]             1240.7     1227.3
-Stack [mm]                  641.7
-Reach [mm]                  470.0
+Head angle [deg]            65.00      64.31
+BB height [mm]              334.0      295.8
+Wheelbase [mm]             1214.0     1200.5
+Stack [mm]                  627.2
+Reach [mm]                  450.0
 Mech. trail [mm]            111.5
 Ground trail [mm]           123.1
 
 ============== MTB DESIGN - CENTER OF GRAVITY ==============
-RIDER:   (-1.5145, 895.8374) mm
-BIKE:    (125.6827, 162.8434) mm
-OVERALL: (22.4407, 757.7920) mm
+RIDER:   (-2.1385, 895.1235) mm
+BIKE:    (114.0210, 160.6856) mm
+OVERALL: (19.7379, 756.8062) mm
 
 ================ STATICS SUMMARY ================
 Rider pose: standing
-Inputs: m = 83.8 kg, w = 1240.7 mm, xp = 461.3 mm, h = 1091.8 mm, mu = 0.70
+Inputs: m = 83.8 kg, w = 1214.0 mm, xp = 458.6 mm, h = 1090.8 mm, mu = 0.70
         braking = 0.50 g, climbing accel = 0.00 g
 
 --- Level ground ---
-Front load:   305.7 N  (37.2%)
-Rear load:    516.6 N  (62.8%)
+Front load:   310.6 N  (37.8%)
+Rear load:    511.7 N  (62.2%)
 
 --- Limits (steady speed) ---
-Steepest descent before pitch-over:  35.5 deg
-Steepest climb before front lift:    22.9 deg
+Steepest descent before pitch-over:  34.7 deg
+Steepest climb before front lift:    22.8 deg
 
 --- Descending & braking at 0.50 g ---
 th[deg]     Nf[N]     Nr[N]  Fbrake[N]   muReq   aMax[g]     Pitch    Grip
-    0.0     667.5     154.8      411.2    0.50      0.71        ok      ok
-    5.0     729.4      89.8      482.8    0.59      0.62        ok      ok
-   10.0     788.5      21.3      554.0    0.68      0.53        ok      ok
-   15.0     844.4     -50.1      624.0    0.79      0.43      FAIL    FAIL
-   20.0     896.6    -123.8      692.4    0.90      0.33      FAIL    FAIL
-   25.0     944.7    -199.4      758.7    1.02      0.22      FAIL    FAIL
-   30.0     988.4    -276.2      822.3    1.15      0.12      FAIL    FAIL
-   35.0    1027.3    -353.7      882.8    1.31      0.01      FAIL    FAIL
+    0.0     680.1     142.3      411.2    0.50      0.69        ok      ok
+    5.0     743.3      75.9      482.8    0.59      0.60        ok      ok
+   10.0     803.7       6.2      554.0    0.68      0.51        ok      ok
+   15.0     860.7     -66.4      624.0    0.79      0.41      FAIL    FAIL
+   20.0     914.1    -141.3      692.4    0.90      0.31      FAIL    FAIL
+   25.0     963.2    -218.0      758.7    1.02      0.21      FAIL    FAIL
+   30.0    1007.9    -295.7      822.3    1.15      0.10      FAIL    FAIL
+   35.0    1047.7    -374.1      882.8    1.31     -0.01      FAIL    FAIL
 
 --- Climbing, accel 0.00 g ---
 th[deg]     Nf[N]     Nr[N] Fdrive[N]   muReq   aMax[g]   FrontDn  Traction
-    0.0     305.7     516.6       0.0    0.00      0.42        ok        ok
-    5.0     241.5     577.7      71.7    0.12      0.33        ok        ok
-   10.0     175.4     634.4     142.8    0.23      0.24        ok        ok
-   15.0     108.0     686.3     212.8    0.31      0.15        ok        ok
-   20.0      39.8     732.9     281.3    0.38      0.05        ok        ok
-   25.0     -28.7     774.0     347.5    0.45     -0.04      FAIL        ok
-   30.0     -97.0     809.2     411.2    0.51     -0.13      FAIL        ok
+    0.0     310.6     511.7       0.0    0.00      0.42        ok        ok
+    5.0     245.0     574.2      71.7    0.12      0.33        ok        ok
+   10.0     177.6     632.2     142.8    0.23      0.24        ok        ok
+   15.0     108.8     685.5     212.8    0.31      0.15        ok        ok
+   20.0      39.2     733.6     281.3    0.38      0.05        ok        ok
+   25.0     -30.7     776.0     347.5    0.45     -0.04      FAIL        ok
+   30.0    -100.4     812.6     411.2    0.51     -0.14      FAIL        ok
 =================================================
 
 ============== MTB DESIGN - CENTER OF GRAVITY ==============
-RIDER:   (-119.6778, 858.0214) mm
-BIKE:    (125.6827, 162.8434) mm
-OVERALL: (-73.4689, 727.0979) mm
+RIDER:   (-121.8427, 858.3214) mm
+BIKE:    (114.0210, 160.6856) mm
+OVERALL: (-77.4223, 726.9351) mm
 
 ================ STATICS SUMMARY ================
 Rider pose: hipsBack
-Inputs: m = 83.8 kg, w = 1240.7 mm, xp = 365.4 mm, h = 1061.1 mm, mu = 0.70
+Inputs: m = 83.8 kg, w = 1214.0 mm, xp = 361.4 mm, h = 1060.9 mm, mu = 0.70
         braking = 0.50 g, climbing accel = 0.00 g
 
 --- Level ground ---
-Front load:   242.2 N  (29.4%)
-Rear load:    580.2 N  (70.6%)
+Front load:   244.8 N  (29.8%)
+Rear load:    577.5 N  (70.2%)
 
 --- Limits (steady speed) ---
-Steepest descent before pitch-over:  39.5 deg
-Steepest climb before front lift:    19.0 deg
+Steepest descent before pitch-over:  38.8 deg
+Steepest climb before front lift:    18.8 deg
 
 --- Descending & braking at 0.50 g ---
 th[deg]     Nf[N]     Nr[N]  Fbrake[N]   muReq   aMax[g]     Pitch    Grip
-    0.0     593.8     228.5      411.2    0.50      0.82        ok      ok
-    5.0     654.2     165.0      482.8    0.59      0.73        ok      ok
-   10.0     712.2      97.6      554.0    0.68      0.64        ok      ok
-   15.0     767.6      26.8      624.0    0.79      0.54        ok    FAIL
-   20.0     819.7     -47.0      692.4    0.90      0.43      FAIL    FAIL
-   25.0     868.3    -123.0      758.7    1.02      0.33      FAIL    FAIL
-   30.0     913.0    -200.8      822.3    1.15      0.21      FAIL    FAIL
-   35.0     953.4    -279.8      882.8    1.31      0.10      FAIL    FAIL
+    0.0     604.1     218.2      411.2    0.50      0.80        ok      ok
+    5.0     665.9     153.4      482.8    0.59      0.71        ok      ok
+   10.0     725.2      84.6      554.0    0.68      0.62        ok      ok
+   15.0     781.8      12.5      624.0    0.79      0.52        ok    FAIL
+   20.0     835.2     -62.4      692.4    0.90      0.41      FAIL    FAIL
+   25.0     884.9    -139.6      758.7    1.02      0.31      FAIL    FAIL
+   30.0     930.7    -218.5      822.3    1.15      0.20      FAIL    FAIL
+   35.0     972.1    -298.5      882.8    1.31      0.08      FAIL    FAIL
 
 --- Climbing, accel 0.00 g ---
 th[deg]     Nf[N]     Nr[N] Fdrive[N]   muReq   aMax[g]   FrontDn  Traction
-    0.0     242.2     580.2       0.0    0.00      0.34        ok        ok
-    5.0     179.9     639.3      71.7    0.11      0.26        ok        ok
-   10.0     116.4     693.5     142.8    0.21      0.17        ok        ok
-   15.0      51.9     742.4     212.8    0.29      0.07        ok        ok
-   20.0     -13.0     785.7     281.3    0.36     -0.02      FAIL        ok
-   25.0     -77.7     823.0     347.5    0.42     -0.11      FAIL        ok
-   30.0    -141.9     854.1     411.2    0.48     -0.20      FAIL        ok
+    0.0     244.8     577.5       0.0    0.00      0.34        ok        ok
+    5.0     181.2     638.0      71.7    0.11      0.25        ok        ok
+   10.0     116.3     693.5     142.8    0.21      0.16        ok        ok
+   15.0      50.5     743.8     212.8    0.29      0.07        ok        ok
+   20.0     -15.7     788.5     281.3    0.36     -0.02      FAIL        ok
+   25.0     -81.8     827.1     347.5    0.42     -0.11      FAIL        ok
+   30.0    -147.3     859.5     411.2    0.48     -0.20      FAIL        ok
 =================================================
 
 ============== MTB DESIGN - CENTER OF GRAVITY ==============
-RIDER:   (-1.1522, 882.6027) mm
-BIKE:    (125.6827, 162.8434) mm
-OVERALL: (22.7347, 747.0499) mm
+RIDER:   (-2.0461, 882.0162) mm
+BIKE:    (114.0210, 160.6856) mm
+OVERALL: (19.8129, 746.1674) mm
 
 ================ STATICS SUMMARY ================
 Rider pose: seated
-Inputs: m = 83.8 kg, w = 1240.7 mm, xp = 461.6 mm, h = 1081.0 mm, mu = 0.70
+Inputs: m = 83.8 kg, w = 1214.0 mm, xp = 458.6 mm, h = 1080.2 mm, mu = 0.70
         braking = 0.50 g, climbing accel = 0.00 g
 
 --- Level ground ---
-Front load:   305.9 N  (37.2%)
-Rear load:    516.4 N  (62.8%)
+Front load:   310.7 N  (37.8%)
+Rear load:    511.7 N  (62.2%)
 
 --- Limits (steady speed) ---
-Steepest descent before pitch-over:  35.8 deg
-Steepest climb before front lift:    23.1 deg
+Steepest descent before pitch-over:  35.0 deg
+Steepest climb before front lift:    23.0 deg
 
 --- Descending & braking at 0.50 g ---
 th[deg]     Nf[N]     Nr[N]  Fbrake[N]   muReq   aMax[g]     Pitch    Grip
-    0.0     664.2     158.2      411.2    0.50      0.72        ok      ok
-    5.0     725.4      93.8      482.8    0.59      0.63        ok      ok
-   10.0     783.9      25.9      554.0    0.68      0.54        ok      ok
-   15.0     839.2     -44.9      624.0    0.79      0.44      FAIL    FAIL
-   20.0     890.8    -118.0      692.4    0.90      0.34      FAIL    FAIL
-   25.0     938.3    -193.0      758.7    1.02      0.23      FAIL    FAIL
-   30.0     981.4    -269.3      822.3    1.15      0.12      FAIL    FAIL
-   35.0    1019.8    -346.2      882.8    1.31      0.02      FAIL    FAIL
+    0.0     676.5     145.8      411.2    0.50      0.70        ok      ok
+    5.0     739.1      80.1      482.8    0.59      0.61        ok      ok
+   10.0     798.9      11.0      554.0    0.68      0.52        ok      ok
+   15.0     855.3     -61.0      624.0    0.79      0.42      FAIL    FAIL
+   20.0     908.0    -135.3      692.4    0.90      0.32      FAIL    FAIL
+   25.0     956.6    -211.4      758.7    1.02      0.21      FAIL    FAIL
+   30.0    1000.7    -288.6      822.3    1.15      0.11      FAIL    FAIL
+   35.0    1040.0    -366.4      882.8    1.31     -0.00      FAIL    FAIL
 
 --- Climbing, accel 0.00 g ---
 th[deg]     Nf[N]     Nr[N] Fdrive[N]   muReq   aMax[g]   FrontDn  Traction
-    0.0     305.9     516.4       0.0    0.00      0.43        ok        ok
-    5.0     242.3     576.9      71.7    0.12      0.34        ok        ok
-   10.0     176.9     633.0     142.8    0.23      0.25        ok        ok
-   15.0     110.1     684.3     212.8    0.31      0.15        ok        ok
-   20.0      42.4     730.3     281.3    0.39      0.06        ok        ok
-   25.0     -25.5     770.8     347.5    0.45     -0.04      FAIL        ok
-   30.0     -93.3     805.5     411.2    0.51     -0.13      FAIL        ok
+    0.0     310.7     511.7       0.0    0.00      0.42        ok        ok
+    5.0     245.7     573.5      71.7    0.12      0.34        ok        ok
+   10.0     178.9     630.9     142.8    0.23      0.24        ok        ok
+   15.0     110.7     683.6     212.8    0.31      0.15        ok        ok
+   20.0      41.7     731.0     281.3    0.38      0.06        ok        ok
+   25.0     -27.7     772.9     347.5    0.45     -0.04      FAIL        ok
+   30.0     -96.8     808.9     411.2    0.51     -0.13      FAIL        ok
 =================================================
