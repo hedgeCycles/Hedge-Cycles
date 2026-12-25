@@ -1,5 +1,10 @@
 %% Housekeeping
+% Clearing the Workspace
 clc; clear; close all;
+
+% Exporting Command Window to Text File
+if exist("MTBDesign_Results.txt","file"), delete("MTBDesign_Results.txt"); end
+diary("MTBDesign_Results.txt");
 
 
 %% Run Files
@@ -25,3 +30,6 @@ end
 
 % Geometry Graph (bike, rider, and CG plot)
 run("MTBDesign_GeometryGraph.m");
+
+% Ending Text File Export
+diary off;
