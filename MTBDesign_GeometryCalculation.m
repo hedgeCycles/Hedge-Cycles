@@ -1,5 +1,5 @@
 %% Geometry
-% Rider Fit (from the rider fit calculator)
+% Rider Fit (from rider fit calculator based on ANSUR II)
 fitStature = 1727; % rider stature [mm]
 fitInseam = 829; % rider inseam [mm]
 Lcrank = 165; % crank length [mm]
