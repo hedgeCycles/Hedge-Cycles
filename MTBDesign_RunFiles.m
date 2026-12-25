@@ -16,11 +16,11 @@ for iPose = 1:length(poses)
     run("MTBDesign_CGCalculation.m");
     run("MTBDesign_Statics.m");
 
-    results.(riderPose).hip = rider.jointPos.Hip; % [mm]
-    results.(riderPose).joints = rider.jointPos; % all joint positions [mm]
-    results.(riderPose).riderCG = rider.CG; % [mm]
-    results.(riderPose).CG = CG; % rider + bike [mm]
-    results.(riderPose).statics = results; % level / desc / climb
+    poseResults.(riderPose).hip = rider.jointPos.Hip; % [mm]
+    poseResults.(riderPose).joints = rider.jointPos; % all joint positions [mm]
+    poseResults.(riderPose).riderCG = rider.CG; % [mm]
+    poseResults.(riderPose).CG = CG; % rider + bike [mm]
+    poseResults.(riderPose).statics = results; % level / desc / climb
 end
 
 % Geometry Graph (bike, rider, and CG plot)
