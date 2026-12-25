@@ -7,7 +7,7 @@
 clc; clear; close all;
 
 % Settings
-msg  = 'spelling error fixed';
+msg  = 'added extra commentary for user ease of use'; % User Input
 user = "danwanthj";
 tok  = getSecret("GITHUB_TOKEN");
 
