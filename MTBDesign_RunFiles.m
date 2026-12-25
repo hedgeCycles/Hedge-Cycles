@@ -20,7 +20,7 @@ for iPose = 1:length(poses)
     results.(riderPose).joints = rider.jointPos; % all joint positions [mm]
     results.(riderPose).riderCG = rider.CG; % [mm]
     results.(riderPose).CG = CG; % rider + bike [mm]
-    results.(riderPose).statics = data; % level / desc / climb
+    results.(riderPose).statics = results; % level / desc / climb
 end
 
 % Geometry Graph (bike, rider, and CG plot)
