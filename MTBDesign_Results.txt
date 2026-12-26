@@ -147,7 +147,7 @@ Cassette:           10-52 T (N1 calc = 52.0 T)
 Range:              520%
 Derailleur cap.:    42 teeth
 
---- Top Gear (32 x 10) ---
+--- High Gear (32 x 10) ---
 Gear ratio:         3.20
 Speed @ 100 rpm:    44.5 km/h
 
