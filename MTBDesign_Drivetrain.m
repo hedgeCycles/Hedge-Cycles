@@ -30,18 +30,30 @@ vClimb = riderPower / (mass * g * (Cr * cosd(theta) + sind(theta)));
 N1 = round(Nc * omegacClimb * Rw / vClimb);
 
 
-%% Displaying Results
+%% Gear Ratios
+GR1 = Nc / N1;
+GR12 = Nc / N12;
+
+
+%% Results
+% Summary Calculations
+range = N1 / N12 * 100; % [%]
+designGrade = tand(theta) * 100; % [%]
+vMaxActual = omegacReg * Nc / N12 * Rw * 3.6; % [km/h]
+capacity = N1 - N12;
+
+% Print Statements
 fprintf("\n============== MTB DESIGN - DRIVETRAIN ==============\n");
 fprintf("Chainring:          %d T\n", Nc);
 fprintf("Cassette:           %d-%d T (N1 calc = %.1f T)\n", N12, N1, N1);
-fprintf("Range:              %.0f%%\n", N1 / N12 * 100);
-fprintf("Derailleur cap.:    %d teeth\n", N1 - N12);
+fprintf("Range:              %.0f%%\n", range);
+fprintf("Derailleur cap.:    %d teeth\n", capacity);
 fprintf("\n--- Top Gear (%d x %d) ---\n", Nc, N12);
-fprintf("Gear ratio:         %.2f\n", Nc / N12);
-fprintf("Speed @ %d rpm:    %.1f km/h\n", omegaReg, omegacReg * Nc / N12 * Rw * 3.6);
+fprintf("Gear ratio:         %.2f\n", GR12);
+fprintf("Speed @ %d rpm:    %.1f km/h\n", omegaReg, vMaxActual);
 fprintf("\n--- Low Gear (%d x %d) ---\n", Nc, N1);
-fprintf("Gear ratio:         %.2f\n", Nc / N1);
+fprintf("Gear ratio:         %.2f\n", GR1);
 fprintf("Rider power:        %.0f W (%.1f W/kg)\n", riderPower, powerWeightRatio);
-fprintf("Design climb:       %.1f deg (%.0f%% grade)\n", theta, tand(theta) * 100);
+fprintf("Design climb:       %.1f deg (%.0f%% grade)\n", theta, designGrade);
 fprintf("Climb speed:        %.1f km/h @ %d rpm\n", vClimb * 3.6, omegaClimb);
 fprintf("=====================================================\n");
