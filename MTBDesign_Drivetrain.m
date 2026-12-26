@@ -48,7 +48,7 @@ fprintf("Chainring:          %d T\n", Nc);
 fprintf("Cassette:           %d-%d T (N1 calc = %.1f T)\n", N12, N1, N1);
 fprintf("Range:              %.0f%%\n", range);
 fprintf("Derailleur cap.:    %d teeth\n", capacity);
-fprintf("\n--- Top Gear (%d x %d) ---\n", Nc, N12);
+fprintf("\n--- High Gear (%d x %d) ---\n", Nc, N12);
 fprintf("Gear ratio:         %.2f\n", GR12);
 fprintf("Speed @ %d rpm:    %.1f km/h\n", omegaReg, vMaxActual);
 fprintf("\n--- Low Gear (%d x %d) ---\n", Nc, N1);
