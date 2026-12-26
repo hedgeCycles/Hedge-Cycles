@@ -1,3 +1,5 @@
+%% DEPRICATED - USE GITHUB APP
+
 %% MTB DESIGN - Github Sync -----------------------------------------------
 % Purpose:
 % Sync files to github, whenever needed. Pick which files to commit.
