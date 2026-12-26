@@ -7,7 +7,7 @@
 clc; clear; close all;
 
 % Settings
-msg  = 'added extra commentary for user ease of use'; % User Input
+msg  = 'latest results'; % User Input
 user = "danwanthj";
 tok  = getSecret("GITHUB_TOKEN");
 
