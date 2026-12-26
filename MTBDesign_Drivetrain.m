@@ -28,3 +28,20 @@ vClimb = riderPower / (mass * g * (Cr * cosd(theta) + sind(theta)));
 
 % Finding Tooth Number
 N1 = round(Nc * omegacClimb * Rw / vClimb);
+
+
+%% Displaying Results
+fprintf("\n============== MTB DESIGN - DRIVETRAIN ==============\n");
+fprintf("Chainring:          %d T\n", Nc);
+fprintf("Cassette:           %d-%d T (N1 calc = %.1f T)\n", N12, N1, N1);
+fprintf("Range:              %.0f%%\n", N1 / N12 * 100);
+fprintf("Derailleur cap.:    %d teeth\n", N1 - N12);
+fprintf("\n--- Top Gear (%d x %d) ---\n", Nc, N12);
+fprintf("Gear ratio:         %.2f\n", Nc / N12);
+fprintf("Speed @ %d rpm:    %.1f km/h\n", omegaReg, omegacReg * Nc / N12 * Rw * 3.6);
+fprintf("\n--- Low Gear (%d x %d) ---\n", Nc, N1);
+fprintf("Gear ratio:         %.2f\n", Nc / N1);
+fprintf("Rider power:        %.0f W (%.1f W/kg)\n", riderPower, powerWeightRatio);
+fprintf("Design climb:       %.1f deg (%.0f%% grade)\n", theta, tand(theta) * 100);
+fprintf("Climb speed:        %.1f km/h @ %d rpm\n", vClimb * 3.6, omegaClimb);
+fprintf("=====================================================\n");
