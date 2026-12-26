@@ -31,5 +31,8 @@ end
 % Geometry Graph (bike, rider, and CG plot)
 run("MTBDesign_GeometryGraph.m");
 
+% Drivetrain Calculation
+run("MTBDesign_Drivetrain.m");
+
 % Ending Text File Export
 diary off;
