@@ -140,3 +140,20 @@ th[deg]     Nf[N]     Nr[N] Fdrive[N]   muReq   aMax[g]   FrontDn  Traction
    25.0     -27.7     772.9     347.5    0.45     -0.04      FAIL        ok
    30.0     -96.8     808.9     411.2    0.51     -0.13      FAIL        ok
 =================================================
+
+============== MTB DESIGN - DRIVETRAIN ==============
+Chainring:          32 T
+Cassette:           10-52 T (N1 calc = 52.0 T)
+Range:              520%
+Derailleur cap.:    42 teeth
+
+--- Top Gear (32 x 10) ---
+Gear ratio:         3.20
+Speed @ 100 rpm:    44.5 km/h
+
+--- Low Gear (32 x 52) ---
+Gear ratio:         0.62
+Rider power:        204 W (3.0 W/kg)
+Design climb:       7.5 deg (13% grade)
+Climb speed:        5.9 km/h @ 70 rpm
+=====================================================
