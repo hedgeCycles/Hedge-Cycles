@@ -18,7 +18,7 @@ N12 = 10; % Smallest possible tooth count; used to provide largest range
 
 
 %% Chainring
-Nc = round(N12 * vMax / (omegac * Rw));
+Nc = round(N12 * vMax / (omegacReg * Rw));
 
 
 %% Largest Cog - Gear 1
