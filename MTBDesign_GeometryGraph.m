@@ -124,3 +124,8 @@ end
 
 legend('Location', 'northeastoutside');
 axis equal;
+
+
+%% Plotting Rear Suspension Geometry
+% Instant Center (IC)
+scatter(IC(1),IC(2),200,clr.BB,'+','LineWidth',2,'DisplayName','IC');
