@@ -28,11 +28,14 @@ for iPose = 1:length(poses)
     poseResults.(riderPose).statics = results; % level / desc / climb
 end
 
-% Geometry Graph (bike, rider, and CG plot)
-run("MTBDesign_GeometryGraph.m");
-
 % Drivetrain Calculation
 run("MTBDesign_Drivetrain.m");
+
+% Rear Suspension Geometry
+run("MTBDesign_RearSusGeometry.m");
+
+% Geometry Graph (bike, rider, and CG plot)
+run("MTBDesign_GeometryGraph.m");
 
 % Ending Text File Export
 diary off;
