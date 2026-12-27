@@ -46,6 +46,6 @@ mRAP = (yp - RPosRot(2)) / (xp - RPosRot(1));
 
 % Finding IC
 xIC = (RPosRot(2) - CR(2) + slopeARLine * CR(1) - mRAP * RPosRot(1)) / (slopeARLine - mRAP);
-yIC = CR(2) + mRAP * (xIC - CR(1));
+yIC = CR(2) + slopeARLine * (xIC - CR(1));
 IC = [xIC,yIC]
 
