@@ -8,6 +8,15 @@ AR = 0.7; % anti-rise = 70%
 h = CG(2) + hBBSag; % height above contact patch
 p = 12.7; % standard chain pitch [mm]
 CR = [RPosRot(1),-hBBSag]; % rear contact patch location
+LR = 2.6; % average leverage ratio at sag
+sag = 0.3; % 30%
+
+% Shock [mm]
+Ls = 185;
+deltaLs = 55;
+LsComp = Ls - deltaLs;
+LsSag = Ls - sag * deltaLs;
+prog = 0.2; % progression; how much LR decreases throughout rocker rotation
 
 
 %% Upper Chain Line
@@ -19,9 +28,9 @@ r1 = p / (2 * sin(pi / N1)); % largest cog radius
 beta = 180 + atand(RPosRot(2) / RPosRot(1)); % angle from BB to rear axle
 RMag = norm(RPosRot); % distance to rear axle from BB
 gamma = acosd((rc - r1) / RMag); % angle from rear axle to chain tangent
-n = [cos(beta- gamma),sin(beta - gamma)]; % unit vector to chain tangent
+n = [cosd(beta - gamma),sind(beta - gamma)]; % unit vector to chain tangent
 Tc = rc * n; % chainring tangent point
-T1 = r1 * n + RPosRot; % largest cog tangent point
+T1 = r1 * n + RPosRot'; % largest cog tangent point
 
 % Finding Upper Chain Line Slope
 mch = (T1(2) - Tc(2)) / (T1(1) - Tc(1));
@@ -50,21 +59,31 @@ yIC = CR(2) + slopeARLine * (xIC - CR(1));
 IC = [xIC,yIC];
 
 
-%% Chain Stay
-% Find seat tube line equation
-mBBToSeatTube = (BBToSeatTubey(2) - BBToSeatTubey(1)) / (BBToSeatTubex(2) - BBToSeatTubex(1));
-
+%% Chainstay
 % x- and y-coordinates of SSRA or Horst pivot (seat stay to rear axle)
 hardwareClearance = 20; % [mm]; to be changed based on hardware selection
 xSSRA = RPosRot(1) + hardwareClearance;
 ySSRA = RPosRot(2);
 SSRA = [xSSRA,ySSRA];
 
-% Find Horst pivot to IC line equation
-mSSRAToIC = (ySSRA - yIC) / (xSSRA - xIC);
-
 % x- and y-coordinate of CSBB (chain stay to bottom bracket)
-[xCSBB,yCSBB] = polyxpoly([xSSRA xIC],[ySSRA yIC],[0 seatTubex],[0 seatTubey]);
+[xCSBB,yCSBB] = polyxpoly([xSSRA xIC],[ySSRA yIC],[0 seatTubeSagx],[0 seatTubeSagy]);
 CSBB = [xCSBB,yCSBB];
 
 
+%% Rocker
+% Find Seat Stay Angular Rotation
+deltaSWheel = LR * deltaLs;
+deltaPhiSS = atand(deltaSWheel / (xIC - RPosRot(1)));
+
+% Find Rocker Angular Rotation based on Seat Stay
+deltaPsiR = acosd(1 - prog);
+
+% Choose Location of Rocker Pivot on Seat Tube
+%mSeatTube = (seatTubeSagy - BB(2)) / (seatTubeSagx - BB(1));
+rockerPivot = 0.6 * [seatTubeSagx,seatTubeSagy];
+
+% Seat Stay - Rocker Pivot
+
+
+% Shock - Rocker Pivot
