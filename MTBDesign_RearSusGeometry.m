@@ -64,7 +64,7 @@ SSRA = [xSSRA,ySSRA];
 mSSRAToIC = (ySSRA - yIC) / (xSSRA - xIC);
 
 % x- and y-coordinate of CSBB (chain stay to bottom bracket)
-[xCSBB,yCSBB] = polyxpoly();
+[xCSBB,yCSBB] = polyxpoly([xSSRA xIC],[ySSRA yIC],[0 seatTubex],[0 seatTubey]);
 CSBB = [xCSBB,yCSBB];
 
 
