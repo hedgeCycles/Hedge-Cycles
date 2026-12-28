@@ -122,9 +122,6 @@ for i = 1:length(segmentNames)
     end
 end
 
-legend('Location', 'northeastoutside');
-axis equal;
-
 
 %% Plotting Rear Suspension Geometry
 % Instant Center (IC)
@@ -136,3 +133,12 @@ scatter(CSBB(1),CSBB(2),50,'green','o','filled','LineWidth',2,'DisplayName','Mai
 CSx = [SSRA(1),CSBB(1)];
 CSy = [SSRA(2),CSBB(2)];
 plot(CSx,CSy,'Color','green','LineWidth',1.5,'DisplayName','Chainstay');
+
+
+%% Finishing Touches to Figure
+title("Geometry Graph of MTB at Squat");
+xlabel("X");
+ylabel("Y");
+hold off;
+legend('Location', 'northeastoutside');
+axis equal;
