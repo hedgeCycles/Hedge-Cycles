@@ -129,3 +129,10 @@ axis equal;
 %% Plotting Rear Suspension Geometry
 % Instant Center (IC)
 scatter(IC(1),IC(2),200,clr.BB,'+','LineWidth',2,'DisplayName','IC');
+
+% Chainstay
+scatter(SSRA(1),SSRA(2),50,'green','o','filled','LineWidth',2,'DisplayName','Horst Pivot');
+scatter(CSBB(1),CSBB(2),50,'green','o','filled','LineWidth',2,'DisplayName','Main Pivot');
+CSx = [SSRA(1),CSBB(1)];
+CSy = [SSRA(2),CSBB(2)];
+plot(CSx,CSy,'Color','green','LineWidth',1.5,'DisplayName','Chainstay');
