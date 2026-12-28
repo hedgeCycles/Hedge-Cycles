@@ -94,3 +94,76 @@ steerery = [headTubeTopy,stemClampy];
 % Grip
 gripx = handlex - (barWidth / 2 - 100) * sind(barSweep);
 gripy = handley + barRise;
+
+%% Sag Positions
+% Axle
+FxSag = FPosRot(1);
+FySag = FPosRot(2);
+RxSag = RPosRot(1);
+RySag = RPosRot(2);
+
+% Wheels + Tires
+FWheelSag_x = FxSag + r * cos(wheelAng);
+FWheelSag_y = FySag + r * sin(wheelAng);
+RWheelSag_x = RxSag + r * cos(wheelAng);
+RWheelSag_y = RySag + r * sin(wheelAng);
+
+% Seat Tube
+STtopSag = rot * STtop;
+seatTubeSagx = STtopSag(1);
+seatTubeSagy = STtopSag(2);
+BBToSeatTubeSagx = [0,seatTubeSagx];
+BBToSeatTubeSagy = [0,seatTubeSagy];
+
+% Saddle
+saddleSag = rot * [saddlex; saddley];
+saddleSagx = saddleSag(1);
+saddleSagy = saddleSag(2);
+
+% Head Tube
+HtopSag = rot * Htop;
+HbotSag = rot * Hbot;
+headTubeTopSagx = HtopSag(1);
+headTubeTopSagy = HtopSag(2);
+headTubeBotSagx = HbotSag(1);
+headTubeBotSagy = HbotSag(2);
+headTubeSagx = [headTubeTopSagx,headTubeBotSagx];
+headTubeSagy = [headTubeTopSagy,headTubeBotSagy];
+
+% Down Tube
+downTubeSagx = [0,headTubeBotSagx];
+downTubeSagy = [0,headTubeBotSagy];
+
+% Top Tube
+topTubeAttachmentSag = rot * [topTubeAttachmentx; topTubeAttachmenty];
+topTubeAttachmentSagx = topTubeAttachmentSag(1);
+topTubeAttachmentSagy = topTubeAttachmentSag(2);
+topTubeSagx = [headTubeTopSagx,topTubeAttachmentSagx];
+topTubeSagy = [headTubeTopSagy,topTubeAttachmentSagy];
+
+% Fork
+uSag = rot * u;
+crownSag = rot * [crownx; crowny];
+crownSagx = crownSag(1);
+crownSagy = crownSag(2);
+forkEndSagx = crownSagx + (A2C - dF * sigmaF) * uSag(1);
+forkEndSagy = crownSagy + (A2C - dF * sigmaF) * uSag(2);
+forkSagx = [headTubeBotSagx, crownSagx, forkEndSagx, FxSag];
+forkSagy = [headTubeBotSagy, crownSagy, forkEndSagy, FySag];
+
+% Handlebar
+stemClampSag = rot * [stemClampx; stemClampy];
+stemClampSagx = stemClampSag(1);
+stemClampSagy = stemClampSag(2);
+handleSag = rot * [handlex; handley];
+handleSagx = handleSag(1);
+handleSagy = handleSag(2);
+handlebarSagx = [stemClampSagx,handleSagx];
+handlebarSagy = [stemClampSagy,handleSagy];
+steererSagx = [headTubeTopSagx,stemClampSagx];
+steererSagy = [headTubeTopSagy,stemClampSagy];
+
+% Grip
+gripSag = rot * [gripx; gripy];
+gripSagx = gripSag(1);
+gripSagy = gripSag(2);

@@ -27,75 +27,78 @@ hold on;
 grid on;
 
 % Axle
-scatter(Fx0,Fy0,75,'black','*','LineWidth',1.5,'HandleVisibility','off');
-scatter(Rx0,Ry0,75,'black','*','LineWidth',1.5,'HandleVisibility','off');
+scatter(FxSag,FySag,75,'black','*','LineWidth',1.5,'HandleVisibility','off');
+scatter(RxSag,RySag,75,'black','*','LineWidth',1.5,'HandleVisibility','off');
 
 % Wheels + Tires
 r = 740 / 2; % mm
 wheelAng = linspace(0, 2 * pi, 1000);
-FWheel_x = Fx0 + r * cos(wheelAng);
-FWheel_y = Fy0 + r * sin(wheelAng);
-RWheel_x = Rx0 + r * cos(wheelAng);
-RWheel_y = Ry0 + r * sin(wheelAng);
+FWheel_x = FxSag + r * cos(wheelAng);
+FWheel_y = FySag + r * sin(wheelAng);
+RWheel_x = RxSag + r * cos(wheelAng);
+RWheel_y = RySag + r * sin(wheelAng);
 plot(FWheel_x,FWheel_y,'black','LineWidth',1.5,'HandleVisibility','off');
 plot(RWheel_x,RWheel_y,'black','LineWidth',1.5,'HandleVisibility','off');
 
 % Seat Tube
-scatter(seatTubex,seatTubey,50,clr.SeatTubeTop,'filled','o','DisplayName','Seat Tube Top');
-BBToSeatTubex = [0,seatTubex];
-BBToSeatTubey = [0,seatTubey];
+scatter(seatTubeSagx,seatTubeSagy,50,clr.SeatTubeTop,'filled','o','DisplayName','Seat Tube Top');
+BBToSeatTubex = [0,seatTubeSagx];
+BBToSeatTubey = [0,seatTubeSagy];
 plot(BBToSeatTubex,BBToSeatTubey,'Color',clr.SeatTube,'LineWidth',1.5,'DisplayName','Seat Tube');
 
 % Saddle
-scatter(saddlex,saddley,50,clr.Saddle,'filled','o','DisplayName','Saddle');
-seatTubeToSaddlex = [seatTubex,saddlex];
-seatTubeToSaddley = [seatTubey,saddley];
+scatter(saddleSagx,saddleSagy,50,clr.Saddle,'filled','o','DisplayName','Saddle');
+seatTubeToSaddlex = [seatTubeSagx,saddleSagx];
+seatTubeToSaddley = [seatTubeSagy,saddleSagy];
 plot(seatTubeToSaddlex,seatTubeToSaddley,'black','LineWidth',1.5,'HandleVisibility','off');
 
 % Head Tube
-scatter(headTubeTopx,headTubeTopy,50,clr.HeadTubeTop,'filled','o','DisplayName','Head Tube Top');
-scatter(headTubeBotx,headTubeBoty,50,clr.HeadTubeBot,'filled','o','DisplayName','Head Tube Bottom');
-headTubex = [headTubeTopx,headTubeBotx];
-headTubey = [headTubeTopy,headTubeBoty];
+scatter(headTubeTopSagx,headTubeTopSagy,50,clr.HeadTubeTop,'filled','o','DisplayName','Head Tube Top');
+scatter(headTubeBotSagx,headTubeBotSagy,50,clr.HeadTubeBot,'filled','o','DisplayName','Head Tube Bottom');
+headTubex = [headTubeTopSagx,headTubeBotSagx];
+headTubey = [headTubeTopSagy,headTubeBotSagy];
 plot(headTubex,headTubey,'Color',clr.HeadTube,'LineWidth',1.5,'DisplayName','Head Tube');
 
 % Down Tube
-downTubex = [0,headTubeBotx];
-downTubey = [0,headTubeBoty];
+downTubex = [0,headTubeBotSagx];
+downTubey = [0,headTubeBotSagy];
 plot(downTubex,downTubey,'Color',clr.DownTube,'LineWidth',1.5,'DisplayName','Down Tube');
 
 % Top Tube
-topTubex = [headTubeTopx,topTubeAttachmentx];
-topTubey = [headTubeTopy,topTubeAttachmenty];
+topTubex = [headTubeTopSagx,topTubeAttachmentSagx];
+topTubey = [headTubeTopSagy,topTubeAttachmentSagy];
 plot(topTubex,topTubey,'Color',clr.TopTube,'LineWidth',1.5,'DisplayName','Top Tube');
 
 % Fork
-forkx = [headTubeBotx, crownx, forkEndx, Fx0]; % last step = fork offset to the axle
-forky = [headTubeBoty, crowny, forkEndy, Fy0];
+forkx = [headTubeBotSagx, crownSagx, forkEndSagx, FxSag]; % last step = fork offset to the axle
+forky = [headTubeBotSagy, crownSagy, forkEndSagy, FySag];
 plot(forkx, forky, 'black', 'LineWidth', 1.5, 'HandleVisibility', 'off');
 
 % Handlebar
-scatter(stemClampx,stemClampy,50,clr.StemClamp,'filled','o','DisplayName','Stem Clamp');
-scatter(handlex,handley,50,clr.Handlebar,'filled','o','DisplayName','Handlebar Center Point');
-handlebarx = [stemClampx,handlex];
-handlebary = [stemClampy,handley];
+scatter(stemClampSagx,stemClampSagy,50,clr.StemClamp,'filled','o','DisplayName','Stem Clamp');
+scatter(handleSagx,handleSagy,50,clr.Handlebar,'filled','o','DisplayName','Handlebar Center Point');
+handlebarx = [stemClampSagx,handleSagx];
+handlebary = [stemClampSagy,handleSagy];
 plot(handlebarx,handlebary,'Color',clr.Stem,'LineWidth',1.5,'DisplayName','Stem');
-steererx = [headTubeTopx,stemClampx];
-steerery = [headTubeTopy,stemClampy];
+steererx = [headTubeTopSagx,stemClampSagx];
+steerery = [headTubeTopSagy,stemClampSagy];
 plot(steererx,steerery,'Color',clr.Steerer,'LineWidth',1.5,'DisplayName','Steerer');
 
 
 %% Plotting Rider
 % CGs
-scatter(rider.CG(1),rider.CG(2),75,clr.RiderCG,'x','LineWidth',1.5,'DisplayName','Rider CG');
-scatter(bike.CG(1),bike.CG(2),75,clr.BikeCG,'x','LineWidth',1.5,'DisplayName','Bike CG');
-scatter(CG(1),CG(2),200,clr.CG,'filled','p','DisplayName','Overall CG');
+riderCGSag = rot * rider.CG(:);
+bikeCGSag = rot * bike.CG(:);
+CGSag = rot * CG(:);
+scatter(riderCGSag(1),riderCGSag(2),75,clr.RiderCG,'x','LineWidth',1.5,'DisplayName','Rider CG');
+scatter(bikeCGSag(1),bikeCGSag(2),75,clr.BikeCG,'x','LineWidth',1.5,'DisplayName','Bike CG');
+scatter(CGSag(1),CGSag(2),200,clr.CG,'filled','p','DisplayName','Overall CG');
 
 % Joint A
 jointANames = string(fieldnames(rider.cg.jointA));
 for i = 1:length(jointANames)
     jointName = jointANames(i);
-    joint = rider.cg.jointA.(jointName);
+    joint = rot * rider.cg.jointA.(jointName)(:);
     scatter(joint(1),joint(2),10,'k','filled','o','HandleVisibility','off');
 end
 
@@ -103,7 +106,7 @@ end
 jointBNames = string(fieldnames(rider.cg.jointB));
 for i = 1:length(jointBNames)
     jointName = jointBNames(i);
-    joint = rider.cg.jointB.(jointName);
+    joint = rot * rider.cg.jointB.(jointName)(:);
     scatter(joint(1),joint(2),10,'k','filled','o','HandleVisibility','off');
 end
 
@@ -114,8 +117,8 @@ for i = 1:length(segmentNames)
     if segmentName == "HeadNeck"
         continue;
     else
-        rA = rider.cg.jointA.(jointA(i));
-        rB = rider.cg.jointB.(jointB(i));
+        rA = rot * rider.cg.jointA.(jointA(i))(:);
+        rB = rot * rider.cg.jointB.(jointB(i))(:);
         segmentStart = [rA(1),rB(1)];
         segmentEnd = [rA(2),rB(2)];
         plot(segmentStart,segmentEnd,'k','LineWidth',1,'HandleVisibility','off');
@@ -136,7 +139,7 @@ plot(CSx,CSy,'Color','green','LineWidth',1.5,'DisplayName','Chainstay');
 
 
 %% Finishing Touches to Figure
-title("Geometry Graph of MTB at Squat");
+title("Geometry Graph of MTB at Sag");
 xlabel("X");
 ylabel("Y");
 hold off;
