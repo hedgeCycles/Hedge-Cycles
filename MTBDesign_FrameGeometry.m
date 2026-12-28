@@ -18,7 +18,7 @@
 %% Known Variables
 % Suspension
 dF = 160; % front travel [mm]
-dR = 145; % rear travel [mm]
+dR = deltaSWheel; % rear travel [mm]
 A2C = 566; % axle-to-crown distance for Fox 36 Factory Grip X2 (150 mm travel) [mm]
 d = 44; % fork offset [mm]
 
