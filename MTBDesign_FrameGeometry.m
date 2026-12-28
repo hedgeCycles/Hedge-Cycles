@@ -17,8 +17,10 @@
 
 %% Known Variables
 % Suspension
+LR = 2.6; % average leverage ratio
+shockTravel = 55; % shock travel [mm]
 dF = 160; % front travel [mm]
-dR = deltaSWheel; % rear travel [mm]
+dR = shockTravel * LR; % rear travel [mm]
 A2C = 566; % axle-to-crown distance for Fox 36 Factory Grip X2 (150 mm travel) [mm]
 d = 44; % fork offset [mm]
 

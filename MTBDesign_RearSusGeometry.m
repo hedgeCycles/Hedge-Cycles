@@ -8,12 +8,10 @@ AR = 0.7; % anti-rise = 70%
 h = CG(2) + hBBSag; % height above contact patch
 p = 12.7; % standard chain pitch [mm]
 CR = [RPosRot(1),-hBBSag]; % rear contact patch location
-LR = 2.6; % average leverage ratio at sag
 sag = 0.3; % 30%
 
 % Shock [mm]
 Ls = 185;
-deltaLs = 55;
 LsComp = Ls - deltaLs;
 LsSag = Ls - sag * deltaLs;
 prog = 0.2; % progression; how much LR decreases throughout rocker rotation
@@ -73,7 +71,7 @@ CSBB = [xCSBB,yCSBB];
 
 %% Rocker
 % Find Seat Stay Angular Rotation
-deltaSWheel = LR * deltaLs;
+deltaSWheel = dR;
 deltaPhiSS = atand(deltaSWheel / (xIC - RPosRot(1)));
 
 % Find Rocker Angular Rotation based on Seat Stay
