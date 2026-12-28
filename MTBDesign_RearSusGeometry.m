@@ -47,5 +47,24 @@ mRAP = (yp - RPosRot(2)) / (xp - RPosRot(1));
 % Finding IC
 xIC = (RPosRot(2) - CR(2) + slopeARLine * CR(1) - mRAP * RPosRot(1)) / (slopeARLine - mRAP);
 yIC = CR(2) + slopeARLine * (xIC - CR(1));
-IC = [xIC,yIC]
+IC = [xIC,yIC];
+
+
+%% Chain Stay
+% Find seat tube line equation
+mBBToSeatTube = (BBToSeatTubey(2) - BBToSeatTubey(1)) / (BBToSeatTubex(2) - BBToSeatTubex(1));
+
+% x- and y-coordinates of SSRA or Horst pivot (seat stay to rear axle)
+hardwareClearance = 20; % [mm]; to be changed based on hardware selection
+xSSRA = RPosRot(1) + hardwareClearance;
+ySSRA = RPosRot(2);
+SSRA = [xSSRA,ySSRA];
+
+% Find Horst pivot to IC line equation
+mSSRAToIC = (ySSRA - yIC) / (xSSRA - xIC);
+
+% x- and y-coordinate of CSBB (chain stay to bottom bracket)
+[xCSBB,yCSBB] = polyxpoly();
+CSBB = [xCSBB,yCSBB];
+
 
