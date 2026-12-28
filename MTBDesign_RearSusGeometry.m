@@ -12,9 +12,8 @@ sag = 0.3; % 30%
 
 % Shock [mm]
 Ls = 185;
-deltaLs = 55;
-LsComp = Ls - deltaLs;
-LsSag = Ls - sag * deltaLs;
+LsComp = Ls - shockTravel;
+LsSag = Ls - sag * shockTravel;
 prog = 0.2; % progression; how much LR decreases throughout rocker rotation
 
 
