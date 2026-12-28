@@ -13,8 +13,8 @@ Steer axis @ ground         898.2     -334.0
 
 Parameter                  Static        Sag
 --------------------------------------------
-Head angle [deg]            65.00      64.31
-BB height [mm]              334.0      295.8
+Head angle [deg]            65.00      64.34
+BB height [mm]              334.0      296.2
 Wheelbase [mm]             1214.0     1200.5
 Stack [mm]                  627.2
 Reach [mm]                  450.0
