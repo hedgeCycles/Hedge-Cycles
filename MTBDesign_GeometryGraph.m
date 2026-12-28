@@ -139,6 +139,7 @@ plot(CSx,CSy,'Color','green','LineWidth',1.5,'DisplayName','Chainstay');
 
 % Rocker
 scatter(rockerPivot(1),rockerPivot(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Rocker Pivot');
+scatter(SSR(1),SSR(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Seatstay - Rocker Pivot');
 
 
 %% Finishing Touches to Figure

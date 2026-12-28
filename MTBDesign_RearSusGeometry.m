@@ -82,6 +82,9 @@ deltaPsiR = acosd(1 - prog);
 rockerPivot = 0.6 * [seatTubeSagx,seatTubeSagy];
 
 % Seat Stay - Rocker Pivot
-
+RSTToICMag = norm(rockerPivot - IC);
+rockerArm1Length = RSTToICMag / (deltaPsiR / deltaPhiSS - 1);
+RSTICUnitVec = (rockerPivot - IC) / RSTToICMag;
+SSR = rockerPivot + rockerArm1Length * RSTICUnitVec
 
 % Shock - Rocker Pivot
