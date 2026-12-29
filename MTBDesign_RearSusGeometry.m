@@ -81,3 +81,42 @@ RSFrame = toFrame(RSTop);
 SSRFrame = toFrame(SSRTop);
 CSSSFrame = toFrame(CSSSTop);
 AFrame = toFrame(ATop);
+
+
+%% Rear Suspension at Top-Out (Unsagged)
+% Solve the chosen linkage at full shock extension, in the sag frame
+rot2D = @(t) [cos(t) -sin(t); sin(t) cos(t)];
+RSTs = RSTChosen(:)'; % rocker - seat tube pivot (frame-fixed)
+SSRs = SSRChosen(:)'; % seat stay - rocker pivot at sag
+RSs = RSChosen(:)'; % rocker - shock pivot at sag
+SBBs = SBBChosen(:)'; % shock - frame pivot (frame-fixed)
+CSBBs = CSBB(:)'; % main pivot (frame-fixed)
+CSSSs = CSSSsag(:)'; % Horst pivot at sag
+As = RPosRot(:)'; % rear axle at sag
+
+% Fixed link lengths and sag angles
+Lrs = norm(RSs - RSTs);
+Lcs = norm(CSSSs - CSBBs);
+Lss = norm(SSRs - CSSSs);
+psi0 = atan2(RSs(2) - RSTs(2), RSs(1) - RSTs(1));
+phi0 = atan2(SSRs(2) - CSSSs(2), SSRs(1) - CSSSs(1));
+axleOffset = As - CSSSs;
+
+% Shock eye at full extension
+[P1,P2] = circleIntersect(RSTs,Lrs,SBBs,Ls);
+if norm(P1 - RSs) < norm(P2 - RSs), RSTop = P1; else, RSTop = P2; end
+
+% Rocker rotation and seat stay - rocker pivot
+psiTop = atan2(RSTop(2) - RSTs(2), RSTop(1) - RSTs(1)) - psi0;
+SSRTop = RSTs + (rot2D(psiTop) * (SSRs - RSTs)')';
+
+% Horst pivot
+[P1,P2] = circleIntersect(CSBBs,Lcs,SSRTop,Lss);
+if norm(P1 - CSSSs) < norm(P2 - CSSSs), CSSSTop = P1; else, CSSSTop = P2; end
+
+% Rear axle
+phiTop = atan2(SSRTop(2) - CSSSTop(2), SSRTop(1) - CSSSTop(1)) - phi0;
+ATop = CSSSTop + (rot2D(phiTop) * axleOffset')';
+
+fprintf("\nTop-out rear axle from linkage: (%.1f, %.1f) mm\n", AFrame);
+fprintf("Top-out rear axle from FrameGeometry (RPos): (%.1f, %.1f) mm\n", RPos);
