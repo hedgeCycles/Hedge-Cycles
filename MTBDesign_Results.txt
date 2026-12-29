@@ -316,3 +316,6 @@ Rocker rotation:  64.6 deg
 Sag fraction:     0.32
 Shock arm angle:  34 to 87 deg
 ===========================================================
+
+Top-out rear axle from linkage: (-435.1, 30.5) mm
+Top-out rear axle from FrameGeometry (RPos): (-438.8, 32.0) mm
