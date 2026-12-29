@@ -71,3 +71,13 @@ CSBB = [xCSBB,yCSBB];
 
 %% Rocker
 run("MTBDesign_RockerIteration.m");
+
+% Convert from sag frame to frame coordinates (undo the sag pitch)
+toFrame = @(pt) (rot' * pt(:))';
+RSTFrame = toFrame(RSTs);
+SBBFrame = toFrame(SBBs);
+CSBBFrame = toFrame(CSBBs);
+RSFrame = toFrame(RSTop);
+SSRFrame = toFrame(SSRTop);
+CSSSFrame = toFrame(CSSSTop);
+AFrame = toFrame(ATop);
