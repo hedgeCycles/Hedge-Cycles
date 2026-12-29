@@ -70,21 +70,4 @@ CSBB = [xCSBB,yCSBB];
 
 
 %% Rocker
-% Find Seat Stay Angular Rotation
-deltaSWheel = dR;
-deltaPhiSS = atand(deltaSWheel / (xIC - RPosRot(1)));
-
-% Find Rocker Angular Rotation based on Seat Stay
-deltaPsiR = acosd(1 - prog);
-
-% Choose Location of Rocker Pivot on Seat Tube
-%mSeatTube = (seatTubeSagy - BB(2)) / (seatTubeSagx - BB(1));
-rockerPivot = 0.6 * [seatTubeSagx,seatTubeSagy];
-
-% Seat Stay - Rocker Pivot
-RSTToICMag = norm(rockerPivot - IC);
-rockerArm1Length = RSTToICMag / (deltaPsiR / deltaPhiSS - 1);
-RSTICUnitVec = (rockerPivot - IC) / RSTToICMag;
-SSR = rockerPivot + rockerArm1Length * RSTICUnitVec
-
-% Shock - Rocker Pivot
+run("MTBDesign_RockerIteration.m");
