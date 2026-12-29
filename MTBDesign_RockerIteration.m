@@ -4,7 +4,7 @@ deltaSWheel = dR;
 deltaPhiSS = atand(deltaSWheel / (xIC - RPosRot(1)));
 
 % Define iterative variables
-RSTCoefVec = linspace(0.5,0.8,13); % how far up rocker sits on the seat tube
+RSTCoefVec = linspace(0.4,0.6,13); % how far up rocker sits on the seat tube
 Lr1Vec = linspace(40,100,61); % length of rocker arm from rst to ssr
 eVec = linspace(5,50,11); % shock eye height above rst\
 
@@ -223,6 +223,11 @@ disp(candidates);
 %% Chosen Design Results
 iPick = iG(1); jPick = jG(1); kPick = kG(1); % pick a row from the candidate table
 
+RSTChosen = squeeze(RSTStore(iPick,jPick,kPick,:));
+SSRChosen = squeeze(SSRStore(iPick,jPick,kPick,:));
+RSChosen = squeeze(RSStore(iPick,jPick,kPick,:));
+SBBChosen = squeeze(SBBStore(iPick,jPick,kPick,:));
+
 fprintf("\n============== MTB DESIGN - REAR SUSPENSION ==============\n");
 fprintf("Rocker pivot at %.2f of seat tube, Lr1 = %.1f mm, e = %.1f mm\n", RSTCoefVec(iPick), Lr1Vec(jPick), eVec(kPick));
 fprintf("\n--- Points at Sag [mm] ---\n");
@@ -230,10 +235,10 @@ fprintf("IC:                      (%.1f, %.1f)\n", IC);
 fprintf("Main pivot (CSBB):       (%.1f, %.1f)\n", CSBB);
 fprintf("Horst pivot (CSSS):      (%.1f, %.1f)\n", CSSSsag);
 fprintf("Rear axle:               (%.1f, %.1f)\n", Asag);
-fprintf("Rocker pivot (RST):      (%.1f, %.1f)\n", squeeze(RSTStore(iPick,jPick,kPick,:)));
-fprintf("Seat stay-rocker (SSR):  (%.1f, %.1f)\n", squeeze(SSRStore(iPick,jPick,kPick,:)));
-fprintf("Rocker-shock (RS):       (%.1f, %.1f)\n", squeeze(RSStore(iPick,jPick,kPick,:)));
-fprintf("Shock-frame (SBB):       (%.1f, %.1f)\n", squeeze(SBBStore(iPick,jPick,kPick,:)));
+fprintf("Rocker pivot (RST):      (%.1f, %.1f)\n", RSTChosen);
+fprintf("Seat stay-rocker (SSR):  (%.1f, %.1f)\n", SSRChosen);
+fprintf("Rocker-shock (RS):       (%.1f, %.1f)\n", RSChosen);
+fprintf("Shock-frame (SBB):       (%.1f, %.1f)\n", SBBChosen);
 fprintf("\n--- Leverage Ratio ---\n");
 fprintf("At top-out:  %.2f\n", LRStart(iPick,jPick,kPick));
 fprintf("At sag:      %.2f\n", LRSag(iPick,jPick,kPick));
