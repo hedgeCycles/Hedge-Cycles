@@ -138,9 +138,10 @@ CSy = [SSRA(2),CSBB(2)];
 plot(CSx,CSy,'Color','green','LineWidth',1.5,'DisplayName','Chainstay');
 
 % Rocker
-scatter(rockerPivot(1),rockerPivot(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Rocker Pivot');
-scatter(SSR(1),SSR(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Seatstay - Rocker Pivot');
-
+scatter(RSTChosen(1),RSTChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Rocker Pivot');
+scatter(SSRChosen(1),SSRChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Seatstay - Rocker Pivot');
+scatter(RSChosen(1),RSChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Shock - Rocker Pivot');
+scatter(SBBChosen(1),SBBChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Shock - BB Pivot');
 
 %% Finishing Touches to Figure
 title("Geometry Graph of MTB at Sag");
