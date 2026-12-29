@@ -141,7 +141,29 @@ plot(CSx,CSy,'Color','green','LineWidth',1.5,'DisplayName','Chainstay');
 scatter(RSTChosen(1),RSTChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Rocker Pivot');
 scatter(SSRChosen(1),SSRChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Seatstay - Rocker Pivot');
 scatter(RSChosen(1),RSChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Shock - Rocker Pivot');
-scatter(SBBChosen(1),SBBChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Shock - BB Pivot');
+Lr1x = [RSTChosen(1),SSRChosen(1)];
+Lr1y = [RSTChosen(2),SSRChosen(2)];
+Lr2x = [RSTChosen(1),RSChosen(1)];
+Lr2y = [RSTChosen(2),RSChosen(2)];
+Lr3x = [SSRChosen(1),RSChosen(1)];
+Lr3y = [SSRChosen(2),RSChosen(2)];
+plot(Lr1x,Lr1y,'Color','blue','LineWidth',1.5,'HandleVisibility','off');
+plot(Lr2x,Lr2y,'Color','blue','LineWidth',1.5,'HandleVisibility','off');
+plot(Lr3x,Lr3y,'Color','blue','LineWidth',1.5,'HandleVisibility','off');
+
+% Shock
+scatter(SBBChosen(1),SBBChosen(2),50,'magenta','o','filled','LineWidth',2,'DisplayName','Shock - BB Pivot');
+shockx = [RSChosen(1),SBBChosen(1)];
+shocky = [RSChosen(2),SBBChosen(2)];
+plot(shockx,shocky,'Color','magenta','LineWidth',1.5,'DisplayName','Shock');
+
+% Seatstay
+SSRA = RPosRot;
+scatter(SSRA(1),SSRA(2),50,'green','o','filled','LineWidth',2,'DisplayName','Seatstay - Rear Axle Pivot');
+SSx = [SSRA(1),SSRChosen(1)];
+SSy = [SSRA(2),SSRChosen(2)];
+plot(SSx,SSy,'Color','green','LineWidth',1.5,'DisplayName','Seatstay');
+
 
 %% Finishing Touches to Figure
 title("Geometry Graph of MTB at Sag");
