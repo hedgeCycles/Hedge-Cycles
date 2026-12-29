@@ -13,6 +13,13 @@ clr.Handlebar = [166 86 40] / 255;     % brown
 clr.RiderCG = [255 0 200] / 255;       % hot pink
 clr.BikeCG = [128 128 128] / 255;      % gray
 clr.CG = [0 0 0];                      % black
+clr.HorstPivot = [0 128 128] / 255;    % teal
+clr.MainPivot = [0 0 128] / 255;       % navy
+clr.RockerPivot = [230 171 2] / 255;   % gold
+clr.SSRPivot = [128 0 0] / 255;        % maroon
+clr.RSPivot = [128 128 0] / 255;       % olive
+clr.SBBPivot = [247 129 191] / 255;    % light pink
+clr.AxlePivot = [210 180 140] / 255;   % tan
 % Lines
 clr.SeatTube = [55 126 184] / 255;     % blue
 clr.HeadTube = [228 26 28] / 255;      % red
@@ -20,6 +27,10 @@ clr.DownTube = [77 175 74] / 255;      % green
 clr.TopTube = [255 127 0] / 255;       % orange
 clr.Stem = [152 78 163] / 255;         % purple
 clr.Steerer = [166 86 40] / 255;       % brown
+clr.Chainstay = [0 128 128] / 255;     % teal
+clr.Seatstay = [128 0 0] / 255;        % maroon
+clr.Shock = [247 129 191] / 255;       % light pink
+clr.Rocker = [230 171 2] / 255;        % gold
 
 % Bottom Bracket
 scatter(0,0,100,clr.BB,'filled','o','DisplayName','Bottom Bracket');
@@ -131,38 +142,38 @@ end
 scatter(IC(1),IC(2),200,clr.BB,'+','LineWidth',2,'DisplayName','IC');
 
 % Chainstay
-scatter(SSRA(1),SSRA(2),50,'green','o','filled','LineWidth',2,'DisplayName','Horst Pivot');
-scatter(CSBB(1),CSBB(2),50,'green','o','filled','LineWidth',2,'DisplayName','Main Pivot');
+scatter(SSRA(1),SSRA(2),50,clr.HorstPivot,'o','filled','LineWidth',2,'DisplayName','Horst Pivot');
+scatter(CSBB(1),CSBB(2),50,clr.MainPivot,'o','filled','LineWidth',2,'DisplayName','Main Pivot');
 CSx = [SSRA(1),CSBB(1)];
 CSy = [SSRA(2),CSBB(2)];
-plot(CSx,CSy,'Color','green','LineWidth',1.5,'DisplayName','Chainstay');
+plot(CSx,CSy,'Color',clr.Chainstay,'LineWidth',1.5,'DisplayName','Chainstay');
 
 % Rocker
-scatter(RSTChosen(1),RSTChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Rocker Pivot');
-scatter(SSRChosen(1),SSRChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Seatstay - Rocker Pivot');
-scatter(RSChosen(1),RSChosen(2),50,'blue','o','filled','LineWidth',2,'DisplayName','Shock - Rocker Pivot');
+scatter(RSTChosen(1),RSTChosen(2),50,clr.RockerPivot,'o','filled','LineWidth',2,'DisplayName','Rocker Pivot');
+scatter(SSRChosen(1),SSRChosen(2),50,clr.SSRPivot,'o','filled','LineWidth',2,'DisplayName','Seatstay - Rocker Pivot');
+scatter(RSChosen(1),RSChosen(2),50,clr.RSPivot,'o','filled','LineWidth',2,'DisplayName','Shock - Rocker Pivot');
 Lr1x = [RSTChosen(1),SSRChosen(1)];
 Lr1y = [RSTChosen(2),SSRChosen(2)];
 Lr2x = [RSTChosen(1),RSChosen(1)];
 Lr2y = [RSTChosen(2),RSChosen(2)];
 Lr3x = [SSRChosen(1),RSChosen(1)];
 Lr3y = [SSRChosen(2),RSChosen(2)];
-plot(Lr1x,Lr1y,'Color','blue','LineWidth',1.5,'HandleVisibility','off');
-plot(Lr2x,Lr2y,'Color','blue','LineWidth',1.5,'HandleVisibility','off');
-plot(Lr3x,Lr3y,'Color','blue','LineWidth',1.5,'HandleVisibility','off');
+plot(Lr1x,Lr1y,'Color',clr.Rocker,'LineWidth',1.5,'HandleVisibility','off');
+plot(Lr2x,Lr2y,'Color',clr.Rocker,'LineWidth',1.5,'HandleVisibility','off');
+plot(Lr3x,Lr3y,'Color',clr.Rocker,'LineWidth',1.5,'HandleVisibility','off');
 
 % Shock
-scatter(SBBChosen(1),SBBChosen(2),50,'magenta','o','filled','LineWidth',2,'DisplayName','Shock - BB Pivot');
+scatter(SBBChosen(1),SBBChosen(2),50,clr.SBBPivot,'o','filled','LineWidth',2,'DisplayName','Shock - BB Pivot');
 shockx = [RSChosen(1),SBBChosen(1)];
 shocky = [RSChosen(2),SBBChosen(2)];
-plot(shockx,shocky,'Color','magenta','LineWidth',1.5,'DisplayName','Shock');
+plot(shockx,shocky,'Color',clr.Shock,'LineWidth',1.5,'DisplayName','Shock');
 
 % Seatstay
 SSRA = RPosRot;
-scatter(SSRA(1),SSRA(2),50,'green','o','filled','LineWidth',2,'DisplayName','Seatstay - Rear Axle Pivot');
+scatter(SSRA(1),SSRA(2),50,clr.AxlePivot,'o','filled','LineWidth',2,'DisplayName','Seatstay - Rear Axle Pivot');
 SSx = [SSRA(1),SSRChosen(1)];
 SSy = [SSRA(2),SSRChosen(2)];
-plot(SSx,SSy,'Color','green','LineWidth',1.5,'DisplayName','Seatstay');
+plot(SSx,SSy,'Color',clr.Seatstay,'LineWidth',1.5,'DisplayName','Seatstay');
 
 
 %% Finishing Touches to Figure
