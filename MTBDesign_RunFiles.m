@@ -37,5 +37,8 @@ run("MTBDesign_RearSusGeometry.m");
 % Geometry Graph (bike, rider, and CG plot)
 run("MTBDesign_GeometryGraph.m");
 
+% Build Geometry Graph
+run("MTBDesign_BuildGeometryGraph.m");
+
 % Ending Text File Export
 diary off;
