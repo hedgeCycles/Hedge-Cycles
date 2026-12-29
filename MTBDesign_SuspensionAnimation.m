@@ -1,7 +1,9 @@
 %% Animation Settings
 fps = 60; % frames per second
-saveVideo = true; % true to save one cycle (view only, no buttons) as an .mp4
-videoName = "MTBDesign_SuspensionAnimationVideo.mp4";
+saveVideo = true; % true to save the video (view only, no buttons)
+videoCycles = 3; % cycles in the saved video (1 cycle = 2.3 s, loops cleanly)
+videoName = "MTBDesign_SuspensionAnimation.mp4";
+videoProfile = 'MPEG-4'; % if MATLAB still crashes, use 'Motion JPEG AVI' and change videoName to .avi
 cropToRear = true; % true = rear-end view like the website, false = whole bike
 showTrace = true; % solid trace of the axle path travelled so far
 
@@ -115,7 +117,7 @@ else
     viewH = max([headTubeTopy, saddley, handley]) + 100 - yLo;
 end
 figW = 952; % px
-figH = round(figW * viewH / viewW);
+figH = 2 * round(figW * viewH / viewW / 2); % even, for MPEG-4
 pxPerMm = figW / viewW;
 lw = @(w) w * pxPerMm * 0.75; % website stroke width (mm) -> MATLAB points
 
@@ -225,19 +227,49 @@ travelProfile = @(t) restFrac + (peakTravel - restFrac) * ...
 tweenTime = 0.45; % [s] 0% / 100% button glide (website)
 
 
-%% Save Video (one cycle, view only, before the controls go live)
+%% Save Video (videoCycles cycles, view only, before the controls go live)
+% Rendered in its own plain figure (no buttons) and captured with print, not getframe,
+% which crashes the MATLAB window renderer on Mac
 if saveVideo
-    nPerCycle = round(cycleTime * fps);
-    vid = VideoWriter(videoName,'MPEG-4');
-    vid.FrameRate = fps;
-    vid.Quality = 100;
-    open(vid);
-    for k = 0:nPerCycle - 1
-        updateLinkage(H,D,travelProfile(k / fps));
-        drawnow;
-        writeVideo(vid,getframe(ax));
+    nVideoFrames = round(videoCycles * cycleTime * fps);
+
+    % Copy the bike view into a plain figure and map the moving handles onto the copy
+    vidFig = figure('Color',clr.Bg,'Units','pixels','Position',[150 150 figW figH],'Resize','off', ...
+        'MenuBar','none','ToolBar','none','NumberTitle','off','Name','Recording...', ...
+        'InvertHardcopy','off');
+    vidAx = copyobj(ax,vidFig);
+    set(vidAx,'Units','pixels','Position',[1 1 figW figH]);
+    srcKids = ax.Children;
+    vidKids = vidAx.Children;
+    HV = H;
+    for fn = fieldnames(H)'
+        HV.(fn{1}) = vidKids(srcKids == H.(fn{1}));
     end
-    close(vid);
+
+    vid = VideoWriter(videoName,videoProfile);
+    vid.FrameRate = fps;
+    if strcmp(videoProfile,'MPEG-4'), vid.Quality = 95; end
+    open(vid);
+    cleanVid = onCleanup(@() close(vid)); % file is released even if something errors
+    for k = 0:nVideoFrames - 1
+        updateLinkage(HV,D,travelProfile(k / fps));
+        drawnow;
+        img = print(vidFig,'-RGBImage','-r0');
+        if k == 0
+            % MPEG-4 needs an even width and height that never changes
+            vidH = 2 * floor(size(img,1) / 2);
+            vidW = 2 * floor(size(img,2) / 2);
+        end
+        img = img(1:min(end,vidH), 1:min(end,vidW), :);
+        img(end+1:vidH, :, :) = 0; % pad if a frame came back a pixel short
+        img(:, end+1:vidW, :) = 0;
+        writeVideo(vid,img);
+        pause(0.01); % give the renderer a moment between captures
+    end
+    clear cleanVid % closes the file
+    close(vidFig);
+    fprintf('Saved %s (%d x %d, %d frames)\n', videoName, vidW, vidH, nVideoFrames);
+    figure(fig);
     st.t0 = tic; setappdata(fig,'st',st);
 end
 
