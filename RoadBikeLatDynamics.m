@@ -52,3 +52,25 @@ frontWheelMass = frontRimMass + frontSpokeMass + frontHubMass + frontTireMass + 
 frontIyy = frontRimMass*(rimRadius/1000)^2 + frontSpokeMass*(rimRadius/1000)^2/3 + frontTireMass*frontTireRadius^2 + frontSealantMass*frontTireRadius^2 + frontRotorMass*0.07^2; %kg m^2
 frontIxx = frontIyy/2;
 wheelRadiusM = wheelR/1000; %m, Whipple rR and rF
+
+%% front frame H parts -- estimates, weigh real parts later
+forkMass = 0.90; %kg, aluminum fork incl. steerer + axle (about 0.45 carbon)
+stemMass = 0.12; %kg
+barMass = 0.25; %kg
+controlsMass = 0.45; %kg, hydraulic shift/brake levers + tape
+caliperMass = 0.13; %kg, flat mount front caliper
+barWidth = 420; %mm
+forkLegHalf = 50; %mm, half spacing of fork legs (100 mm hub)
+
+%% part positions (mm, bb origin, y up)
+forkCG = (htBot + frontAx)/2; %fork cg about halfway down the fork
+stemCG = (htTop + hands)/2; %stem cg between steerer and bars
+barCG = hands; %bar + hoods
+caliperCG = frontAx + [-50 60]; %caliper behind the fork leg, estimated point CHANGE WHEN CAD UPDATES
+
+%% fork inertia: slender rod along the fork + two legs spread sideways
+forkVec = toWhipple(frontAx) - toWhipple(htBot); %fork direction, whipple frame (m)
+forkLen = norm(forkVec); %m
+forkDir = forkVec/forkLen; %unit vector x,z
+forkRodI = forkMass*forkLen^2/12; %rod about its own cg
+forkSpreadI = forkMass*(forkLegHalf/1000)^2; %legs offset sideways
