@@ -190,22 +190,6 @@ legend('Location','northeastoutside');
 hold off;
 
 
-%% Plotting Leverage Ratio Curve of Chosen Design
-jPlot = 3; % index into Lr1Vec
-mPlot = 4; % index into eVec
-
-figure();
-hold on;
-grid on;
-plot(sWheelStore{iPlot,jPlot,mPlot},LRCurveStore{iPlot,jPlot,mPlot},'LineWidth',1.5,'DisplayName','Leverage Ratio');
-xline(sag * wheelTravel(iPlot,jPlot,mPlot),'k--','LineWidth',1.5,'DisplayName','Sag');
-title("Lr1 = " + Lr1Vec(jPlot) + " mm, e = " + eVec(mPlot) + " mm");
-xlabel("Wheel Travel [mm]");
-ylabel("Leverage Ratio");
-legend('Location','northeastoutside');
-hold off;
-
-
 %% Candidate Designs
 good = progression >= 0.15 & progression <= 0.25 & ...
     rockerRotation >= 55 & rockerRotation <= 65 & ...
@@ -221,12 +205,33 @@ disp(candidates);
 
 
 %% Chosen Design Results
-iPick = iG(1); jPick = jG(1); kPick = kG(1); % pick a row from the candidate table
+% Pinned Design
+RSTCoefPin = 0.5833; % rocker pivot position along seat tube
+Lr1Pin = 64; % rocker arm length, rst to ssr [mm]
+ePin = 36.5; % shock eye height above rst [mm]
+
+[~,iPick] = min(abs(RSTCoefVec - RSTCoefPin));
+[~,jPick] = min(abs(Lr1Vec - Lr1Pin));
+[~,kPick] = min(abs(eVec - ePin));
+
+% Warn if the pinned design no longer meets the candidate limits
+if ~any(iG == iPick & jG == jPick & kG == kPick)
+    warning("Pinned rocker (RSTCoef = %.4f, Lr1 = %.1f mm, e = %.1f mm) is outside the candidate limits", ...
+        RSTCoefVec(iPick), Lr1Vec(jPick), eVec(kPick));
+end
 
 RSTChosen = squeeze(RSTStore(iPick,jPick,kPick,:));
 SSRChosen = squeeze(SSRStore(iPick,jPick,kPick,:));
 RSChosen = squeeze(RSStore(iPick,jPick,kPick,:));
 SBBChosen = squeeze(SBBStore(iPick,jPick,kPick,:));
+
+% Leverage Ratio Graph of Chosen Design
+figure;
+hold on;
+grid on;
+plot(sWheelStore{iPick,jPick,kPick},LRCurveStore{iPick,jPick,kPick},'LineWidth',1.5,'DisplayName','Leverage Ratio');
+xline(sag * wheelTravel(iPick,jPick,kPick),'k--','LineWidth',1.5,'DisplayName','Sag');
+title("Lr1 = " + Lr1Vec(jPick) + " mm, e = " + eVec(kPick) + " mm");
 
 fprintf("\n============== MTB DESIGN - REAR SUSPENSION ==============\n");
 fprintf("Rocker pivot at %.2f of seat tube, Lr1 = %.1f mm, e = %.1f mm\n", RSTCoefVec(iPick), Lr1Vec(jPick), eVec(kPick));
