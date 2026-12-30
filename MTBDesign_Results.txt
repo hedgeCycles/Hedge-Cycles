@@ -355,15 +355,15 @@ Benchmark check: eig err 5.8e-05, weave 4.2924, capsize 6.0243 m/s  -> ok
 w = 1.2140 m, c = 0.1231 m, lam = 25.00 deg, rR = 0.3660 m, rF = 0.3680 m
 Bdy    m[kg]     x[m]     z[m]       Ixx       Iyy       Izz       Ixz
 R      2.928   0.0000  -0.3660    0.1047    0.2094    0.1047         -
-B     75.523   0.4280  -1.1459   10.4282   10.9961    2.1839    0.9909
+B     75.523   0.4280  -1.1459  886.3976  934.6718  185.6279   84.2263
 H      2.880   1.0206  -0.7320   0.20359   0.15747   0.09247  -0.05533
 F      2.495   1.2140  -0.3680    0.1128    0.2256    0.1128         -
 
 --- Stability ---
-Weave speed (stable above):      5.80 m/s ( 20.9 km/h)
-Capsize speed (unstable above):   9.38 m/s ( 33.8 km/h)
-Weave frequency at weave speed:   0.53 Hz
-Max growth rate, 2-4 m/s:        3.39 1/s
+Weave speed (stable above):       NaN m/s (  NaN km/h)
+Capsize speed (unstable above):    NaN m/s (  NaN km/h)
+Weave frequency at weave speed:    NaN Hz
+Max growth rate, 2-4 m/s:        0.59 1/s
 
 --- Steady turn (negative T = push bar OUT of turn) ---
 v[m/s]  T/d[Nm/r]    phi/d   T@R=5      T@R=10     T@R=20    phi@R=5    phi@R=10   phi@R=20 

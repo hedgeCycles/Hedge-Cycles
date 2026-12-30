@@ -141,7 +141,7 @@ xyT = toW([xG; yG]); % total CoM, W-frame [m]
 mB = mT - mR - mF - H.m; % [kg]
 xB = (mT * xyT(1) - mR * 0 - mF * (w/1000) - H.m * H.x) / mB; % [m]
 zB = (mT * xyT(2) - mR * (-rR) - mF * (-rF) - H.m * H.z) / mB; % [m]
-IB = IBbench * mB / 85; % scaled placeholder [kg m^2]
+IB = IBbench * mB; % scaled placeholder [kg m^2]
 
 % Parameter Struct (Meijaard 2007 names)
 par = struct('w', w/1000, 'c', c/1000, 'lam', lam, 'g', g, 'v', 1, ...
