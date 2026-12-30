@@ -66,6 +66,9 @@ for iter = 1:maxIter
     end
 end
 
+% Suspension Kinematics
+run("MTBDesign_SuspensionKinematics.m");
+
 % Geometry Graph (bike, rider, and CG plot)
 run("MTBDesign_GeometryGraph.m");
 

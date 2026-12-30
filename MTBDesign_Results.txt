@@ -313,3 +313,22 @@ Shock arm angle:  34 to 87 deg
 Top-out rear axle from linkage: (-438.8, 31.9) mm
 Top-out rear axle from FrameGeometry (RPos): (-438.8, 32.0) mm
 Pass 3: dR = 137.50 mm, sigmaR = 0.3219, dxSag = -3.67 mm, change = 0.011 mm
+
+============== MTB DESIGN - SUSPENSION KINEMATICS ==============
+                            Top-out        Sag     Bottom
+Wheel travel [mm]               0.0       44.3      137.5
+Anti-squat 52T [%]            131.9      120.0       94.2
+Anti-squat 10T [%]            232.1      213.2      168.7
+Anti-rise [%]                  51.1       70.0       80.5
+Kickback 52T [deg]             0.00      11.45      34.19
+Kickback 10T [deg]             0.00       4.11      11.81
+Axle x shift [mm]               0.0       -4.2        2.2
+IC x [mm]                     732.7      206.1        9.9
+IC y [mm]                     202.5       97.9       82.6
+
+--- Targets ---
+Anti-squat at sag (52T):  120.0% (target 120%)
+Anti-rise at sag:         70.0% (target 70%)
+Kickback at bottom (52T): 34.19 deg (target 35 deg)
+Kickback at bottom (10T): 11.81 deg (target 15 deg)
+================================================================
