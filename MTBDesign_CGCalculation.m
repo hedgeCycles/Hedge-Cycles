@@ -188,8 +188,12 @@ cgLocForkx = (crownx + forkEndx) / 2;
 cgLocForky = (crowny + forkEndy) / 2;
 bike.cgLoc.Fork = [cgLocForkx,cgLocForky];
 
-% Shock Linkage - PLACEHOLDER (ROCKER POINTS NOT SET YET)
-bike.cgLoc.ShockLinkage = [12,306];
+% Shock Linkage
+if exist("RSFrame","var")
+    bike.cgLoc.ShockLinkage = (SBBFrame + RSFrame) / 2;
+else
+    bike.cgLoc.ShockLinkage = [12,306]; % first pass, before the linkage is solved
+end
 
 % Drivetrain
 bike.cgLoc.CrankChain = [0,0]; % at BB
@@ -203,8 +207,8 @@ bike.cgLoc.RearBrakes = RPos;
 bike.cgLoc.Saddle = [saddlex,saddley];
 
 % Dropper Post
-cgLocDPx = (seatTubeToSaddlex(2) - seatTubeToSaddlex(1)) / 2;
-cgLocDPy = (seatTubeToSaddley(2) - seatTubeToSaddley(1)) / 2;
+cgLocDPx = (seatTubeToSaddlex(2) + seatTubeToSaddlex(1)) / 2;
+cgLocDPy = (seatTubeToSaddley(2) + seatTubeToSaddley(1)) / 2;
 bike.cgLoc.DropperPost = [cgLocDPx,cgLocDPy];
 
 % Cockpit
@@ -221,7 +225,11 @@ HTbot = Hbot(:)';
 STend = STtop(:)';
 TTend = [topTubeAttachmentx,topTubeAttachmenty];
 RAxle = RPos(:)';
-SSRocker = [-131,364];   % placeholder: seatstay-rocker pivot, update from kinematics
+if exist("SSRFrame","var")
+    SSRocker = SSRFrame;
+else
+    SSRocker = [-131,364]; % first pass, before the linkage is solved
+end
 
 % Tube table: name, end A, end B, count (stays come in pairs)
 tube   = ["DownTube","TopTube","SeatTube","HeadTube","Chainstay","Seatstay"];
@@ -250,7 +258,7 @@ for i = 1:length(bikeParts)
     part = bikeParts(i);
     r = bike.cgLoc.(part)(:)';  
     if contains(part,"Brakes")
-        partMomentofMass = r * bike.mass.Brakes;
+        partMomentofMass = r * bike.mass.Brakes / 2;
     else
         partMomentofMass = r * bike.mass.(part);
     end
