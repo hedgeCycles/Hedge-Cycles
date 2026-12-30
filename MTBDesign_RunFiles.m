@@ -69,6 +69,12 @@ end
 % Suspension Kinematics
 run("MTBDesign_SuspensionKinematics.m");
 
+% Inertia Calculation
+run("MTBDesign_InertiaCalculation.m");
+
+% Lateral Dynamics
+run("MTBDesign_LateralDynamics.m");
+
 % Geometry Graph (bike, rider, and CG plot)
 run("MTBDesign_GeometryGraph.m");
 
