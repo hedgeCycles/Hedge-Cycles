@@ -24,10 +24,6 @@
 % Bring in Geometry Data (must run first -- it clears the workspace)
 % run('MTBDesign_FrameGeometry.m');
 
-% HumanControl location (folder containing whipple_pull_force_abcd.m)
-hcPath = "/Users/danwanthj/Documents/Projects/MTB";
-addpath(hcPath);
-
 % Options
 runBenchmarkCheck = true; % verify engine against Meijaard 2007 first
 writeParFile = false; % also write <hcPath>/parameters/MTBDesignPar.txt
@@ -73,7 +69,7 @@ Lstem = stemL; % stem length [mm]
 sStem = hsCap + spacers + stemH / 2; % steerer stack above head tube to stem clamp [mm]
 
 % Body B inertia: benchmark rider + frame scaled by mass
-IBbench = [B.Ixx, B.Iyy, B.Izz, B.Ixz]; % [Ixx Iyy Izz Ixz]
+IB = [B.Ixx, B.Iyy, B.Izz, B.Ixz]; % [Ixx Iyy Izz Ixz]
 
 % Speed Sweep
 v = linspace(0.1, 12, 600); % forward speeds [m/s]
@@ -141,7 +137,6 @@ xyT = toW([xG; yG]); % total CoM, W-frame [m]
 mB = mT - mR - mF - H.m; % [kg]
 xB = (mT * xyT(1) - mR * 0 - mF * (w/1000) - H.m * H.x) / mB; % [m]
 zB = (mT * xyT(2) - mR * (-rR) - mF * (-rF) - H.m * H.z) / mB; % [m]
-IB = IBbench * mB; % scaled placeholder [kg m^2]
 
 % Parameter Struct (Meijaard 2007 names)
 par = struct('w', w/1000, 'c', c/1000, 'lam', lam, 'g', g, 'v', 1, ...
