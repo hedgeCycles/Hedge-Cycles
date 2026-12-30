@@ -17,9 +17,11 @@
 
 %% Known Variables
 % Suspension
+LR = 2.6; % average leverage ratio
+shockTravel = 55; % shock travel [mm]
 dF = 160; % front travel [mm]
-dR = 145; % rear travel [mm]
-A2C = 571; % axle-to-crown distance [mm]
+dR = shockTravel * LR; % rear travel [mm]
+A2C = 566; % axle-to-crown distance for Fox 36 Factory Grip X2 (150 mm travel) [mm]
 d = 44; % fork offset [mm]
 
 % Wheels
@@ -34,8 +36,8 @@ RR = rimRad + hTR; % rear loaded wheel asy radius [mm]
 theta = 65; % head angle [deg]
 bd = 32; % BB (bottom bracket) drop [mm]
 Lcs = 440; % chainstay length (straight line dist from BB to rear axle) [mm]
-Re = 470; % reach (horizontal distance from BB to top of headtop) [mm]
-Lht = 110; % head tube length [mm]
+Re = 450; % reach (horizontal distance from BB to top of headtop) [mm]
+Lht = 99; % head tube length [mm]
 sL = 10; % lowest headset stack height from bottom of head tube to crown [mm]
 sigmaF = 0.2; % fork sag fraction
 sigmaR = 0.3; % rear sag fraction

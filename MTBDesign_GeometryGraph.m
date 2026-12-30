@@ -1,135 +1,185 @@
-%% Geometry
-% Run Frame Geometry Calcs
-run('MTBDesign_FrameGeometry.m');
-
-% Get Frame Geometry Results
-geom = struct( ...
-    'theta', theta, 'thetaSag', thetaSag, ... % head angle [deg]
-    'w', w, 'wSag', wSag, ...                 % wheelbase [mm]
-    'hBB', hBB, 'hBBSag', hBBSag, ...         % BB height [mm]
-    'Htop', Htop, 'Hbot', Hbot, ...           % Heat Tube [mm]
-    'stack', S, 'reach', Re, ...              % [mm]
-    'trailMech', tm, 'trailGround', c, ...    % [mm]
-    'RPos', RPos, 'FPos', FPos, ...           % axle positions, BB origin [mm]
-    'A2C', A2C);                              % Axle-to-crown distance [mm]
-
-% Rider Fit (from the rider fit calculator)
-fitStature = 1727; % rider stature [mm]
-fitInseam = 762; % rider inseam [mm]
-Lcrank = 165; % crank length [mm]
-Hsaddle = 659; % saddle height, BB to saddle top along seatpost [mm]
-ESTAsag = 77.0; % effective seat tube angle at sag [deg]
-ESTA = 77.7; % effective seat tube angle, unsagged [deg]
-saddlePos = [-140; 644]; % saddle top from BB, unsagged [mm]
-alphaST = 74.0; % actual seat tube angle [deg]
-offST = 43; % seat tube axis offset ahead of BB [mm]
-Lst = 383; % seat tube length [mm]
-STtop = [-65; 380]; % top of seat tube [mm]
-stemL = 45; stemAng = 0; spacers = 15; % cockpit [mm, deg]
-barRise = 25; barWidth = 780; barSweep = 9; % [mm, mm, deg]
-gripPos = [446; 727]; % grip from BB [mm]
-hipPos = [-140; 699]; shoulderPos = [-10; 1214]; % rider joints [mm]
-
-% Cockpit inputs
-hsCap = 10;      % headset top cap [mm]
-stemH = 40;      % stem clamp height [mm]
-
-
-%% Plotting
+%% Plotting Bike
 figure();
 
+% Colors (points and lines use separate sets -- a dot and a line never get confused in the legend)
+% Points
+clr.BB = [228 26 28] / 255;            % red
+clr.SeatTubeTop = [255 127 0] / 255;   % orange
+clr.Saddle = [77 175 74] / 255;        % green
+clr.HeadTubeTop = [55 126 184] / 255;  % blue
+clr.HeadTubeBot = [0 200 220] / 255;   % cyan
+clr.StemClamp = [152 78 163] / 255;    % purple
+clr.Handlebar = [166 86 40] / 255;     % brown
+clr.RiderCG = [255 0 200] / 255;       % hot pink
+clr.BikeCG = [128 128 128] / 255;      % gray
+clr.CG = [0 0 0];                      % black
+clr.HorstPivot = [0 128 128] / 255;    % teal
+clr.MainPivot = [0 0 128] / 255;       % navy
+clr.RockerPivot = [230 171 2] / 255;   % gold
+clr.SSRPivot = [128 0 0] / 255;        % maroon
+clr.RSPivot = [128 128 0] / 255;       % olive
+clr.SBBPivot = [247 129 191] / 255;    % light pink
+clr.AxlePivot = [210 180 140] / 255;   % tan
+% Lines
+clr.SeatTube = [55 126 184] / 255;     % blue
+clr.HeadTube = [228 26 28] / 255;      % red
+clr.DownTube = [77 175 74] / 255;      % green
+clr.TopTube = [255 127 0] / 255;       % orange
+clr.Stem = [152 78 163] / 255;         % purple
+clr.Steerer = [166 86 40] / 255;       % brown
+clr.Chainstay = [0 128 128] / 255;     % teal
+clr.Seatstay = [128 0 0] / 255;        % maroon
+clr.Shock = [247 129 191] / 255;       % light pink
+clr.Rocker = [230 171 2] / 255;        % gold
+
 % Bottom Bracket
-scatter(0,0,50,'red','filled','o','DisplayName','Bottom Bracket');
+scatter(0,0,100,clr.BB,'filled','o','DisplayName','Bottom Bracket');
 hold on;
 grid on;
 
 % Axle
-Fx0 = FPos(1);
-Fy0 = FPos(2);
-Rx0 = RPos(1);
-Ry0 = RPos(2);
-scatter(Fx0,Fy0,50,'black','filled','o','HandleVisibility','off');
-scatter(Rx0,Ry0,50,'black','filled','o','HandleVisibility','off');
+scatter(FxSag,FySag,75,'black','*','LineWidth',1.5,'HandleVisibility','off');
+scatter(RxSag,RySag,75,'black','*','LineWidth',1.5,'HandleVisibility','off');
 
 % Wheels + Tires
 r = 740 / 2; % mm
 wheelAng = linspace(0, 2 * pi, 1000);
-FWheel_x = Fx0 + r * cos(wheelAng);
-FWheel_y = Fy0 + r * sin(wheelAng);
-RWheel_x = Rx0 + r * cos(wheelAng);
-RWheel_y = Ry0 + r * sin(wheelAng);
+FWheel_x = FxSag + r * cos(wheelAng);
+FWheel_y = FySag + r * sin(wheelAng);
+RWheel_x = RxSag + r * cos(wheelAng);
+RWheel_y = RySag + r * sin(wheelAng);
 plot(FWheel_x,FWheel_y,'black','LineWidth',1.5,'HandleVisibility','off');
 plot(RWheel_x,RWheel_y,'black','LineWidth',1.5,'HandleVisibility','off');
 
 % Seat Tube
-seatTubex = STtop(1);
-seatTubey = STtop(2);
-scatter(seatTubex,seatTubey,50,'filled','o','DisplayName','Seat Tube Top');
-BBToSeatTubex = [0,seatTubex];
-BBToSeatTubey = [0,seatTubey];
-plot(BBToSeatTubex,BBToSeatTubey,'LineWidth',1.5,'DisplayName','Seat Tube');
+scatter(seatTubeSagx,seatTubeSagy,50,clr.SeatTubeTop,'filled','o','DisplayName','Seat Tube Top');
+BBToSeatTubex = [0,seatTubeSagx];
+BBToSeatTubey = [0,seatTubeSagy];
+plot(BBToSeatTubex,BBToSeatTubey,'Color',clr.SeatTube,'LineWidth',1.5,'DisplayName','Seat Tube');
 
 % Saddle
-seatTubeAng = atan(seatTubex / seatTubey);
-saddlex = Hsaddle * sin(seatTubeAng);
-saddley = Hsaddle * cos(seatTubeAng);
-scatter(saddlex,saddley,50,'filled','o','DisplayName','Saddle');
-seatTubeToSaddlex = [seatTubex,saddlex];
-seatTubeToSaddley = [seatTubey,saddley];
+scatter(saddleSagx,saddleSagy,50,clr.Saddle,'filled','o','DisplayName','Saddle');
+seatTubeToSaddlex = [seatTubeSagx,saddleSagx];
+seatTubeToSaddley = [seatTubeSagy,saddleSagy];
 plot(seatTubeToSaddlex,seatTubeToSaddley,'black','LineWidth',1.5,'HandleVisibility','off');
 
 % Head Tube
-headTubeTopx = Htop(1);
-headTubeTopy = Htop(2);
-scatter(headTubeTopx,headTubeTopy,50,'filled','o','DisplayName','Head Tube Top');
-headTubeBotx = Hbot(1);
-headTubeBoty = Hbot(2);
-scatter(headTubeBotx,headTubeBoty,50,'filled','o','DisplayName','Head Tube Bottom');
-headTubex = [headTubeTopx,headTubeBotx];
-headTubey = [headTubeTopy,headTubeBoty];
-plot(headTubex,headTubey,'LineWidth',1.5,'DisplayName','Head Tube');
+scatter(headTubeTopSagx,headTubeTopSagy,50,clr.HeadTubeTop,'filled','o','DisplayName','Head Tube Top');
+scatter(headTubeBotSagx,headTubeBotSagy,50,clr.HeadTubeBot,'filled','o','DisplayName','Head Tube Bottom');
+headTubex = [headTubeTopSagx,headTubeBotSagx];
+headTubey = [headTubeTopSagy,headTubeBotSagy];
+plot(headTubex,headTubey,'Color',clr.HeadTube,'LineWidth',1.5,'DisplayName','Head Tube');
 
 % Down Tube
-downTubex = [0,headTubeBotx];
-downTubey = [0,headTubeBoty];
-plot(downTubex,downTubey,'LineWidth',1.5,'DisplayName','Down Tube');
+downTubex = [0,headTubeBotSagx];
+downTubey = [0,headTubeBotSagy];
+plot(downTubex,downTubey,'Color',clr.DownTube,'LineWidth',1.5,'DisplayName','Down Tube');
 
 % Top Tube
-topTubeOffset = 70; % mm
-topTubeOffsetx = topTubeOffset * sin(seatTubeAng);
-topTubeOffsety = topTubeOffset * cos(seatTubeAng);
-topTubeAttachmentx = seatTubex - topTubeOffsetx;
-topTubeAttachmenty = seatTubey - topTubeOffsety;
-topTubex = [headTubeTopx,topTubeAttachmentx];
-topTubey = [headTubeTopy,topTubeAttachmenty];
-plot(topTubex,topTubey,'LineWidth',1.5,'DisplayName','Top Tube');
+topTubex = [headTubeTopSagx,topTubeAttachmentSagx];
+topTubey = [headTubeTopSagy,topTubeAttachmentSagy];
+plot(topTubex,topTubey,'Color',clr.TopTube,'LineWidth',1.5,'DisplayName','Top Tube');
 
 % Fork
-crownx = headTubeBotx + sL * cosd(theta);     % bottom of crown, down the steer axis
-crowny = headTubeBoty - sL * sind(theta);
-forkEndx = crownx + A2C * cosd(theta);         % end of fork leg, still on the steer axis
-forkEndy = crowny - A2C * sind(theta);
-forkx = [headTubeBotx, crownx, forkEndx, Fx0]; % last step = fork offset to the axle
-forky = [headTubeBoty, crowny, forkEndy, Fy0];
+forkx = [headTubeBotSagx, crownSagx, forkEndSagx, FxSag]; % last step = fork offset to the axle
+forky = [headTubeBotSagy, crownSagy, forkEndSagy, FySag];
 plot(forkx, forky, 'black', 'LineWidth', 1.5, 'HandleVisibility', 'off');
 
 % Handlebar
-headAng = atan2d(headTubeTopy - headTubeBoty, headTubeBotx - headTubeTopx);
-steerUp = hsCap + spacers + stemH / 2;                  
-stemClampx = headTubeTopx - steerUp * cosd(headAng);
-stemClampy = headTubeTopy + steerUp * sind(headAng);
-scatter(stemClampx,stemClampy,50,'filled','o','DisplayName','Stem Clamp');
-stemDir = 90 - headAng + stemAng;
-handlex = stemClampx + stemL * cosd(stemDir);
-handley = stemClampy + stemL * sind(stemDir);
-scatter(handlex,handley,50,'filled','o','DisplayName','Handlebar Center Point');
-handlebarx = [stemClampx,handlex];
-handlebary = [stemClampy,handley];
-plot(handlebarx,handlebary,'LineWidth',1.5,'DisplayName','Stem');
-steererx = [headTubeTopx,stemClampx];
-steerery = [headTubeTopy,stemClampy];
-plot(steererx,steerery,'LineWidth',1.5,'DisplayName','Steerer');
+scatter(stemClampSagx,stemClampSagy,50,clr.StemClamp,'filled','o','DisplayName','Stem Clamp');
+scatter(handleSagx,handleSagy,50,clr.Handlebar,'filled','o','DisplayName','Handlebar Center Point');
+handlebarx = [stemClampSagx,handleSagx];
+handlebary = [stemClampSagy,handleSagy];
+plot(handlebarx,handlebary,'Color',clr.Stem,'LineWidth',1.5,'DisplayName','Stem');
+steererx = [headTubeTopSagx,stemClampSagx];
+steerery = [headTubeTopSagy,stemClampSagy];
+plot(steererx,steerery,'Color',clr.Steerer,'LineWidth',1.5,'DisplayName','Steerer');
 
+
+%% Plotting Rider
+% CGs
+riderCGSag = rot * rider.CG(:);
+bikeCGSag = rot * bike.CG(:);
+CGSag = rot * CG(:);
+scatter(riderCGSag(1),riderCGSag(2),75,clr.RiderCG,'x','LineWidth',1.5,'DisplayName','Rider CG');
+scatter(bikeCGSag(1),bikeCGSag(2),75,clr.BikeCG,'x','LineWidth',1.5,'DisplayName','Bike CG');
+scatter(CGSag(1),CGSag(2),200,clr.CG,'filled','p','DisplayName','Overall CG');
+
+% Joint A
+jointANames = string(fieldnames(rider.cg.jointA));
+for i = 1:length(jointANames)
+    jointName = jointANames(i);
+    joint = rot * rider.cg.jointA.(jointName)(:);
+    scatter(joint(1),joint(2),10,'k','filled','o','HandleVisibility','off');
+end
+
+% Joint B
+jointBNames = string(fieldnames(rider.cg.jointB));
+for i = 1:length(jointBNames)
+    jointName = jointBNames(i);
+    joint = rot * rider.cg.jointB.(jointName)(:);
+    scatter(joint(1),joint(2),10,'k','filled','o','HandleVisibility','off');
+end
+
+% Segments
+segmentNames = string(fieldnames(rider.cg.loc));
+for i = 1:length(segmentNames)
+    segmentName = segmentNames(i);
+    if segmentName == "HeadNeck"
+        continue;
+    else
+        rA = rot * rider.cg.jointA.(jointA(i))(:);
+        rB = rot * rider.cg.jointB.(jointB(i))(:);
+        segmentStart = [rA(1),rB(1)];
+        segmentEnd = [rA(2),rB(2)];
+        plot(segmentStart,segmentEnd,'k','LineWidth',1,'HandleVisibility','off');
+    end
+end
+
+
+%% Plotting Rear Suspension Geometry
+% Instant Center (IC)
+scatter(IC(1),IC(2),200,clr.BB,'+','LineWidth',2,'DisplayName','IC');
+
+% Chainstay
+scatter(SSRA(1),SSRA(2),50,clr.HorstPivot,'o','filled','LineWidth',2,'DisplayName','Horst Pivot');
+scatter(CSBB(1),CSBB(2),50,clr.MainPivot,'o','filled','LineWidth',2,'DisplayName','Main Pivot');
+CSx = [SSRA(1),CSBB(1)];
+CSy = [SSRA(2),CSBB(2)];
+plot(CSx,CSy,'Color',clr.Chainstay,'LineWidth',1.5,'DisplayName','Chainstay');
+
+% Rocker
+scatter(RSTChosen(1),RSTChosen(2),50,clr.RockerPivot,'o','filled','LineWidth',2,'DisplayName','Rocker Pivot');
+scatter(SSRChosen(1),SSRChosen(2),50,clr.SSRPivot,'o','filled','LineWidth',2,'DisplayName','Seatstay - Rocker Pivot');
+scatter(RSChosen(1),RSChosen(2),50,clr.RSPivot,'o','filled','LineWidth',2,'DisplayName','Shock - Rocker Pivot');
+Lr1x = [RSTChosen(1),SSRChosen(1)];
+Lr1y = [RSTChosen(2),SSRChosen(2)];
+Lr2x = [RSTChosen(1),RSChosen(1)];
+Lr2y = [RSTChosen(2),RSChosen(2)];
+Lr3x = [SSRChosen(1),RSChosen(1)];
+Lr3y = [SSRChosen(2),RSChosen(2)];
+plot(Lr1x,Lr1y,'Color',clr.Rocker,'LineWidth',1.5,'HandleVisibility','off');
+plot(Lr2x,Lr2y,'Color',clr.Rocker,'LineWidth',1.5,'HandleVisibility','off');
+plot(Lr3x,Lr3y,'Color',clr.Rocker,'LineWidth',1.5,'HandleVisibility','off');
+
+% Shock
+scatter(SBBChosen(1),SBBChosen(2),50,clr.SBBPivot,'o','filled','LineWidth',2,'DisplayName','Shock - BB Pivot');
+shockx = [RSChosen(1),SBBChosen(1)];
+shocky = [RSChosen(2),SBBChosen(2)];
+plot(shockx,shocky,'Color',clr.Shock,'LineWidth',1.5,'DisplayName','Shock');
+
+% Seatstay
+SSRA = RPosRot;
+scatter(SSRA(1),SSRA(2),50,clr.AxlePivot,'o','filled','LineWidth',2,'DisplayName','Seatstay - Rear Axle Pivot');
+SSx = [SSRA(1),SSRChosen(1)];
+SSy = [SSRA(2),SSRChosen(2)];
+plot(SSx,SSy,'Color',clr.Seatstay,'LineWidth',1.5,'DisplayName','Seatstay');
+
+
+%% Finishing Touches to Figure
+title("Geometry Graph of MTB at Sag");
+xlabel("X");
+ylabel("Y");
+hold off;
 legend('Location', 'northeastoutside');
 axis equal;
-
