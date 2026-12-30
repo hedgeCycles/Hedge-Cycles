@@ -22,7 +22,7 @@
 
 %% Inputs
 % Bring in Geometry Data (must run first -- it clears the workspace)
-run('MTBDesign_FrameGeometry.m');
+% run('MTBDesign_FrameGeometry.m');
 
 % HumanControl location (folder containing whipple_pull_force_abcd.m)
 hcPath = "/Users/danwanthj/Documents/Projects/MTB";
@@ -36,11 +36,11 @@ writeParFile = false; % also write <hcPath>/parameters/MTBDesignPar.txt
 g = 9.81; % [m/s^2]
 
 % Total Mass & CoM (KEEP IN SYNC WITH MTBDesign_Statics.m)
-mRider = 82; % rider mass [kg]
-mBike = 17; % projected bike mass [kg]
+mRider = rider.totalMass; % rider mass [kg]
+mBike = bike.totalMass; % projected bike mass [kg]
 mT = mRider + mBike; % total mass [kg]
-xG = 30; % total CoM from BB, horizontal; placeholder [mm]
-yG = 750; % total CoM from BB, vertical; placeholder [mm]
+xG = CG(1); % total CoM from BB, horizontal; placeholder [mm]
+yG = CG(2); % total CoM from BB, vertical; placeholder [mm]
 
 % Rear Wheel R (DT E 1900 rear + DHR II 29x2.4 WT EXO+) -- all at rear axle
 mRrim = 0.52; % rim [kg] (estimate; DT wheel total 1.126 kg)
@@ -67,15 +67,13 @@ mStem = 0.15; % stem [kg]
 mBar = 0.30; % handlebar [kg]
 mCtrl = 0.30; % grips + brake lever + remotes [kg]
 mCal = 0.13; % front brake caliper [kg]
-Lbar = 780; % bar width [mm]
+Lbar = barWidth; % bar width [mm]
 bFork = 65; % half-spacing of fork legs (lateral) [mm]
-Lstem = 45; % stem length [mm]
-sStem = 30; % steerer stack above head tube to stem clamp [mm]
-barRise = 20; % bar rise [mm]
+Lstem = stemL; % stem length [mm]
+sStem = hsCap + spacers + stemH / 2; % steerer stack above head tube to stem clamp [mm]
 
-% Body B inertia: benchmark rider + frame scaled by mass (PLACEHOLDER --
-% largest uncertainty; replace with rider segment model + NX frame data)
-IBbench = [9.2, 11, 2.8, 2.4]; % [Ixx Iyy Izz Ixz] for mB = 85 kg [kg m^2]
+% Body B inertia: benchmark rider + frame scaled by mass
+IBbench = [B.Ixx, B.Iyy, B.Izz, B.Ixz]; % [Ixx Iyy Izz Ixz]
 
 % Speed Sweep
 v = linspace(0.1, 12, 600); % forward speeds [m/s]
@@ -186,7 +184,6 @@ end
 % Low-Speed Instability (Astrom rideability: growth rate < ~1 rad/s)
 lowIdx = v >= 2 & v <= 4;
 data.lowMaxRe = max(data.maxRe(lowIdx)); % [1/s]
-data.rideableLow = data.lowMaxRe < 1;
 
 % Steady-Turn Handlebar Torque  (q_dd = q_d = 0  ->  K q = [0; T])
 data.turn.v = vTurn;
@@ -227,8 +224,7 @@ fprintf('\n--- Stability ---\n');
 fprintf('Weave speed (stable above):    %6.2f m/s (%5.1f km/h)\n', data.vWeave, 3.6*data.vWeave);
 fprintf('Capsize speed (unstable above): %6.2f m/s (%5.1f km/h)\n', data.vCapsize, 3.6*data.vCapsize);
 fprintf('Weave frequency at weave speed: %6.2f Hz\n', data.fWeave);
-fprintf('Max growth rate, 2-4 m/s:      %6.2f 1/s  -> rideable (<1): %s\n', ...
-    data.lowMaxRe, ok{data.rideableLow+1});
+fprintf('Max growth rate, 2-4 m/s:      %6.2f 1/s\n', data.lowMaxRe);
 
 fprintf('\n--- Steady turn (negative T = push bar OUT of turn) ---\n');
 fprintf('%6s %10s %8s', 'v[m/s]', 'T/d[Nm/r]', 'phi/d');
