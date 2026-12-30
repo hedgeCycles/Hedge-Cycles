@@ -113,8 +113,8 @@ ASSweep = nan(nSteps,2); % anti-squat
 SChain = nan(nSteps,2); % straight length of upper chain run [mm]
 psiChain = nan(nSteps,2); % angle of unit vector to chain tangent [rad]
 
-for c = 1:2
-    rk = rCogs(c);
+for iCog = 1:2
+    rk = rCogs(iCog);
 
     for l = 1:nSteps
         % Finding Chain Tangent Points
@@ -131,11 +131,11 @@ for c = 1:2
 
         % Anti-squat line from rear contact patch through P
         slopeAS = (PCurr(2) - CRSweep(l,2)) / (PCurr(1) - CRSweep(l,1));
-        ASSweep(l,c) = slopeAS / (hSweep(l) / wSweep(l));
+        ASSweep(l,iCog) = slopeAS / (hSweep(l) / wSweep(l));
 
         % Store chain geometry for kickback
-        SChain(l,c) = sqrt(AMag^2 - (rc - rk)^2);
-        psiChain(l,c) = betaChain - gammaChain;
+        SChain(l,iCog) = sqrt(AMag^2 - (rc - rk)^2);
+        psiChain(l,iCog) = betaChain - gammaChain;
     end
 end
 

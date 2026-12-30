@@ -4,7 +4,7 @@ g = 9.81; % [m/s^2]
 mass = rider.totalMass + bike.totalMass;
 powerWeightRatio = 3; % Rider sustainable power to weight ratio; scientific study avg [W/kg]
 Cr = 0.02; % Rolling resistance on typical MTB trail
-theta = 7.5; % Incline; max sustained climb [deg]
+thetaClimb = 7.5; % Incline; max sustained climb [deg]
 omegaReg = 100; % Crank RPMs; industry avg [rpm]
 omegaClimb = 70; % Crank RPMs for climb; industry avg [rpm]
 omegacReg = omegaReg * 2 * pi / 60; % Crank angular velocity [rad/s]
@@ -24,7 +24,7 @@ Nc = round(N12 * vMax / (omegacReg * Rw));
 %% Largest Cog - Gear 1
 % Power Balance
 riderPower = powerWeightRatio * rider.totalMass; % [W]
-vClimb = riderPower / (mass * g * (Cr * cosd(theta) + sind(theta)));
+vClimb = riderPower / (mass * g * (Cr * cosd(thetaClimb) + sind(thetaClimb)));
 
 % Finding Tooth Number
 N1 = round(Nc * omegacClimb * Rw / vClimb);
@@ -38,7 +38,7 @@ GR12 = Nc / N12;
 %% Results
 % Summary Calculations
 range = N1 / N12 * 100; % [%]
-designGrade = tand(theta) * 100; % [%]
+designGrade = tand(thetaClimb) * 100; % [%]
 vMaxActual = omegacReg * Nc / N12 * Rw * 3.6; % [km/h]
 capacity = N1 - N12;
 
@@ -54,6 +54,6 @@ fprintf("Speed @ %d rpm:    %.1f km/h\n", omegaReg, vMaxActual);
 fprintf("\n--- Low Gear (%d x %d) ---\n", Nc, N1);
 fprintf("Gear ratio:         %.2f\n", GR1);
 fprintf("Rider power:        %.0f W (%.1f W/kg)\n", riderPower, powerWeightRatio);
-fprintf("Design climb:       %.1f deg (%.0f%% grade)\n", theta, designGrade);
+fprintf("Design climb:       %.1f deg (%.0f%% grade)\n", thetaClimb, designGrade);
 fprintf("Climb speed:        %.1f km/h @ %d rpm\n", vClimb * 3.6, omegaClimb);
 fprintf("=====================================================\n");
