@@ -205,7 +205,20 @@ disp(candidates);
 
 
 %% Chosen Design Results
-iPick = iG(1); jPick = jG(1); kPick = kG(1); % pick a row from the candidate table
+% Pinned Design
+RSTCoefPin = 0.5833; % rocker pivot position along seat tube
+Lr1Pin = 64; % rocker arm length, rst to ssr [mm]
+ePin = 36.5; % shock eye height above rst [mm]
+
+[~,iPick] = min(abs(RSTCoefVec - RSTCoefPin));
+[~,jPick] = min(abs(Lr1Vec - Lr1Pin));
+[~,kPick] = min(abs(eVec - ePin));
+
+% Warn if the pinned design no longer meets the candidate limits
+if ~any(iG == iPick & jG == jPick & kG == kPick)
+    warning("Pinned rocker (RSTCoef = %.4f, Lr1 = %.1f mm, e = %.1f mm) is outside the candidate limits", ...
+        RSTCoefVec(iPick), Lr1Vec(jPick), eVec(kPick));
+end
 
 RSTChosen = squeeze(RSTStore(iPick,jPick,kPick,:));
 SSRChosen = squeeze(SSRStore(iPick,jPick,kPick,:));
