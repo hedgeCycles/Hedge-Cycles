@@ -81,5 +81,8 @@ run("MTBDesign_GeometryGraph.m");
 % Build Geometry Graph
 run("MTBDesign_BuildGeometryGraph.m");
 
+% Export Frame Points to CSV
+run("MTBDesign_ExportPoints.m");
+
 % Ending Text File Export
 diary off;
