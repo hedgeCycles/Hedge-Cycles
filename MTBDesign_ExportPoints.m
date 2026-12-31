@@ -20,3 +20,15 @@ pointTable = table(pointName, pointXY(:,1), pointXY(:,2), zeros(size(pointXY,1),
     'VariableNames', ["Point","X_mm","Y_mm","Z_mm"]);
 writetable(pointTable, "MTBDesign_Points.csv");
 writematrix(pointXY, "MTBDesign_Points_XY.csv");
+
+% Onshape Variables (FeatureScript custom feature body)
+fid = fopen("MTBDesign_Points_Onshape.txt","w");
+fprintf(fid,'annotation { "Feature Type Name" : "MTB Points" }\n');
+fprintf(fid,'export const mtbPoints = defineFeature(function(context is Context, id is Id, definition is map)\n');
+fprintf(fid,'    precondition {}\n    {\n');
+for i = 1:length(pointName)
+    fprintf(fid,'        setVariable(context, "%s_x", %.3f * millimeter);\n', pointName(i), pointXY(i,1));
+    fprintf(fid,'        setVariable(context, "%s_y", %.3f * millimeter);\n', pointName(i), pointXY(i,2));
+end
+fprintf(fid,'    });\n');
+fclose(fid);

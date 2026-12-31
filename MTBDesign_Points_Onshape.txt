@@ -1,0 +1,41 @@
+annotation { "Feature Type Name" : "MTB Points" }
+export const mtbPoints = defineFeature(function(context is Context, id is Id, definition is map)
+    precondition {}
+    {
+        setVariable(context, "BB_x", 0.000 * millimeter);
+        setVariable(context, "BB_y", 0.000 * millimeter);
+        setVariable(context, "RearAxle_x", -438.824 * millimeter);
+        setVariable(context, "RearAxle_y", 31.945 * millimeter);
+        setVariable(context, "FrontAxle_x", 775.145 * millimeter);
+        setVariable(context, "FrontAxle_y", 34.000 * millimeter);
+        setVariable(context, "HeadTubeTop_x", 450.000 * millimeter);
+        setVariable(context, "HeadTubeTop_y", 627.163 * millimeter);
+        setVariable(context, "HeadTubeBottom_x", 491.839 * millimeter);
+        setVariable(context, "HeadTubeBottom_y", 537.438 * millimeter);
+        setVariable(context, "ForkCrown_x", 496.065 * millimeter);
+        setVariable(context, "ForkCrown_y", 528.375 * millimeter);
+        setVariable(context, "SeatTubeTop_x", -81.591 * millimeter);
+        setVariable(context, "SeatTubeTop_y", 374.208 * millimeter);
+        setVariable(context, "TopTubeAttachment_x", -66.679 * millimeter);
+        setVariable(context, "TopTubeAttachment_y", 305.815 * millimeter);
+        setVariable(context, "Saddle_x", -155.940 * millimeter);
+        setVariable(context, "Saddle_y", 715.204 * millimeter);
+        setVariable(context, "StemClamp_x", 430.982 * millimeter);
+        setVariable(context, "StemClamp_y", 667.946 * millimeter);
+        setVariable(context, "Handlebar_x", 471.766 * millimeter);
+        setVariable(context, "Handlebar_y", 686.964 * millimeter);
+        setVariable(context, "Grip_x", 426.400 * millimeter);
+        setVariable(context, "Grip_y", 711.964 * millimeter);
+        setVariable(context, "MainPivot_x", -19.285 * millimeter);
+        setVariable(context, "MainPivot_y", 88.447 * millimeter);
+        setVariable(context, "HorstPivot_x", -418.842 * millimeter);
+        setVariable(context, "HorstPivot_y", 32.810 * millimeter);
+        setVariable(context, "SeatstayRocker_x", -111.560 * millimeter);
+        setVariable(context, "SeatstayRocker_y", 220.378 * millimeter);
+        setVariable(context, "RockerPivot_x", -47.595 * millimeter);
+        setVariable(context, "RockerPivot_y", 218.288 * millimeter);
+        setVariable(context, "RockerShock_x", -19.579 * millimeter);
+        setVariable(context, "RockerShock_y", 269.986 * millimeter);
+        setVariable(context, "ShockFrame_x", -3.167 * millimeter);
+        setVariable(context, "ShockFrame_y", 85.716 * millimeter);
+    });
