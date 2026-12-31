@@ -1,6 +1,10 @@
 annotation { "Feature Type Name" : "MTB Points" }
 export const mtbPoints = defineFeature(function(context is Context, id is Id, definition is map)
-    precondition {}
+    precondition
+    {
+        annotation { "Name" : "Sketch plane", "Filter" : GeometryType.PLANE, "MaxNumberOfPicks" : 1 }
+        definition.sketchPlane is Query;
+    }
     {
         setVariable(context, "BB_x", 0.000 * millimeter);
         setVariable(context, "BB_y", 0.000 * millimeter);
@@ -38,4 +42,24 @@ export const mtbPoints = defineFeature(function(context is Context, id is Id, de
         setVariable(context, "RockerShock_y", 269.986 * millimeter);
         setVariable(context, "ShockFrame_x", -3.167 * millimeter);
         setVariable(context, "ShockFrame_y", 85.716 * millimeter);
+        var sketch = newSketchOnPlane(context, id + "points", { "sketchPlane" : evPlane(context, { "face" : definition.sketchPlane }) });
+        skPoint(sketch, "BB", { "position" : vector(0.000, 0.000) * millimeter });
+        skPoint(sketch, "RearAxle", { "position" : vector(-438.824, 31.945) * millimeter });
+        skPoint(sketch, "FrontAxle", { "position" : vector(775.145, 34.000) * millimeter });
+        skPoint(sketch, "HeadTubeTop", { "position" : vector(450.000, 627.163) * millimeter });
+        skPoint(sketch, "HeadTubeBottom", { "position" : vector(491.839, 537.438) * millimeter });
+        skPoint(sketch, "ForkCrown", { "position" : vector(496.065, 528.375) * millimeter });
+        skPoint(sketch, "SeatTubeTop", { "position" : vector(-81.591, 374.208) * millimeter });
+        skPoint(sketch, "TopTubeAttachment", { "position" : vector(-66.679, 305.815) * millimeter });
+        skPoint(sketch, "Saddle", { "position" : vector(-155.940, 715.204) * millimeter });
+        skPoint(sketch, "StemClamp", { "position" : vector(430.982, 667.946) * millimeter });
+        skPoint(sketch, "Handlebar", { "position" : vector(471.766, 686.964) * millimeter });
+        skPoint(sketch, "Grip", { "position" : vector(426.400, 711.964) * millimeter });
+        skPoint(sketch, "MainPivot", { "position" : vector(-19.285, 88.447) * millimeter });
+        skPoint(sketch, "HorstPivot", { "position" : vector(-418.842, 32.810) * millimeter });
+        skPoint(sketch, "SeatstayRocker", { "position" : vector(-111.560, 220.378) * millimeter });
+        skPoint(sketch, "RockerPivot", { "position" : vector(-47.595, 218.288) * millimeter });
+        skPoint(sketch, "RockerShock", { "position" : vector(-19.579, 269.986) * millimeter });
+        skPoint(sketch, "ShockFrame", { "position" : vector(-3.167, 85.716) * millimeter });
+        skSolve(sketch);
     });
