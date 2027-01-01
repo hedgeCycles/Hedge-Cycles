@@ -258,10 +258,10 @@ dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:6px;top:8px;bottom:0;width:1px;background:var(--steel)}
 .tl li{position:relative;padding:0 0 9px 28px}
-.tl li::before{content:"";position:absolute;left:0;top:2px;width:13px;height:13px;box-sizing:border-box;background:#000;border:1px solid var(--steel);border-radius:50%}
+.tl li::before{content:"";position:absolute;left:0;top:2px;width:13px;height:13px;box-sizing:border-box;background:#000;border:1px solid var(--steel);border-radius:50%;z-index:1}
 .tl li.nx::before{border-color:var(--gold)}
 .tl li.now::before{background:var(--gold);border-color:var(--gold);animation:pl 2s ease-out infinite}
-.tl li.dn::before{background:#4caf6e;border-color:#4caf6e}.dn .tg{color:#6fcf8f}
+.tl li.dn::before{background:#4caf6e;border-color:#4caf6e}.tl li.dn::after{content:"";position:absolute;left:5px;top:13px;bottom:-3px;width:3px;background:#4caf6e;border-radius:2px;transform-origin:top;transition:transform .9s cubic-bezier(.4,0,.2,1) calc(.3s + var(--d,0s))}.tl li.dn::before{transition:transform .35s cubic-bezier(.3,1.5,.6,1) var(--d,0s)}.tl.pend li.dn::after{transform:scaleY(0)}.tl.pend li.dn::before{transform:scale(0)}.tl li.now::after{content:"";position:absolute;left:5px;top:13px;bottom:-3px;width:3px;border-radius:2px;background:linear-gradient(to bottom,var(--gold) 80%,rgba(207,185,145,0));transform-origin:top;transform:scaleY(.65);transition:transform .9s cubic-bezier(.4,0,.2,1) var(--d,0s)}.tl.pend li.now::after{transform:scaleY(0)}.tl li.now:last-child::after{bottom:-26px}.dn .tg{color:#6fcf8f}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(207,185,145,.7)}70%,100%{box-shadow:0 0 0 9px rgba(207,185,145,0)}}
 .rw{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .tl h4{margin:0;font:700 12.5px var(--mono);color:var(--ink)}
@@ -287,6 +287,13 @@ dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity
     </div>
   </div>
 </section>
+<script>
+(()=>{if(!('IntersectionObserver' in window))return;
+document.querySelectorAll('#progress-list .tl').forEach(l=>{const d=l.querySelectorAll('li.dn'),n=l.querySelectorAll('li.now');if(!d.length&&!n.length)return;
+d.forEach((li,i)=>li.style.setProperty('--d',(i*1.2)+'s'));
+n.forEach(li=>li.style.setProperty('--d',(d.length?d.length*1.2+.5:.2)+'s'));l.classList.add('pend');
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>l.classList.remove('pend'),150)}},{threshold:.4});io.observe(l)})})();
+</script>
 </main>
 
 <main id="page-sponsor" class="page fill" hidden>
