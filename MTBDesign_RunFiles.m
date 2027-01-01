@@ -69,6 +69,9 @@ end
 % Suspension Kinematics
 run("MTBDesign_SuspensionKinematics.m");
 
+% Shock Setup
+run("MTBDesign_ShockSetup.m");
+
 % Inertia Calculation
 run("MTBDesign_InertiaCalculation.m");
 

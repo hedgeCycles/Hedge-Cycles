@@ -333,6 +333,26 @@ Kickback at bottom (52T): 34.22 deg (target 35 deg)
 Kickback at bottom (10T): 11.84 deg (target 15 deg)
 ================================================================
 
+============== MTB DESIGN - SHOCK SETUP ==============
+Rear load (standing):       512.9 N
+Unsprung share (g*m*dy/ds):  47.4 N
+Sprung rear load:           465.5 N
+Leverage ratio at sag:       2.60
+
+--- Shock ---
+Shock force at sag:        1210.4 N
+Shock compression at sag:    16.5 mm (30% of 55 mm)
+Coil-equivalent rate:        73.4 N/mm
+
+--- Rear wheel ---
+                            Top-out        Sag     Bottom
+Wheel travel [mm]               0.0       44.3      137.5
+Leverage ratio                 2.73       2.60       2.30
+Wheel force [N]                48.7      512.9     1799.8
+Wheel rate [N/mm]               9.8       11.6       14.3
+Bottom-out ratio:            3.51 x static rear load
+======================================================
+
 ============== MTB DESIGN - INERTIA (BODY B) ==============
 Mass:            75.48 kg (rider 68.04, bike parts 7.45)
 IBxx:            11.737 kg m^2 (roll)
