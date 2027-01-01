@@ -261,6 +261,7 @@ dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity
 .tl li::before{content:"";position:absolute;left:0;top:2px;width:13px;height:13px;box-sizing:border-box;background:#000;border:1px solid var(--steel);border-radius:50%}
 .tl li.nx::before{border-color:var(--gold)}
 .tl li.now::before{background:var(--gold);border-color:var(--gold);animation:pl 2s ease-out infinite}
+.tl li.dn::before{background:#4caf6e;border-color:#4caf6e}.dn .tg{color:#6fcf8f}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(207,185,145,.7)}70%,100%{box-shadow:0 0 0 9px rgba(207,185,145,0)}}
 .rw{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .tl h4{margin:0;font:700 12.5px var(--mono);color:var(--ink)}
@@ -277,7 +278,7 @@ dialog.spec[open]::backdrop{animation:bdin .8s ease}@keyframes bdin{from{opacity
   <div class="g top">
     <div class="c s5 tlw">
       <div class="tracks">
-        <div class="trk"><h3>Mountain bike</h3><ol class="tl"><li class="now"><div class="rw"><h4>Dynamics Models</h4><span class="tg">In progress</span></div><p>Steering and stability, and suspension kinematics, are built and checked against published benchmarks or hand derivations. <a class="u" href="https://github.com/sock745/Bike-Physics-Model">Code on GitHub</a></p></li><li class="now"><div class="rw"><h4>Rider loads</h4><span class="tg">In progress</span></div><p>Model static rider loads and refine frame geometry from anthropometric data (ANSUR II).</p></li></ol></div>
+        <div class="trk"><h3>Mountain bike</h3><ol class="tl"><li class="dn"><div class="rw"><h4>Dynamics Models</h4><span class="tg">Complete</span></div><p>Steering and stability, and suspension kinematics, are built and checked against published benchmarks or hand derivations. <a class="u" href="https://github.com/sock745/Bike-Physics-Model">Code on GitHub</a></p></li><li class="now"><div class="rw"><h4>Rider loads</h4><span class="tg">In progress</span></div><p>Model static rider loads and refine frame geometry from anthropometric data (ANSUR II).</p></li></ol></div>
         <div class="trk"><h3>Road bike</h3><ol class="tl"><li class="now"><div class="rw"><h4>Statics Models</h4><span class="tg">In progress</span></div><p>Statics models are built and checked against published benchmarks or hand derivations. <a class="u" href="https://github.com/sock745/Bike-Physics-Model">Code on GitHub</a></p></li><li class="nx"><div class="rw"><h4>Rider loads</h4><span class="tg">Next</span></div><p>Model static rider loads and refine frame geometry from anthropometric data (ANSUR II).</p></li></ol></div>
       </div>
       <div class="merge" aria-hidden="true"></div>
