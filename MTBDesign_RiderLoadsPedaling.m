@@ -26,6 +26,10 @@ FRAy = poseResults.standing.statics.climb.Nr(1); % [N]
 
 
 %% Seat Stay
+% Moment arms
+LssX = SSRs(1) - RPosRot(1); % seat stay horizontal length rel to rear axle [mm]
+LssY = SSRs(2) - RPosRot(2); % seat stay vertical length rel to rear axle [mm]
+
 % y-component force balance
 FSSy = -FRAy; % [N]
 
@@ -113,4 +117,4 @@ riderLoads.pedalling.Fr = hypot(Frx, Fry); % RST pivot load [N]
 
 %% Clear Local Variables
 clear Fp Fchain FBBx FBBy Ft10T Ft52T FRAx10T FRAx52T FRAy ...
-    FSSy FSSx FCS10T FCS52T Frx FsStatic Fry csState;
+    FSSy FSSx FCS10T FCS52T Frx FsStatic Fry csState LssY LssX;
