@@ -449,3 +449,25 @@ Frx:          987.2 N
 Fry:        -1738.2 N
 |Fr|:        1999.0 N  (RST pivot load)
 Note: negative values act opposite to the FBD arrow.
+
+===== Rider Loads: Landing at Bottom-Out =====
+Rear wheel force, Fw(end):  1799.8 N
+Chainstay angle:            -10.3 deg
+
+--- Rear Wheel ---
+FRAx:           0.0 N
+FRAy:        1799.8 N
+
+--- Seat Stay ---
+FSSx:       -3651.2 N
+FSSy:       -1135.9 N
+|FSS|:       3823.8 N  (SSR pivot load)
+FCS:         3711.1 N  (chainstay in tension)
+
+--- Rocker ---
+FsStatic:    4138.8 N  (shock force)
+Check LR*Fw: 4140.1 N  (virtual work)
+Frx:        -4053.7 N
+Fry:        -5255.1 N
+|Fr|:        6636.9 N  (RST pivot load)
+Note: signs are in the sag frame (x fwd, y up).

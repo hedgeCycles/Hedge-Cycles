@@ -84,6 +84,9 @@ run("MTBDesign_RiderLoadsBraking.m");
 % Rider Loads - Pedaling
 run("MTBDesign_RiderLoadsPedaling.m");
 
+% Rider Loads - Bottom Out Landing
+run("MTBDesign_BottomOutLanding.m");
+
 % Geometry Graph (bike, rider, and CG plot)
 run("MTBDesign_GeometryGraph.m");
 
