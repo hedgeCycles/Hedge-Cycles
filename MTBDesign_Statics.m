@@ -8,10 +8,7 @@
 % -------------------------------------------------------------------------
 
 
-%% Houskeeping
-% Clean up workspace
-% clc; clear; close all;
-
+%% Housekeeping
 % Structure
 results = struct();
 
@@ -35,8 +32,8 @@ xp = xG - RPos(1); % distance from rear contact
 h = yG + hBB; % height above ground
 
 % Accelerations
-aBrake = 0.5 * g; % braking [m/s^2]
-aAccel = 0 * g; % steady climb [m/s^2]
+aBrakeDesc = 0.5 * g; % braking while descending [m/s^2]
+aAccelClimb = 0 * g; % steady climb [m/s^2]
 
 % Friction
 mu = 0.7; % tire ground friction [-]
@@ -54,9 +51,9 @@ results.level.frontFrac = xp / w; % fraction of weight on front [-]
 
 % Descending & Braking (ground tilted down by thD)
 results.desc.th = thD;
-results.desc.Nf = 1 / w * (m * g * (sind(thD) * h + cosd(thD) * xp) + m * aBrake * h); % front normal force [N]
+results.desc.Nf = 1 / w * (m * g * (sind(thD) * h + cosd(thD) * xp) + m * aBrakeDesc * h); % front normal force [N]
 results.desc.Nr = m * g * cosd(thD) - results.desc.Nf; % rear normal force [N]
-results.desc.brakingFReq = m * aBrake + m * g * sind(thD); % braking force needed [N]
+results.desc.brakingFReq = m * aBrakeDesc + m * g * sind(thD); % braking force needed [N]
 results.desc.muReq = results.desc.brakingFReq ./ (m * g * cosd(thD)); % [-]
 results.desc.aMaxg = ((w - xp) * cosd(thD) - h * sind(thD)) / h; % pitch-over decel / g [gs]
 results.desc.thMax = atand((w - xp) / h); % steepest possible descent, no braking [deg]
@@ -65,9 +62,9 @@ results.desc.gripOK = results.desc.muReq <= mu; % tires can supply braking force
 
 % Accelerating & Ascending (ground tilted up by thC)
 results.climb.th = thC;
-results.climb.Nf = 1 / w * (-m * aAccel * h + m * g * (cosd(thC) * xp - sind(thC) * h)); % front normal force [N]
+results.climb.Nf = 1 / w * (-m * aAccelClimb * h + m * g * (cosd(thC) * xp - sind(thC) * h)); % front normal force [N]
 results.climb.Nr = m * g * cosd(thC) - results.climb.Nf; % rear normal force [N]
-results.climb.fr = m * aAccel + m * g * sind(thC); % rear friction force; front wheel not driven [N]
+results.climb.fr = m * aAccelClimb + m * g * sind(thC); % rear friction force; front wheel not driven [N]
 results.climb.muReq = results.climb.fr ./ results.climb.Nr; % rear friction needed [-]
 results.climb.aMaxg = (xp * cosd(thC) - h * sind(thC)) / h; % front lift accel / g [gs]
 results.climb.thMax = atand(xp / h); % steepest climb, steady speed [deg]
@@ -82,7 +79,7 @@ fprintf('\n================ STATICS SUMMARY ================\n');
 fprintf('Rider pose: %s\n', riderPose);
 fprintf('Inputs: m = %.1f kg, w = %.1f mm, xp = %.1f mm, h = %.1f mm, mu = %.2f\n', ...
         m, w, xp, h, mu);
-fprintf('        braking = %.2f g, climbing accel = %.2f g\n', aBrake/g, aAccel/g);
+fprintf('        braking = %.2f g, climbing accel = %.2f g\n', aBrakeDesc/g, aAccelClimb/g);
 
 % Level ground
 fprintf('\n--- Level ground ---\n');
@@ -95,7 +92,7 @@ fprintf('Steepest descent before pitch-over: %5.1f deg\n', results.desc.thMax);
 fprintf('Steepest climb before front lift:   %5.1f deg\n', results.climb.thMax);
 
 % Descending table
-fprintf('\n--- Descending & braking at %.2f g ---\n', aBrake/g);
+fprintf('\n--- Descending & braking at %.2f g ---\n', aBrakeDesc/g);
 fprintf('%7s %9s %9s %10s %7s %9s %9s %7s\n', ...
         'th[deg]','Nf[N]','Nr[N]','Fbrake[N]','muReq','aMax[g]','Pitch','Grip');
 for k = 1:numel(results.desc.th)
@@ -106,7 +103,7 @@ for k = 1:numel(results.desc.th)
 end
 
 % Climbing table
-fprintf('\n--- Climbing, accel %.2f g ---\n', aAccel/g);
+fprintf('\n--- Climbing, accel %.2f g ---\n', aAccelClimb/g);
 fprintf('%7s %9s %9s %9s %7s %9s %9s %9s\n', ...
         'th[deg]','Nf[N]','Nr[N]','Fdrive[N]','muReq','aMax[g]','FrontDn','Traction');
 for k = 1:numel(results.climb.th)
