@@ -107,5 +107,4 @@ riderLoads.braking.Fr = hypot(Frx, Fry); % RST pivot load [N]
 
 %% Clear Local Variables
 clear vi d aBrake NrBrake FbRear rRotorRearEff FcalRear FRAx FRAy ...
-    hcalRear LssX LssY hCS FSSy FSSx FCS Frx LrSSRx LrSSRy LrRSx ...
-    FsStatic Fry csState;
+    hcalRear hCS FSSy FSSx FCS Frx FsStatic Fry csState;
