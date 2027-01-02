@@ -85,3 +85,29 @@ fprintf('Frx:       %8.1f N\n', Frx);
 fprintf('Fry:       %8.1f N\n', Fry);
 fprintf('|Fr|:      %8.1f N  (RST pivot load)\n', hypot(Frx, Fry));
 fprintf('Note: negative values act opposite to the FBD arrow.\n');
+
+
+%% Store Results
+% Rear Wheel + Brake Rotor
+riderLoads.braking.FbRear = FbRear; % [N]
+riderLoads.braking.FcalRear = FcalRear; % [N]
+riderLoads.braking.FRAx = FRAx; % [N]
+riderLoads.braking.FRAy = FRAy; % [N]
+
+% Seat Stay
+riderLoads.braking.FSSx = FSSx; % [N]
+riderLoads.braking.FSSy = FSSy; % [N]
+riderLoads.braking.FSS = hypot(FSSx, FSSy); % SSR pivot load [N]
+riderLoads.braking.FCS = FCS; % [N]
+
+% Rocker
+riderLoads.braking.FsStatic = FsStatic; % [N]
+riderLoads.braking.Frx = Frx; % [N]
+riderLoads.braking.Fry = Fry; % [N]
+riderLoads.braking.Fr = hypot(Frx, Fry); % RST pivot load [N]
+
+
+%% Clear Local Variables
+clear vf vi d aBrake NrBrake FbRear rRotorRearEff FcalRear FRAx FRAy ...
+    hcalRear LssX LssY hCS FSSy FSSx FCS Frx LrSSRx LrSSRy LrRSx ...
+    FsStatic Fry csState;
