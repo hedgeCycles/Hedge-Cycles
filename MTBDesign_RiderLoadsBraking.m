@@ -28,7 +28,6 @@ FRAy = poseResults.standing.statics.desc.Nr(1); % [N]
 hcalRear = 30; % FcalRear height about RA; placeholder [mm]
 LssX = SSRs(1) - RPosRot(1); % seat stay horizontal length rel to rear axle [mm]
 LssY = SSRs(2) - RPosRot(2); % seat stay vertical length rel to rear axle [mm]
-hCS = CSSSs(2) - RPosRot(2); % horst pivot height above rear axle [mm]
 
 % y-component force balance
 FSSy = -FRAy; % [N]
