@@ -390,3 +390,62 @@ v[m/s]  T/d[Nm/r]    phi/d   T@R=5      T@R=10     T@R=20    phi@R=5    phi@R=10
    8.0      -3.76     4.89      -1.01      -0.50      -0.25       75.1       37.6       18.8
 (T in N m, phi in deg; small-angle -- treat tight/slow cases as trends)
 ================================================
+
+===== Rider Loads: Braking (CPSC 1512) =====
+Braking decel (reference):   4.93 m/s^2 (0.50 g)
+Rear normal force, braking:  143.1 N
+Rear braking force (mu*Nr):  100.2 N
+Rotor eff. radius:           90 mm (placeholder)
+Caliper height above RA:     30 mm (placeholder)
+
+--- Rear Wheel + Brake Rotor ---
+FcalRear:     407.4 N
+FRAx:         507.5 N
+FRAy:         143.1 N
+
+--- Seat Stay ---
+LssX, LssY:  335.1, 174.1 mm
+FSSx:         345.6 N
+FSSy:        -143.1 N
+|FSS|:        374.1 N  (SSR pivot load)
+FCS:          445.8 N  (chainstay in tension)
+
+--- Rocker ---
+LrSSRx, LrSSRy, LrRSx:  58.0, 27.1, 46.1 mm
+FsStatic:     383.1 N  (shock force)
+Frx:          345.6 N
+Fry:         -526.2 N
+|Fr|:         629.6 N  (RST pivot load)
+Note: negative values act opposite to the FBD arrow.
+
+===== Rider Loads: Pedalling (ISO 4210-6) =====
+Pedal force:               1200 N
+Crank length:              165.0 mm
+Chainring radius (rc):     64.8 mm
+Cog radius 52T / 10T:      105.2 / 20.5 mm
+
+--- BB + Crank ---
+Fchain:      3056.3 N
+FBBx:       -3056.3 N
+FBBy:        1200.0 N
+
+--- Rear Wheel + Cog ---
+                 52T        10T
+Ft:           878.2      171.6 N
+FRAx:       -3934.5    -3227.9 N
+FRAy:         512.9 N
+Traction limit (mu*Nr):  359.0 N
+
+--- Seat Stay ---
+FSSx:         987.2 N
+FSSy:        -512.9 N
+|FSS|:       1112.5 N  (SSR pivot load)
+FCS 52T:    -2947.3 N  (chainstay in compression)
+FCS 10T:    -2240.7 N  (chainstay in compression)
+
+--- Rocker ---
+FsStatic:    1225.3 N  (shock force)
+Frx:          987.2 N
+Fry:        -1738.2 N
+|Fr|:        1999.0 N  (RST pivot load)
+Note: negative values act opposite to the FBD arrow.
