@@ -1,6 +1,5 @@
 %% Braking
 % Finding acceleration for standard CPSC 1512 braking
-vf = 0; % final velocity [m/s]
 vi = 6.71; % initial velocity [m/s]
 d = 4.57; % stopping distance [m]
 aBrake = vi^2 / (2 * d);
@@ -108,6 +107,6 @@ riderLoads.braking.Fr = hypot(Frx, Fry); % RST pivot load [N]
 
 
 %% Clear Local Variables
-clear vf vi d aBrake NrBrake FbRear rRotorRearEff FcalRear FRAx FRAy ...
+clear vi d aBrake NrBrake FbRear rRotorRearEff FcalRear FRAx FRAy ...
     hcalRear LssX LssY hCS FSSy FSSx FCS Frx LrSSRx LrSSRy LrRSx ...
     FsStatic Fry csState;
