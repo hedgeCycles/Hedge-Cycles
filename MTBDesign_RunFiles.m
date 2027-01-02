@@ -78,6 +78,9 @@ run("MTBDesign_InertiaCalculation.m");
 % Lateral Dynamics
 run("MTBDesign_LateralDynamics.m");
 
+% Rider Loads - Braking
+run("MTBDesign_RiderLoadsBraking.m");
+
 % Geometry Graph (bike, rider, and CG plot)
 run("MTBDesign_GeometryGraph.m");
 
